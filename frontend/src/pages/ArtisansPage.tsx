@@ -83,7 +83,7 @@ export default function ArtisansPage() {
         isAudioPlaying={isAudioPlaying}
       />
 
-      <main className="w-full pt-16 xl:pt-20 bg-surface flex-1">
+      <main className="w-full pt-24 lg:pt-16 xl:pt-20 bg-surface flex-1">
         {/* 1. Hero: Ký ức trong đôi bàn tay */}
         <ArtisansHeroSection />
 

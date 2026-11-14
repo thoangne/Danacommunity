@@ -183,7 +183,7 @@ export default function TourDetailPage() {
     <div className="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
       <Header />
 
-      <main className="w-full pt-16 xl:pt-20 bg-surface flex-1">
+      <main className="w-full pt-24 lg:pt-16 xl:pt-20 bg-surface flex-1">
         {/* Top Heritage Breadcrumb & Title Section */}
         <section className="w-full bg-surface-container-low/70 py-space-md border-b border-surface-container-high/60">
           <div className="max-w-7xl mx-auto px-margin-mobile xl:px-margin">

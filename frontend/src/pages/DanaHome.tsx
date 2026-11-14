@@ -20,7 +20,7 @@ export default function DanaHome() {
       <Header />
 
       {/* 2. Main Content Stream */}
-      <main className="w-full pt-16 xl:pt-20 bg-surface flex flex-col">
+      <main className="w-full pt-24 lg:pt-16 xl:pt-20 bg-surface flex flex-col">
         {/* BANNER SLIDER FULL-WIDTH NẰM NGAY ĐẦU TRANG */}
         <DanaLifeCarousel />
 

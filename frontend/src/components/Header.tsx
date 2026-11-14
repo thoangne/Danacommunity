@@ -237,7 +237,7 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
           : "bg-[#FAF9F6]/80 backdrop-blur-xs border-b border-[#DEDAD2]/40"
       }`}
     >
-      <div className="w-full max-w-[1680px] mx-auto h-16 xl:h-20 px-3 sm:px-6 lg:px-8 xl:px-12 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="w-full max-w-[1680px] mx-auto h-14 sm:h-16 xl:h-20 px-3 sm:px-6 lg:px-8 xl:px-12 flex items-center justify-between gap-2 sm:gap-4">
         {/* ========================================================
             1. VÙNG TRÁI: ĐỊNH DANH THƯƠNG HIỆU (BRAND EXPERIENCE)
             Logo nguyên bản sắc nét, phân cấp chữ sa thạch & than chì
@@ -552,6 +552,48 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
             {mobileMenuOpen ? <X className="h-4 w-4 text-[#8F4E00]" /> : <Menu className="h-4 w-4" />}
           </Button>
         </div>
+      </div>
+
+      {/* ========================================================
+          3.5 THANH TAB ĐIỀU HƯỚNG TRƯỢT NGANG TRÊN MOBILE
+          Xuất hiện ngay trên đỉnh màn hình điện thoại giống laptop
+      ======================================================== */}
+      <div className="lg:hidden w-full border-t border-[#DEDAD2]/50 bg-[#FAF9F6]/95 backdrop-blur-md px-2.5 py-1.5 overflow-x-auto no-scrollbar flex items-center gap-1.5 select-none shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
+        {activeNavLinks.map((link) => {
+          const isRouteActive = link.href.includes("#")
+            ? location.pathname === (link.href.split("#")[0] || "/") &&
+              location.hash === link.href.substring(link.href.indexOf("#"))
+            : link.href === "/bai-viet"
+            ? location.pathname.startsWith("/bai-viet") ||
+              location.pathname.startsWith("/blog") ||
+              location.pathname.startsWith("/di-san")
+            : link.href === "/so-hoa-di-san"
+            ? location.pathname.startsWith("/so-hoa-di-san") ||
+              location.pathname.startsWith("/hinh-anh") ||
+              location.pathname.startsWith("/ngon-ngu") ||
+              location.pathname.startsWith("/ban-do")
+            : location.pathname.startsWith(link.href);
+
+          const translatedLabel =
+            language === "en" && NAV_LABELS[link.href]
+              ? NAV_LABELS[link.href].en
+              : NAV_LABELS[link.href]?.vi || link.label;
+
+          return (
+            <Link
+              key={link.href}
+              to={link.href}
+              onClick={() => handleNavClick(link.href)}
+              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 ${
+                isRouteActive
+                  ? "bg-[#8F4E00] text-white shadow-xs"
+                  : "bg-[#FAF4EF] text-[#55433C] hover:bg-[#F0EAE1] hover:text-[#24231F] border border-[#DEDAD2]/70"
+              }`}
+            >
+              {translatedLabel}
+            </Link>
+          );
+        })}
       </div>
 
       {/* ========================================================

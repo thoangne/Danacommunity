@@ -23,7 +23,7 @@ export default function TourListPage() {
         isAudioPlaying={isAudioPlaying}
       />
 
-      <main className="w-full pt-16 xl:pt-20 bg-surface flex-1">
+      <main className="w-full pt-24 lg:pt-16 xl:pt-20 bg-surface flex-1">
         <TourHeroSection />
         <TourShowcaseCard tour={danaTour} />
         <TourStationsShowcase

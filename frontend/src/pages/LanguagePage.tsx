@@ -24,7 +24,7 @@ export default function LanguagePage() {
       <Header onToggleAudio={toggleAudio} isAudioPlaying={isAudioPlaying} />
 
       {/* 2. Main Language Learning & Heritage Content */}
-      <main className="w-full pt-16 xl:pt-20 bg-surface min-h-[calc(100vh-80px)] flex flex-col">
+      <main className="w-full pt-24 lg:pt-16 xl:pt-20 bg-surface min-h-[calc(100vh-80px)] flex flex-col">
         {/* Hero Section */}
         <LanguageHeroSection />
 

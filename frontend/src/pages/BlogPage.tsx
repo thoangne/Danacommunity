@@ -111,7 +111,7 @@ export default function BlogPage() {
       <Header onToggleAudio={toggleAudio} isAudioPlaying={isAudioPlaying} />
 
       {/* 2. Main Blog Flow */}
-      <main className="w-full pt-16 xl:pt-20 bg-surface min-h-[calc(100vh-80px)] flex flex-col">
+      <main className="w-full pt-24 lg:pt-16 xl:pt-20 bg-surface min-h-[calc(100vh-80px)] flex flex-col">
         {/* Section 1: Hero Header & Filters */}
         <BlogHeroSection
           mainCategory={mainCategory}

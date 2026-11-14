@@ -106,7 +106,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-surface-container-low text-on-surface border-t border-surface-container-high/60 shadow-[0_-2px_12px_rgba(36,25,21,0.03)] pb-20 md:pb-0">
+    <footer className="w-full bg-surface-container-low text-on-surface border-t border-surface-container-high/60 shadow-[0_-2px_12px_rgba(36,25,21,0.03)] pb-8 md:pb-0">
       <div className="max-w-7xl mx-auto px-margin-mobile xl:px-margin pt-space-xl pb-space-lg">
         {/* Main 4-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter mb-space-xl">

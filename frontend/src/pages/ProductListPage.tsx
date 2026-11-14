@@ -123,7 +123,7 @@ export default function ProductListPage() {
         isAudioPlaying={isAudioPlaying}
       />
 
-      <main className="w-full pt-16 xl:pt-20 bg-surface flex-1">
+      <main className="w-full pt-24 lg:pt-16 xl:pt-20 bg-surface flex-1">
         {/* 1. Hero Banner: Tinh hoa thủ công Panduranga */}
         <ProductHeroSection onOpenPreview={setPreviewProduct} />
 
