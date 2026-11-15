@@ -216,7 +216,7 @@ export default function DanaTourSection() {
         </div>
 
         {/* Thanh chuyển đổi nhanh 3 chương nội dung - Tối ưu cho cả SP và PC */}
-        <div className="sticky top-16 z-30 bg-surface/90 backdrop-blur-md py-2 mb-space-lg border-b border-outline-variant/30 overflow-x-auto no-scrollbar flex items-center gap-2">
+        <div className="sticky top-14 sm:top-16 xl:top-20 z-30 bg-surface/95 backdrop-blur-md py-2.5 mb-space-lg border-b border-outline-variant/30 overflow-x-auto no-scrollbar flex items-center gap-2">
           <button
             type="button"
             onClick={() => scrollToSubSection("coi-nguon-nha-co", "heritage")}
@@ -260,7 +260,7 @@ export default function DanaTourSection() {
         {/* ========================================================
             CHƯƠNG I: CỘI NGUỒN PALEI DANA & KHÔNG GIAN NHÀ CỔ
         ======================================================== */}
-        <div id="coi-nguon-nha-co" className="scroll-mt-28 space-y-space-lg mb-space-xl">
+        <div id="coi-nguon-nha-co" className="scroll-mt-28 xl:scroll-mt-36 space-y-space-lg mb-space-xl">
           {/* 1.1 Ý nghĩa Tên gọi Dana & 3 Cổ thư Champa */}
           <div className="p-space-md sm:p-space-lg xl:p-space-xl rounded-3xl bg-surface-container-lowest border border-outline-variant/40 shadow-xs">
             <div className="max-w-4xl mb-space-md">
@@ -482,7 +482,7 @@ export default function DanaTourSection() {
         {/* ========================================================
             CHƯƠNG II: LỘ TRÌNH 8 ĐIỂM CHẠM DI SẢN PANDURANGA
         ======================================================== */}
-        <div id="lo-trinh-8-diem" className="scroll-mt-28 mb-space-xl">
+        <div id="lo-trinh-8-diem" className="scroll-mt-28 xl:scroll-mt-36 mb-space-xl">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-sm mb-space-md">
             <div>
               <span className="font-label-md text-xs uppercase tracking-widest text-primary font-bold block mb-1">
@@ -564,7 +564,7 @@ export default function DanaTourSection() {
         {/* ========================================================
             CHƯƠNG III: CÁC GÓI TRẢI NGHIỆM & ĐẶT TOUR
         ======================================================== */}
-        <div id="goi-trai-nghiem" className="scroll-mt-28 mb-space-xl">
+        <div id="goi-trai-nghiem" className="scroll-mt-28 xl:scroll-mt-36 mb-space-xl">
           <div className="max-w-3xl mb-space-md">
             <span className="font-label-md text-xs uppercase tracking-widest text-primary font-bold block mb-1">
               Lựa Chọn Trải Nghiệm Linh Hoạt
