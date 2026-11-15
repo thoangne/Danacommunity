@@ -33,11 +33,11 @@ export default function TourHeroSection() {
           </div>
 
           <h1 className="font-serif text-2xl sm:text-3xl md:text-4xl xl:text-5xl text-on-surface font-semibold leading-tight tracking-tight mt-1">
-            Dana Tour: Hành Trình Khám Phá Di Sản Panduranga
+            Dana Tour: Hành Trình Di Sản Khởi Phát Từ Nhà Cổ Palei Dana
           </h1>
           <p className="font-body-md xl:font-body-lg text-sm sm:text-base xl:text-lg text-on-surface-variant max-w-3xl leading-relaxed mt-1">
-            Gom trọn vẹn tinh hoa đất thiêng trong 1 ngày duy nhất: Đón bình minh tại Tháp Po Klong Garai,
-            tự tay nắn gốm Bàu Trúc cùng Muk Phan, dùng bữa trưa canh Um Bơk và học dệt thổ cẩm Mỹ Nghiệp.
+            Gom trọn vẹn tinh hoa đất thiêng Panduranga: Dừng chân tại Nhà cổ Chăm làng Chất Thường (xóm Cà-na),
+            đón bình minh Tháp Po Klaong Garay, khám phá kỳ tích đập Nha Trinh, nắn gốm Bàu Trúc, dệt Mỹ Nghiệp và dùng bữa trưa canh bồi Um Bơk bản địa.
           </p>
         </div>
       </div>

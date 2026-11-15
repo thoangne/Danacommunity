@@ -298,11 +298,10 @@ export default function AboutDanaSection() {
                 <button
                   key={photo.id}
                   onClick={() => setSelectedPhotoIndex(index)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                    selectedPhotoIndex === index
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${selectedPhotoIndex === index
                       ? "bg-primary text-white shadow-xs"
                       : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest"
-                  }`}
+                    }`}
                 >
                   {photo.viewLabel.replace("Nhà cổ • ", "")}
                 </button>
@@ -371,11 +370,10 @@ export default function AboutDanaSection() {
                     <button
                       key={photo.id}
                       onClick={() => setSelectedPhotoIndex(idx)}
-                      className={`relative rounded-xl overflow-hidden aspect-[4/3] border-2 transition-all ${
-                        selectedPhotoIndex === idx
+                      className={`relative rounded-xl overflow-hidden aspect-[4/3] border-2 transition-all ${selectedPhotoIndex === idx
                           ? "border-primary scale-95 shadow-md"
                           : "border-transparent opacity-70 hover:opacity-100 hover:border-outline-variant"
-                      }`}
+                        }`}
                     >
                       <img
                         src={photo.image}

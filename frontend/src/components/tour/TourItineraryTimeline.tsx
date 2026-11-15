@@ -22,18 +22,23 @@ const DEFAULT_ITINERARY: ItineraryItem[] = [
   },
   {
     time: "12:00",
-    title: "Bữa trưa Ẩm thực Chăm Bản Địa",
-    desc: "Thưởng thức canh bồi Um Bơk, bánh tét Katê và nước thảo mộc truyền thống dưới giàn cây mát rượi.",
+    title: "Nhà Cổ Chăm Baoh Dana - Bữa trưa ẩm thực mẫu hệ",
+    desc: "Về làng Chất Thường (xóm Cà-na), ngồi hàng hiên mộc kê đá thưởng thức canh bồi Um Bơk, bánh Sakaya và trà thảo mộc.",
   },
   {
     time: "14:00",
     title: "Làng Dệt Thổ Cẩm Mỹ Nghiệp - Luồn con thoi cổ hoàng cung",
-    desc: "Ngồi vào khung dệt cổ cùng nghệ nhân Phú Thị Mỡ, học phân biệt hoa văn chim công Katê.",
+    desc: "Ngồi vào khung dệt cổ cùng nghệ nhân bản địa, học phân biệt hoa văn chim công Katê truyền từ Nữ thần Mẹ Xứ Sở.",
   },
   {
-    time: "16:30",
-    title: "Đồi Cát Nam Cương & Trở về khách sạn",
-    desc: "Ngắm hoàng hôn trên đồi cát chuyển mình theo gió trước khi xe đưa quý khách về lại điểm hẹn.",
+    time: "16:00",
+    title: "Đập thủy lợi Nha Trinh & Núi Đá Trắng Cek Yang Patao",
+    desc: "Chiêm ngưỡng kỳ tích công trình thủy lợi ngàn năm thời vua Po Klaong Garay và ngắm hoàng hôn buông trên sườn đá trắng.",
+  },
+  {
+    time: "17:30",
+    title: "Trở về Nhà cổ Baoh Dana & Kết thúc hành trình",
+    desc: "Thưởng ngụm trà mát chia tay bà con làng cổ, xe đưa quý khách trở lại điểm hẹn hoặc khách sạn an toàn.",
   },
 ];
 
