@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { getPublicSettings } from "../services/heritageService";
 import {
   Sparkles,
   Scroll,
@@ -103,10 +104,33 @@ const PROMINENT_FIGURES = [
 ];
 
 export default function AboutDanaSection() {
+  const [housePhotos, setHousePhotos] = useState<HousePhoto[]>(HOUSE_PHOTOS);
+  const [ancientCitations, setAncientCitations] = useState(ANCIENT_CITATIONS);
+  const [prominentFigures, setProminentFigures] = useState(PROMINENT_FIGURES);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
-  const activePhoto = HOUSE_PHOTOS[selectedPhotoIndex];
+  useEffect(() => {
+    let isMounted = true;
+    getPublicSettings().then((settings) => {
+      if (isMounted && settings) {
+        if (Array.isArray(settings.about_dana_photos) && settings.about_dana_photos.length > 0) {
+          setHousePhotos(settings.about_dana_photos as HousePhoto[]);
+        }
+        if (Array.isArray(settings.about_dana_ancient_citations) && settings.about_dana_ancient_citations.length > 0) {
+          setAncientCitations(settings.about_dana_ancient_citations as typeof ANCIENT_CITATIONS);
+        }
+        if (Array.isArray(settings.about_dana_prominent_figures) && settings.about_dana_prominent_figures.length > 0) {
+          setProminentFigures(settings.about_dana_prominent_figures as typeof PROMINENT_FIGURES);
+        }
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const activePhoto = housePhotos[selectedPhotoIndex] || housePhotos[0] || HOUSE_PHOTOS[0];
 
   return (
     <section id="ve-dana" className="w-full bg-surface py-space-xl scroll-mt-20">
@@ -146,7 +170,7 @@ export default function AboutDanaSection() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-            {ANCIENT_CITATIONS.map((item, idx) => (
+            {ancientCitations.map((item, idx) => (
               <div
                 key={idx}
                 className="p-space-lg rounded-2xl bg-surface-container-low border border-outline-variant/40 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
@@ -215,7 +239,7 @@ export default function AboutDanaSection() {
 
               {/* Box trích dẫn danh nhân */}
               <div className="mt-space-xs space-y-2.5">
-                {PROMINENT_FIGURES.map((fig, i) => (
+                {prominentFigures.map((fig, i) => (
                   <div
                     key={i}
                     className="p-3 rounded-xl bg-surface-container-low border border-outline-variant/30 text-xs sm:text-sm"
@@ -294,7 +318,7 @@ export default function AboutDanaSection() {
 
             {/* Bộ chọn góc nhìn nhanh */}
             <div className="flex items-center gap-1.5 bg-surface-container-high p-1 rounded-xl self-start md:self-auto border border-outline-variant/30">
-              {HOUSE_PHOTOS.map((photo, index) => (
+              {housePhotos.map((photo, index) => (
                 <button
                   key={photo.id}
                   onClick={() => setSelectedPhotoIndex(index)}
@@ -366,7 +390,7 @@ export default function AboutDanaSection() {
 
                 {/* 3 Thumbs Grid */}
                 <div className="grid grid-cols-3 gap-2">
-                  {HOUSE_PHOTOS.map((photo, idx) => (
+                  {housePhotos.map((photo, idx) => (
                     <button
                       key={photo.id}
                       onClick={() => setSelectedPhotoIndex(idx)}

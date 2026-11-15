@@ -218,9 +218,8 @@ export default function DanaLifeCarousel() {
           {slides.map((slide, idx) => (
             <div
               key={slide.id}
-              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                idx === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-              }`}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+                }`}
             >
               <img
                 src={slide.image}
@@ -326,11 +325,10 @@ export default function DanaLifeCarousel() {
                   setCurrentIndex(idx);
                   setProgress(0);
                 }}
-                className={`relative flex items-center gap-2 p-1 sm:p-1.5 rounded-2xl border transition-all cursor-pointer ${
-                  idx === currentIndex
+                className={`relative flex items-center gap-2 p-1 sm:p-1.5 rounded-2xl border transition-all cursor-pointer ${idx === currentIndex
                     ? "bg-surface-container-lowest border-primary shadow-md ring-2 ring-primary/30"
                     : "bg-surface-container-low/60 border-transparent hover:bg-surface-container hover:border-outline-variant/40 opacity-75 hover:opacity-100"
-                }`}
+                  }`}
                 title={slide.title}
               >
                 <div className="w-12 h-8 sm:w-16 sm:h-10 rounded-xl overflow-hidden bg-surface-container shrink-0">

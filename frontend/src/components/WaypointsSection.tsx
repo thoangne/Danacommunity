@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Shirt,
   Sun,
@@ -13,6 +13,8 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { WAYPOINTS } from "../data/champaData";
+import { getWaypoints } from "../services/heritageService";
+import type { Waypoint } from "../types/heritage";
 import {
   BAOH_DANA_TOUR_STATIONS,
   type TourGuideStation,
@@ -29,9 +31,22 @@ export default function WaypointsSection({
   activeStation,
   onSelectStation,
 }: WaypointsSectionProps) {
+  const [waypoints, setWaypoints] = useState<Waypoint[]>(WAYPOINTS);
   const [selectedStationForModal, setSelectedStationForModal] =
     useState<TourGuideStation | null>(null);
   const [isCommentaryModalOpen, setIsCommentaryModalOpen] = useState(false);
+
+  useEffect(() => {
+    let isMounted = true;
+    getWaypoints().then((data) => {
+      if (isMounted && data && data.length > 0) {
+        setWaypoints(data);
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const handleOpenCommentary = (stationId: number, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
@@ -64,7 +79,7 @@ export default function WaypointsSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
           {/* Left Column: Interactive Station List (8 stations) */}
           <div className="lg:col-span-5 flex flex-col gap-space-sm max-h-[720px] overflow-y-auto pr-1" id="stations-list">
-            {WAYPOINTS.map((w) => {
+            {waypoints.map((w) => {
               const isActive = w.id === activeStation;
 
               return (

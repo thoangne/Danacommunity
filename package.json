@@ -21,6 +21,8 @@
     "db:rollback": "npm run migrate:rollback --prefix backend",
     "db:status": "npm run migrate:status --prefix backend",
     "db:seed": "npm run seed --prefix backend",
+    "db:sync:supabase": "npm run db:sync:supabase --prefix backend",
+    "db:sync:prod": "npm run db:sync:prod --prefix backend",
     "deploy:cloudrun": "gcloud run deploy champa-web --source . --region asia-southeast1 --allow-unauthenticated"
   },
   "keywords": ["champa", "panduranga", "tourism", "heritage", "react", "express"],

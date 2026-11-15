@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import BottomNav from "../components/BottomNav";
 import AudioPlayerBar from "../components/AudioPlayerBar";
 import { ARTISANS } from "../data/champaData";
+import { getArtisans } from "../services/heritageService";
 import type { Artisan } from "../types/heritage";
 import {
   ArtisansHeroSection,
@@ -26,6 +27,19 @@ export default function ArtisansPage() {
   const location = useLocation();
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [selectedVillage, setSelectedVillage] = useState<string>("all");
+  const [artisansList, setArtisansList] = useState<Artisan[]>(ARTISANS);
+
+  useEffect(() => {
+    let isMounted = true;
+    getArtisans().then((data) => {
+      if (isMounted && data && data.length > 0) {
+        setArtisansList(data);
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   // State Modal đặt hẹn ghé thăm xưởng / lớp học trải nghiệm
   const [bookingArtisan, setBookingArtisan] = useState<Artisan | null>(null);
@@ -53,16 +67,16 @@ export default function ArtisansPage() {
       ...cfg,
       count:
         cfg.id === "all"
-          ? ARTISANS.length
-          : ARTISANS.filter((a) => a.village === cfg.id).length,
+          ? artisansList.length
+          : artisansList.filter((a) => a.village === cfg.id).length,
     }));
-  }, []);
+  }, [artisansList]);
 
   // Filtered artisans based on active village tab
   const filteredArtisans = useMemo(() => {
-    if (selectedVillage === "all") return ARTISANS;
-    return ARTISANS.filter((a) => a.village === selectedVillage);
-  }, [selectedVillage]);
+    if (selectedVillage === "all") return artisansList;
+    return artisansList.filter((a) => a.village === selectedVillage);
+  }, [selectedVillage, artisansList]);
 
   const handleOpenBooking = (
     artisan: Artisan,
@@ -102,7 +116,7 @@ export default function ArtisansPage() {
 
         {/* 4. Lớp học nghề & Trải nghiệm thực tế tại làng */}
         <ArtisanWorkshopsSection
-          artisans={ARTISANS}
+          artisans={artisansList}
           onSelectWorkshop={(artisan, type) => handleOpenBooking(artisan, type)}
         />
 

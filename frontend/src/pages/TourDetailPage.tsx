@@ -33,6 +33,8 @@ import Footer from "../components/Footer";
 import BottomNav from "../components/BottomNav";
 import AudioPlayerBar from "../components/AudioPlayerBar";
 import { TOURS } from "../data/champaData";
+import { getTours } from "../services/heritageService";
+import type { Tour } from "../types/heritage";
 import {
   BAOH_DANA_TOUR_STATIONS,
   type TourGuideStation,
@@ -48,7 +50,21 @@ export default function TourDetailPage() {
   const { tourSlug } = useParams<{ tourSlug: string }>();
 
   // Tìm tour theo slug hoặc mặc định tour 1
-  const tour = TOURS.find((t) => t.slug === tourSlug) ?? TOURS[0];
+  const defaultTour = TOURS.find((t) => t.slug === tourSlug) ?? TOURS[0];
+  const [tour, setTour] = useState<Tour>(defaultTour);
+
+  useEffect(() => {
+    let isMounted = true;
+    getTours().then((toursList) => {
+      if (isMounted && toursList && toursList.length > 0) {
+        const found = toursList.find((t) => t.slug === tourSlug) ?? toursList[0];
+        if (found) setTour(found);
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, [tourSlug]);
 
   // YÊU CẦU: Đồng bộ liên kết trang - Tự động cuộn lên đầu khi chuyển tour
   useEffect(() => {

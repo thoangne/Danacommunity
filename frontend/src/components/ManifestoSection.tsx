@@ -1,9 +1,11 @@
+import { useState, useEffect } from "react";
 import {
   Handshake,
   Landmark,
   Award,
 } from "lucide-react";
 import { MANIFESTO_METRICS } from "../data/champaData";
+import { getPublicSettings } from "../services/heritageService";
 
 const METRIC_ICONS = {
   handshake: Handshake,
@@ -12,6 +14,19 @@ const METRIC_ICONS = {
 };
 
 export default function ManifestoSection() {
+  const [metrics, setMetrics] = useState(MANIFESTO_METRICS);
+
+  useEffect(() => {
+    let isMounted = true;
+    getPublicSettings().then((settings) => {
+      if (isMounted && settings?.manifesto_metrics && Array.isArray(settings.manifesto_metrics) && settings.manifesto_metrics.length > 0) {
+        setMetrics(settings.manifesto_metrics);
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
   return (
     <section id="triet-ly" className="w-full bg-surface-container-low py-space-xl border-y border-surface-container-high/60">
       <div className="max-w-7xl mx-auto px-margin-mobile xl:px-margin">
@@ -45,7 +60,7 @@ export default function ManifestoSection() {
 
         {/* 3 Impact Metric Cards Grid - Ẩn trên màn hình Smartphone (SP), hiển thị từ breakpoint md (Tablet/Desktop) */}
         <div className="hidden md:grid md:grid-cols-3 gap-gutter">
-          {MANIFESTO_METRICS.map((metric) => {
+          {metrics.map((metric) => {
             const IconComponent =
               METRIC_ICONS[metric.icon as keyof typeof METRIC_ICONS] ?? Handshake;
 

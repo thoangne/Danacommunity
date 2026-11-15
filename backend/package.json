@@ -11,6 +11,9 @@
     "migrate:make": "knex migrate:make",
     "seed": "knex seed:run",
     "seed:make": "knex seed:make",
+    "db:setup": "knex migrate:latest && knex seed:run",
+    "db:sync:supabase": "node scripts/sync-supabase.js",
+    "db:sync:prod": "NODE_ENV=production node scripts/sync-supabase.js",
     "start": "node server.js",
     "dev": "nodemon server.js"
   },
