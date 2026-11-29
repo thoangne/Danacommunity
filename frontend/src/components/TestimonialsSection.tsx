@@ -1,11 +1,26 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { FormEvent } from "react";
 import { BookOpen, CheckCircle, Download, Star } from "lucide-react";
 import { TESTIMONIALS } from "../data/champaData";
+import { getTestimonials } from "../services/heritageService";
+import type { Testimonial } from "../types/heritage";
 import { toast } from "./ui/sonner";
 
 export default function TestimonialsSection() {
   const [email, setEmail] = useState("");
+  const [testimonials, setTestimonials] = useState<Testimonial[]>(TESTIMONIALS);
+
+  useEffect(() => {
+    let isMounted = true;
+    getTestimonials().then((data) => {
+      if (isMounted && data && data.length > 0) {
+        setTestimonials(data);
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const handleDownloadGuide = (e: FormEvent) => {
     e.preventDefault();
@@ -41,7 +56,7 @@ export default function TestimonialsSection() {
 
         {/* 3 Testimonials Desktop Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-space-xl">
-          {TESTIMONIALS.map((t) => (
+          {testimonials.map((t) => (
             <div
               key={t.name}
               className="p-space-lg rounded-2xl bg-surface-container-lowest shadow-md flex flex-col justify-between border border-outline-variant/30 hover:shadow-lg transition-all"

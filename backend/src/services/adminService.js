@@ -1,304 +1,28 @@
 const fs = require("fs");
 const path = require("path");
 const { db } = require("../config/db");
+const cache = require("../config/cache");
 const activityLogService = require("./activityLogService");
 const storageService = require("./storageService");
-
-const DEFAULT_CAROUSEL_SLIDES = [
-  {
-    id: 1,
-    title: "Tháp Cổ Po Klong Garai - Đỉnh Cao Nghệ Thuật Champa",
-    subtitle: "Kalan ngàn năm trên đồi Trầu - Đô thành Panduranga",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBWzz5wVWN2Rre_bf3lzTZ89szZW61A19gyuIM1D6eHB2bgjSvLJ2IjqYRR2_FvWNOaiuYH_mZKTaaCYHyrAo6Y-MHZRm5QMjTQqVYlWO-UTZpP7j-38TvaXGvTC0E43MbjaK6OcYizspkYPA97vZ7ux2qQedU074FLdyFMB7zxmwJM_GGaJUJxVOmC--t3UtTdUYuMj2PhxbPFLX9SyKZLF-p5BPhi_fHZpOUSInajqnNWFka72rYwew=s0",
-    link: "/kham-pha/thap-po-klong-garai",
-    order: 1,
-    isActive: true,
-  },
-  {
-    id: 2,
-    title: "Làng Gốm Bàu Trúc - Kỹ Nghệ Đất Nung Không Bàn Xoay",
-    subtitle: "Di sản văn hóa phi vật thể đại diện nhân loại UNESCO",
-    image: "/images/dana-life/IMG_9911.JPG",
-    link: "/san-pham?village=bau-truc",
-    order: 2,
-    isActive: true,
-  },
-  {
-    id: 3,
-    title: "Làng Dệt Thổ Cẩm Mỹ Nghiệp - Sợi Chỉ Vàng Katê",
-    subtitle: "Hoa văn cổ hoàng cung dệt từ thảo mộc thiên nhiên",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDXDHM6yk37AcZTWKD2kHI9jPGZKP1I4JY5yxSnfX4BbftErgSz5JHk80zz2TUzC_obO4A9NMXDFx8yx6BPBGmoGhCEaCXQvDZl1oXbqVoWkpJ3biH8-ERIAfE760E73pitqQdKh1Cszx9wZVscKNWrs_AhSvA-Knlo8t0FpNAlnZWyKlwoQFLeUtM0rrVeqUM5MhUYT5g8PyjacjFmVVYeo1XjeHE7PUh2mJzLoBrzGxvfV-vafEjkXA=s0",
-    link: "/san-pham?village=my-nghiep",
-    order: 3,
-    isActive: true,
-  },
-  {
-    id: 4,
-    title: "Đền Tháp Po Rome - Vị Vua Cuối Cùng Trên Đồi Đá",
-    subtitle: "Dấu ấn vương triều và nghi thức tế lễ cổ truyền",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAzljZH7__gmKglHYhA2NZtHh2wp1_j6eufhB24fW5dLEg6Q3iVPhcklfXTyfQfftG0s3kkeFa45XwJi0fI0t965d-lV9hy3Bp86bWdiRgQjJMFwqoPZzvC1Puek_bg_vu8Hy90bDTysgtbAXLReE5kLRMopjTkjh5Fgl-uWE2PDhyzuKEA3B_xFsrORw9XqbKdNdrSvBBD0BLP1ezotbfBBmrZCZNeWb86lbUY2kjNCncvJkPSIpv7pA=s0",
-    link: "/bai-viet",
-    order: 4,
-    isActive: true,
-  },
-  {
-    id: 5,
-    title: "Nhà cổ Dana",
-    subtitle: "Không gian kiến trúc truyền thống & nhịp sống thanh bình Palei Baoh Dana",
-    image: "/images/dana-life/IMG_3237.JPG",
-    link: "/tour",
-    order: 5,
-    isActive: true,
-  },
-];
-
-const DEFAULT_SITE_INFO = {
-  siteName: "Dana Community",
-  tagline: "Bảo tồn & phát huy giá trị di sản văn hóa Champa",
-  description:
-    "Cổng thông tin chuyên sâu về khảo cứu lịch sử, kiến trúc đền tháp Kalan, làng nghề gốm cổ Bàu Trúc, dệt thổ cẩm Mỹ Nghiệp và du lịch di sản cộng đồng Chăm.",
-  contactEmail: "admin@danacommunity.vn",
-  contactPhone: "0976 029 004",
-  address: "Chất Thường, Phước Hậu, Khánh Hoà",
-};
+const {
+  DEFAULT_CAROUSEL_SLIDES,
+  DEFAULT_SITE_INFO,
+  DEFAULT_BOOKING_OPTIONS,
+  DEFAULT_MANIFESTO_METRICS,
+  DEFAULT_MANIFESTO_STATS,
+  DEFAULT_ABOUT_PHOTOS,
+  DEFAULT_ABOUT_CITATIONS,
+  DEFAULT_ABOUT_FIGURES,
+  DEFAULT_ARTISANS,
+  DEFAULT_CRAFT_CATEGORIES,
+  DEFAULT_CRAFT_PRODUCTS,
+} = require("../fixtures/adminDefaults");
 
 class AdminService {
   constructor() {
-    this.mockArtisans = new Map([
-      [
-        1,
-        {
-          id: 1,
-          name: "Muk Đàng Thị Phan",
-          slug: "muk-dang-thi-phan",
-          title: "Nghệ nhân Ưu tú Bàu Trúc",
-          experience: "58 năm giữ lửa • Đệ nhất bàn tay vàng gốm mẹ",
-          years_of_dedication: 58,
-          village: "Làng gốm Bàu Trúc",
-          specialty: "Gốm đất nung lộ thiên không bàn xoay",
-          achievements: [
-            "Nghệ nhân Ưu tú được Chủ tịch nước phong tặng",
-            "Đại diện Việt Nam trình diễn di sản tại UNESCO Paris",
-            "Truyền dạy kỹ thuật làm gốm cho hơn 120 học viên trẻ",
-          ],
-          workshop_location: "Khu phố Bàu Trúc, Thị trấn Phước Dân, Ninh Phước",
-          quote:
-            "Người Chăm làm gốm bằng đôi chân đi giật lùi, xoay quanh chiếc trụ đất. Đất dẻo theo tâm người, lửa đỏ theo lòng người. Mình thương đất thì đất nuôi mình sống rạng rỡ.",
-          bio: "Muk Phan là một trong những nghệ nhân tiêu biểu đại diện Việt Nam tham gia trình diễn tại trụ sở UNESCO Paris khi di sản gốm Chăm được ghi danh. Tại Bàu Trúc, bà đã truyền dạy kỹ thuật làm gốm không bàn xoay cho hơn 3 thế hệ con gái trong làng, bảo tồn trọn vẹn hồn cốt văn hóa mẫu hệ.",
-          schedule: "Lớp truyền dạy & Đón khách: Thứ Bảy & Chủ Nhật hàng tuần (08:30 - 16:30)",
-          avatar_image:
-            "https://lh3.googleusercontent.com/aida-public/AB6AXuBGoBQ0YTbgeC_aU74pGXo1oL2EIQvXidi293uM-D3IC3ytJg2Kb6n6-zQS893aL4Y-1ZeWUHgOy0CXn1RYU6Xg5ERRBTu44GX82RIfmSysT1lBGe11NxBc90UySzTISL4VfCfy2kwAwDqdhlo7-qSU4n9Wq149H7EgzP6jyN0S770xNmbtg8Bb8Sgmfn2GG91FQp1KF8UL6tZrnZDkKMgDqHyyIWjTGrAQtlhGDBIJVsnjy0rGg1nHJw",
-          hands_image: "/images/dana-life/IMG_9911.JPG",
-          badge_class: "bg-primary text-on-primary",
-          is_active: true,
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        },
-      ],
-      [
-        2,
-        {
-          id: 2,
-          name: "Nghệ nhân Phú Thị Mỡ",
-          slug: "nghe-nhan-phu-thi-mo",
-          title: "Nghệ nhân Thổ cẩm Mỹ Nghiệp",
-          experience: "45 năm dệt khung • Bậc thầy đồ án hoa văn Katê",
-          years_of_dedication: 45,
-          village: "Làng dệt Mỹ Nghiệp",
-          specialty: "Dệt luồn hoa văn cổ hoàng cung & Thảo mộc tự nhiên",
-          achievements: [
-            "Phục dựng thành công 20+ mẫu hoa văn Champa thế kỷ XVII",
-            "Nghệ nhân Bàn Tay Vàng Làng nghề truyền thống Việt Nam",
-            "Chủ nhiệm Hợp tác xã Dệt Thổ cẩm Mỹ Nghiệp",
-          ],
-          workshop_location: "Hợp tác xã Thổ cẩm Mỹ Nghiệp, Ninh Phước, Ninh Thuận",
-          quote:
-            "Hoa văn quả trám, hình thần Shiva hay chim công không chỉ để đẹp. Đó là chữ viết không lời của phụ nữ Chăm gởi gắm cho chồng con lúc đi làm xa.",
-          bio: "Bà Phú Thị Mỡ đã phục dựng thành công hơn 20 mẫu hoa văn hoàng cung Champa thế kỷ XVII tưởng chừng đã thất truyền, hoàn toàn sử dụng phẩm màu nhuộm từ thảo mộc thiên nhiên vùng đồi cát như vỏ trâm bầu, củ nâu và rễ cây rừng.",
-          schedule: "Không gian dệt: Hợp tác xã Dệt Mỹ Nghiệp • Đón khách các ngày trong tuần",
-          avatar_image:
-            "https://lh3.googleusercontent.com/aida-public/AB6AXuA9DOa0kU9XPSC4ElDUYdkw-HVXrxst6qmjl-lUQl29coyB3dJ9-vQbqfdakYBl6jppcYvq7Nih94eJY0xa602x9Lm9fSWkwUkez46Mou_js76LipE83WzU-xNC6p9A37bPiJRQnRypjtRBqPGz3udpwc7pbWEAirI405yrHUOQpBqIg_hKppN7Wr772Erm11GCx3XktevmV50KpaZjljmWw7I8dpauAhny2KblbS9-SwL6i64m5yCz0A",
-          hands_image: "/images/dana-life/IMG_3237.JPG",
-          badge_class: "bg-secondary text-on-secondary",
-          is_active: true,
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        },
-      ],
-      [
-        3,
-        {
-          id: 3,
-          name: "Nghệ nhân Đàng Xem",
-          slug: "nghe-nhan-dang-xem",
-          title: "Bậc Thầy Chế Tác Nhạc Cụ Chăm",
-          experience: "48 năm giữ nhịp • Truyền nhân thanh âm thiêng Katê",
-          years_of_dedication: 48,
-          village: "Làng Chăm Hữu Đức",
-          specialty: "Chế tác trọn bộ nhạc khí: Kèn Saranai, Trống Paranưng & Ginăng",
-          achievements: [
-            "Bậc thầy chế tác nhạc cụ nghi lễ tiêu biểu vùng Panduranga",
-            "Nghệ nhân diễn xướng chính các mùa lễ hội Katê tháp Po Klong Garai",
-            "Đào tạo hơn 40 học trò giữ lửa nhạc khí dân tộc",
-          ],
-          workshop_location: "Thôn Hữu Đức, Xã Phước Hữu, Huyện Ninh Phước",
-          quote:
-            "Kèn Saranai làm từ gỗ mun, kẹp dăm lá buông thiêng. Tiếng kèn cất lên như ngọn gió Panduranga thổi bùng ký ức tiền nhân trong ngày hội Katê.",
-          bio: "Nghệ nhân Đàng Xem là bậc thầy hiếm hoi nắm giữ bí quyết chế tác thủ công trọn vẹn bộ ba nhạc khí nghi lễ Chăm: Kèn Saranai, Trống Paranưng và Trống Ginăng. Mỗi nhạc cụ qua tay ông đều được thử âm trực tiếp tại chân tháp cổ.",
-          schedule: "Không gian diễn xướng Hữu Đức • Đón khách theo lịch hẹn trước",
-          avatar_image: "/images/dana-life/IMG_9901.JPG",
-          hands_image: "/images/dana-life/IMG_9901.JPG",
-          badge_class: "bg-primary text-on-primary",
-          is_active: true,
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        },
-      ],
-      [
-        4,
-        {
-          id: 4,
-          name: "Nghệ nhân Đàng Năng Xoay",
-          slug: "nghe-nhan-dang-nang-xoay",
-          title: "Nghệ nhân Điêu Khắc Gốm Phù Điêu",
-          experience: "42 năm tạo tác • Phục dựng mỹ thuật đền tháp",
-          years_of_dedication: 42,
-          village: "Làng gốm Bàu Trúc",
-          specialty: "Điêu khắc phù điêu thần thoại Champa & Gốm mỹ nghệ cổ vật",
-          achievements: [
-            "Giải thưởng Tinh hoa Làng nghề Gốm Việt Nam",
-            "Tác giả hơn 50 tác phẩm phù điêu Apsara cỡ lớn tại các bảo tàng di sản",
-          ],
-          workshop_location: "Xưởng điêu khắc gốm mỹ nghệ, Làng Bàu Trúc, Ninh Thuận",
-          quote:
-            "Từng thớ đất sét sông Quao qua bàn tay miết không cần bàn xoay, khi chạm khắc phù điêu Apsara là lúc linh hồn đền tháp sống lại trong từng vệt khói.",
-          bio: "Nghệ nhân Đàng Năng Xoay nổi tiếng với tài nghệ kết hợp gốm Bàu Trúc nung lộ thiên cùng nghệ thuật điêu khắc tượng thần, phù điêu Champa cổ được trưng bày tại nhiều triển lãm văn hóa trong và ngoài nước.",
-          schedule: "Xưởng gốm mỹ nghệ Bàu Trúc • Đón khách tham quan & học chạm khắc hàng ngày",
-          avatar_image:
-            "https://lh3.googleusercontent.com/aida-public/AB6AXuAd_yrvnJ_UmdnGzLVXjm5HJfxWX-epAuAP73cohAxtCHVP56EKuM52m07N2hY1obT1_Wmh6lUgDS8Ye5va33Sp_Ih3JQB5vwCQfB9tHTZWaggCM2XqEUXoaNx_-AKFbm6o3Qlh0IJLDyt4WaVcS1eO4R7ER_r7FvmnriVoglYc2JHMEote5IwsaQ4KO5jEbpEvgMErIntFFp0iOdJghlh9P7kXsJrT1xrzKEBAkfFj9OWLDV8DTpPJsg",
-          hands_image: "/images/dana-life/IMG_9898.JPG",
-          badge_class: "bg-primary text-on-primary",
-          is_active: true,
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        },
-      ],
-    ]);
-
-    this.mockCraftCategories = [
-      {
-        id: "gom-bau-truc",
-        label: "Gốm Bàu Trúc",
-        village: "Làng gốm Bàu Trúc",
-        description: "Gốm đất nung lộ thiên không bàn xoay độc bản.",
-        display_order: 1,
-      },
-      {
-        id: "tho-cam-my-nghiep",
-        label: "Thổ Cẩm Mỹ Nghiệp",
-        village: "Làng dệt Mỹ Nghiệp",
-        description: "Vải dệt thủ công hoa văn di sản Champa.",
-        display_order: 2,
-      },
-      {
-        id: "nhac-cu-huu-duc",
-        label: "Nhạc Khí Hữu Đức",
-        village: "Làng Chăm Hữu Đức",
-        description: "Nhạc cụ truyền thống nghi lễ Katê.",
-        display_order: 3,
-      },
-      {
-        id: "dieu-khac-my-nghe",
-        label: "Điêu Khắc Mỹ Nghệ",
-        village: "Làng gốm Bàu Trúc",
-        description: "Điêu khắc phù điêu tượng thần Champa.",
-        display_order: 4,
-      },
-    ];
-
-    this.mockCraftProducts = new Map([
-      [
-        "sp-01",
-        {
-          id: "sp-01",
-          name: "Bình Gốm Ngấn Khói Bàu Trúc Cổ Truyền",
-          slug: "binh-gom-ngan-khoi-bau-truc",
-          category_id: "gom-bau-truc",
-          village: "Làng gốm Bàu Trúc",
-          artisan_id: 1,
-          price_estimate: "1.850.000 ₫",
-          raw_price: 1850000,
-          materials: ["Đất sét trầm tích sông Quao", "Cát mịn mỏ đất hạt thô", "Khói rơm & vỏ trấu lộ thiên"],
-          dimensions: "Cao 45cm x Đường kính 28cm (Trọng lượng ~4.2kg)",
-          crafting_time: "18 - 22 ngày tạo tác",
-          badge: "Độc bản UNESCO",
-          badge_type: "unesco",
-          summary:
-            "Bình gốm vuốt tay thủ công 100% không bàn xoay, vệt khói loang độc bản hình thành tự nhiên trong hỏa lò lộ thiên rực rỡ.",
-          description:
-            "Tác phẩm tiêu biểu của Nghệ nhân Ưu tú Muk Đàng Thị Phan. Sử dụng kỹ thuật đi giật lùi truyền thống quay quanh khối đất nguyên bản. Từng đường vuốt ngón tay miết từ đáy lên miệng bình tạo nên độ cong thanh thoát.",
-          cultural_meaning:
-            "Hình dáng bình tượng trưng cho bầu vú Mẹ Xứ Sở Po Ino Nagar – cội nguồn sinh dưỡng của muôn loài. Đặt trong không gian sống mang lại năng lượng tĩnh tại, mộc mạc và chở che.",
-          crafting_steps: [
-            {
-              step: 1,
-              title: "Khai thác & Ủ đất sông Quao",
-              description: "Đất sét dẻo mịn lấy sâu dưới lòng sông Quao, phơi nỏ và đập nhỏ rồi ủ nước 7 ngày.",
-            },
-            {
-              step: 2,
-              title: "Đi giật lùi nắn vuốt tạo hình",
-              description: "Nghệ nhân dùng chân và thân mình xoay giật lùi quanh trụ đất, miết vải ướt tạo dáng.",
-            },
-          ],
-          images: [
-            "/images/dana-life/IMG_9911.JPG",
-            "https://lh3.googleusercontent.com/aida-public/AB6AXuAd_yrvnJ_UmdnGzLVXjm5HJfxWX-epAuAP73cohAxtCHVP56EKuM52m07N2hY1obT1_Wmh6lUgDS8Ye5va33Sp_Ih3JQB5vwCQfB9tHTZWaggCM2XqEUXoaNx_-AKFbm6o3Qlh0IJLDyt4WaVcS1eO4R7ER_r7FvmnriVoglYc2JHMEote5IwsaQ4KO5jEbpEvgMErIntFFp0iOdJghlh9P7kXsJrT1xrzKEBAkfFj9OWLDV8DTpPJsg",
-          ],
-          is_featured: true,
-          preservation_status: "Di sản phi vật thể đại diện nhân loại (UNESCO)",
-          stock_quantity: 3,
-          views_count: 450,
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        },
-      ],
-      [
-        "sp-02",
-        {
-          id: "sp-02",
-          name: "Khăn Choàng Thổ Cẩm Hoa Văn Chim Công Katê",
-          slug: "khan-choang-tho-cam-hoa-van-chim-cong-kate",
-          category_id: "tho-cam-my-nghiep",
-          village: "Làng dệt Mỹ Nghiệp",
-          artisan_id: 2,
-          price_estimate: "1.250.000 ₫",
-          raw_price: 1250000,
-          materials: ["Sợi bông thiên nhiên", "Nhuộm vỏ trâm bầu & rễ cây rừng"],
-          dimensions: "Dài 185cm x Rộng 60cm",
-          crafting_time: "12 ngày dệt tay",
-          badge: "Hoa văn Katê cổ",
-          badge_type: "traditional",
-          summary:
-            "Khăn choàng dệt thủ công trên khung cửi cổ, tái hiện hoa văn chim công Makara biểu trưng quý tộc Champa.",
-          description:
-            "Tác phẩm thủ công của Nghệ nhân Phú Thị Mỡ với họa tiết chim công hoàng gia đối xứng.",
-          cultural_meaning:
-            "Chim công Makara mang lại may mắn, thanh khiết và phẩm giá cao quý của người phụ nữ Chăm.",
-          crafting_steps: [],
-          images: ["/images/dana-life/IMG_3237.JPG"],
-          is_featured: true,
-          preservation_status: "Bảo tồn làng nghề truyền thống",
-          stock_quantity: 5,
-          views_count: 380,
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        },
-      ],
-    ]);
+    this.mockArtisans = new Map(DEFAULT_ARTISANS);
+    this.mockCraftCategories = DEFAULT_CRAFT_CATEGORIES;
+    this.mockCraftProducts = new Map(DEFAULT_CRAFT_PRODUCTS);
   }
   // =========================================================================
   // 1. DASHBOARD METRICS (CONCURRENT FETCHING VIA PROMISE.ALL)
@@ -1236,43 +960,79 @@ class AdminService {
   // 6. SITE SETTINGS
   // =========================================================================
   async getSettings() {
+    const cached = cache.get("settings:all");
+    if (cached) return cached;
+
     if (db) {
-      const rows = await db("site_settings").select("*");
-      const settings = {};
-      rows.forEach((r) => {
-        settings[r.key] = typeof r.value === "string" ? JSON.parse(r.value) : r.value;
-      });
-      if (
-        !settings.site_info ||
-        settings.site_info.contactEmail === "contact@champaweb.vn" ||
-        (settings.site_info.siteName && settings.site_info.siteName.includes("ChampaWeb"))
-      ) {
-        settings.site_info = {
-          ...DEFAULT_SITE_INFO,
-          ...(settings.site_info || {}),
-          siteName: DEFAULT_SITE_INFO.siteName,
-          tagline: DEFAULT_SITE_INFO.tagline,
-          description: DEFAULT_SITE_INFO.description,
-          contactEmail: DEFAULT_SITE_INFO.contactEmail,
-          contactPhone: DEFAULT_SITE_INFO.contactPhone,
-          address: DEFAULT_SITE_INFO.address,
-        };
+      try {
+        const rows = await db("site_settings").select("*");
+        const settings = {};
+        rows.forEach((r) => {
+          settings[r.key] = typeof r.value === "string" ? JSON.parse(r.value) : r.value;
+        });
+        if (
+          !settings.site_info ||
+          settings.site_info.contactEmail === "contact@champaweb.vn" ||
+          (settings.site_info.siteName && settings.site_info.siteName.includes("ChampaWeb"))
+        ) {
+          settings.site_info = {
+            ...DEFAULT_SITE_INFO,
+            ...(settings.site_info || {}),
+            siteName: DEFAULT_SITE_INFO.siteName,
+            tagline: DEFAULT_SITE_INFO.tagline,
+            description: DEFAULT_SITE_INFO.description,
+            contactEmail: DEFAULT_SITE_INFO.contactEmail,
+            contactPhone: DEFAULT_SITE_INFO.contactPhone,
+            address: DEFAULT_SITE_INFO.address,
+          };
+        }
+        if (settings.seo_defaults && settings.seo_defaults.metaTitle && settings.seo_defaults.metaTitle.includes("ChampaWeb")) {
+          settings.seo_defaults.metaTitle = settings.seo_defaults.metaTitle.replace(/ChampaWeb/gi, "Dana Community");
+        }
+        if (settings.social_links && settings.social_links.zalo && settings.social_links.zalo.includes("champaweb")) {
+          settings.social_links.zalo = settings.social_links.zalo.replace(/champaweb/gi, "danacommunity");
+        }
+        if (!settings.home_carousel || !Array.isArray(settings.home_carousel) || settings.home_carousel.length === 0) {
+          settings.home_carousel = DEFAULT_CAROUSEL_SLIDES;
+        }
+        if (!settings.booking_options) {
+          settings.booking_options = DEFAULT_BOOKING_OPTIONS;
+        }
+        if (!settings.manifesto_metrics) {
+          settings.manifesto_metrics = DEFAULT_MANIFESTO_METRICS;
+        }
+        if (!settings.manifesto_stats) {
+          settings.manifesto_stats = DEFAULT_MANIFESTO_STATS;
+        }
+        if (!settings.about_dana_photos) {
+          settings.about_dana_photos = DEFAULT_ABOUT_PHOTOS;
+        }
+        if (!settings.about_dana_ancient_citations) {
+          settings.about_dana_ancient_citations = DEFAULT_ABOUT_CITATIONS;
+        }
+        if (!settings.about_dana_prominent_figures) {
+          settings.about_dana_prominent_figures = DEFAULT_ABOUT_FIGURES;
+        }
+
+        cache.set("settings:all", settings, { ttlMs: 5 * 60 * 1000, tags: ["settings"] });
+        return settings;
+      } catch (err) {
+        console.warn("⚠️ [AdminService] Lỗi DB getSettings, dùng fallback in-memory:", err.message);
       }
-      if (settings.seo_defaults && settings.seo_defaults.metaTitle && settings.seo_defaults.metaTitle.includes("ChampaWeb")) {
-        settings.seo_defaults.metaTitle = settings.seo_defaults.metaTitle.replace(/ChampaWeb/gi, "Dana Community");
-      }
-      if (settings.social_links && settings.social_links.zalo && settings.social_links.zalo.includes("champaweb")) {
-        settings.social_links.zalo = settings.social_links.zalo.replace(/champaweb/gi, "danacommunity");
-      }
-      if (!settings.home_carousel || !Array.isArray(settings.home_carousel) || settings.home_carousel.length === 0) {
-        settings.home_carousel = DEFAULT_CAROUSEL_SLIDES;
-      }
-      return settings;
     }
-    return {
+
+    const fallback = {
       site_info: DEFAULT_SITE_INFO,
       home_carousel: DEFAULT_CAROUSEL_SLIDES,
+      booking_options: DEFAULT_BOOKING_OPTIONS,
+      manifesto_metrics: DEFAULT_MANIFESTO_METRICS,
+      manifesto_stats: DEFAULT_MANIFESTO_STATS,
+      about_dana_photos: DEFAULT_ABOUT_PHOTOS,
+      about_dana_ancient_citations: DEFAULT_ABOUT_CITATIONS,
+      about_dana_prominent_figures: DEFAULT_ABOUT_FIGURES,
     };
+    cache.set("settings:all", fallback, { ttlMs: 60 * 1000, tags: ["settings"] });
+    return fallback;
   }
 
   async getPublicSettings() {
@@ -1284,6 +1044,12 @@ class AdminService {
       home_carousel: Array.isArray(settings.home_carousel)
         ? settings.home_carousel.filter((s) => s.isActive !== false)
         : DEFAULT_CAROUSEL_SLIDES,
+      booking_options: settings.booking_options || DEFAULT_BOOKING_OPTIONS,
+      manifesto_metrics: settings.manifesto_metrics || DEFAULT_MANIFESTO_METRICS,
+      manifesto_stats: settings.manifesto_stats || DEFAULT_MANIFESTO_STATS,
+      about_dana_photos: settings.about_dana_photos || DEFAULT_ABOUT_PHOTOS,
+      about_dana_ancient_citations: settings.about_dana_ancient_citations || DEFAULT_ABOUT_CITATIONS,
+      about_dana_prominent_figures: settings.about_dana_prominent_figures || DEFAULT_ABOUT_FIGURES,
     };
   }
 
@@ -1324,6 +1090,8 @@ class AdminService {
       targetTitle: `Cài đặt [${key}]`,
       details: value,
     });
+
+    cache.invalidateTag("settings");
 
     return result;
   }

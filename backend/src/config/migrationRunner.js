@@ -88,6 +88,23 @@ async function runDatabaseMigrations() {
       console.log(`🎉 [MIGRATION] Áp dụng thành công ${log.length} migration mới (Batch #${batchNo}):`);
       log.forEach((file) => console.log(`   - ${file}`));
     }
+
+    // 3.5. Tự động kiểm tra và đồng bộ Seeder nếu bảng mới chưa có dữ liệu (Cloud Run Startup Auto-Sync)
+    try {
+      const hasWaypoints = await db.schema.hasTable("heritage_waypoints");
+      if (hasWaypoints) {
+        const countRes = await db("heritage_waypoints").count("id as count").first();
+        const waypointCount = parseInt(countRes?.count || "0", 10);
+        if (waypointCount === 0 || process.env.AUTO_SEED === "true") {
+          console.log("🌱 [AUTO-SEED] Phát hiện bảng di sản mới hoặc AUTO_SEED=true. Đang chạy seeder đồng bộ dữ liệu vào PostgreSQL...");
+          const seedModule = require("../../database/seeds/02_champa_data_migration_seed");
+          await seedModule.seed(db);
+          console.log("✅ [AUTO-SEED] Đồng bộ thành công dữ liệu di sản (waypoints, slides, settings) vào Database!");
+        }
+      }
+    } catch (seedErr) {
+      console.warn("⚠️ [AUTO-SEED] Bỏ qua seeder tự động:", seedErr.message);
+    }
   } catch (error) {
     console.error("❌ [MIGRATION ERROR] Lỗi nghiêm trọng khi thực thi migration:", error.message);
     if (NODE_ENV === "production") {

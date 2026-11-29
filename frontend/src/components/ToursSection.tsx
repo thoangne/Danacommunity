@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -6,9 +7,25 @@ import {
   MapPin,
 } from "lucide-react";
 import { TOURS } from "../data/champaData";
+import { getTours } from "../services/heritageService";
+import type { Tour } from "../types/heritage";
 
 export default function ToursSection() {
-  const danaTour = TOURS[0];
+  const [tours, setTours] = useState<Tour[]>(TOURS);
+
+  useEffect(() => {
+    let isMounted = true;
+    getTours().then((data) => {
+      if (isMounted && data && data.length > 0) {
+        setTours(data);
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const danaTour = tours[0] || TOURS[0];
 
   return (
     <section id="hanh-trinh" className="w-full bg-surface py-space-xl">

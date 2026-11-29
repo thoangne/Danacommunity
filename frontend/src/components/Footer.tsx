@@ -24,7 +24,7 @@ interface SocialLinks {
 }
 
 const DEFAULT_SITE_INFO: SiteInfo = {
-  siteName: "Dana Community",
+  siteName: "Dana Community Tourism",
   tagline: "Bảo tồn & phát huy giá trị di sản văn hóa Champa",
   description:
     "Cổng thông tin chuyên sâu về khảo cứu lịch sử, kiến trúc đền tháp Kalan, làng nghề gốm cổ Bàu Trúc, dệt thổ cẩm Mỹ Nghiệp và du lịch di sản cộng đồng Chăm.",
@@ -106,7 +106,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-surface-container-low text-on-surface border-t border-surface-container-high/60 shadow-[0_-2px_12px_rgba(36,25,21,0.03)] pb-20 md:pb-0">
+    <footer className="w-full bg-surface-container-low text-on-surface border-t border-surface-container-high/60 shadow-[0_-2px_12px_rgba(36,25,21,0.03)] pb-8 md:pb-0">
       <div className="max-w-7xl mx-auto px-margin-mobile xl:px-margin pt-space-xl pb-space-lg">
         {/* Main 4-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter mb-space-xl">
@@ -120,7 +120,7 @@ export default function Footer() {
               />
               <div className="flex flex-col">
                 <span className="font-serif text-2xl font-bold text-primary leading-tight">
-                  Dana Community
+                  Dana Community Tourism
                 </span>
                 <span className="font-label-sm text-[10px] uppercase tracking-widest text-secondary font-semibold">
                   Panduranga Living Heritage

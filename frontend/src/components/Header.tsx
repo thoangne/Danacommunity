@@ -34,6 +34,7 @@ interface HeaderProps {
 // Từ điển đa ngữ cho Navigation Header (Tiếng Việt & Tiếng Anh)
 const NAV_LABELS: Record<string, { vi: string; en: string }> = {
   "/dana-center": { vi: "Dana Center", en: "Dana Center" },
+  "/#ve-dana": { vi: "Về Dana", en: "About Dana" },
   "/tour": { vi: "Dana Tour", en: "Dana Tour" },
   "/bai-viet": { vi: "Bài Viết", en: "Articles" },
   "/nghe-nhan": { vi: "Chân dung nghệ nhân", en: "Master Artisans" },
@@ -237,7 +238,7 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
           : "bg-[#FAF9F6]/80 backdrop-blur-xs border-b border-[#DEDAD2]/40"
       }`}
     >
-      <div className="w-full max-w-[1680px] mx-auto h-16 xl:h-20 px-3 sm:px-6 lg:px-8 xl:px-12 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="w-full max-w-[1680px] mx-auto h-14 sm:h-16 xl:h-20 px-3 sm:px-6 lg:px-8 xl:px-12 flex items-center justify-between gap-2 sm:gap-4">
         {/* ========================================================
             1. VÙNG TRÁI: ĐỊNH DANH THƯƠNG HIỆU (BRAND EXPERIENCE)
             Logo nguyên bản sắc nét, phân cấp chữ sa thạch & than chì
@@ -257,7 +258,7 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
             />
             <div className="flex flex-col text-left min-w-0">
               <span className="text-[13px] sm:text-[15px] xl:text-[16px] text-[#24231F] font-bold tracking-tight leading-snug group-hover:text-[#8F4E00] transition-colors truncate">
-                Dana Community<span className="hidden sm:inline"> Tourism</span>
+                Dana Community Tourism
               </span>
               <span className="hidden sm:inline font-serif text-[11px] xl:text-[13px] text-[#77716A] leading-tight font-normal italic mt-0.5 tracking-wide truncate">
                 Panduranga Heritage
@@ -553,6 +554,48 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
             {mobileMenuOpen ? <X className="h-4 w-4 text-[#8F4E00]" /> : <Menu className="h-4 w-4" />}
           </Button>
         </div>
+      </div>
+
+      {/* ========================================================
+          3.5 THANH TAB ĐIỀU HƯỚNG TRƯỢT NGANG TRÊN MOBILE
+          Xuất hiện ngay trên đỉnh màn hình điện thoại giống laptop
+      ======================================================== */}
+      <div className="lg:hidden w-full border-t border-[#DEDAD2]/50 bg-[#FAF9F6]/95 backdrop-blur-md px-2.5 py-1.5 overflow-x-auto no-scrollbar flex items-center gap-1.5 select-none shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
+        {activeNavLinks.map((link) => {
+          const isRouteActive = link.href.includes("#")
+            ? location.pathname === (link.href.split("#")[0] || "/") &&
+              location.hash === link.href.substring(link.href.indexOf("#"))
+            : link.href === "/bai-viet"
+            ? location.pathname.startsWith("/bai-viet") ||
+              location.pathname.startsWith("/blog") ||
+              location.pathname.startsWith("/di-san")
+            : link.href === "/so-hoa-di-san"
+            ? location.pathname.startsWith("/so-hoa-di-san") ||
+              location.pathname.startsWith("/hinh-anh") ||
+              location.pathname.startsWith("/ngon-ngu") ||
+              location.pathname.startsWith("/ban-do")
+            : location.pathname.startsWith(link.href);
+
+          const translatedLabel =
+            language === "en" && NAV_LABELS[link.href]
+              ? NAV_LABELS[link.href].en
+              : NAV_LABELS[link.href]?.vi || link.label;
+
+          return (
+            <Link
+              key={link.href}
+              to={link.href}
+              onClick={() => handleNavClick(link.href)}
+              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 ${
+                isRouteActive
+                  ? "bg-[#8F4E00] text-white shadow-xs"
+                  : "bg-[#FAF4EF] text-[#55433C] hover:bg-[#F0EAE1] hover:text-[#24231F] border border-[#DEDAD2]/70"
+              }`}
+            >
+              {translatedLabel}
+            </Link>
+          );
+        })}
       </div>
 
       {/* ========================================================

@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { FormEvent } from 'react';
 import { CalendarDays, Send, Loader2 } from 'lucide-react';
 import { DESTINATION_OPTIONS, TRAVELER_OPTIONS } from '../data/champaData';
+import { getPublicSettings } from '../services/heritageService';
 import type { TripFormValues } from '../types/heritage';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
@@ -13,6 +14,8 @@ import { toast } from '../components/ui/sonner';
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 export default function TripPlannerSection() {
+  const [destinationOptions, setDestinationOptions] = useState<string[]>(DESTINATION_OPTIONS);
+  const [travelerOptions, setTravelerOptions] = useState<string[]>(TRAVELER_OPTIONS);
   const [form, setForm] = useState<TripFormValues>({
     destination: DESTINATION_OPTIONS[0],
     date: new Date().toISOString().slice(0, 10),
@@ -20,6 +23,23 @@ export default function TripPlannerSection() {
   });
   const [customerPhone, setCustomerPhone] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    let isMounted = true;
+    getPublicSettings().then((settings) => {
+      if (isMounted && settings?.booking_options) {
+        if (Array.isArray(settings.booking_options.destinations) && settings.booking_options.destinations.length > 0) {
+          setDestinationOptions(settings.booking_options.destinations);
+        }
+        if (Array.isArray(settings.booking_options.travelers) && settings.booking_options.travelers.length > 0) {
+          setTravelerOptions(settings.booking_options.travelers);
+        }
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const update = <K extends keyof TripFormValues>(key: K, value: TripFormValues[K]) =>
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -78,7 +98,7 @@ export default function TripPlannerSection() {
             <Select value={form.destination} onValueChange={(v) => update('destination', v)}>
               <SelectTrigger id="destination"><SelectValue /></SelectTrigger>
               <SelectContent>
-                {DESTINATION_OPTIONS.map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}
+                {destinationOptions.map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
@@ -93,7 +113,7 @@ export default function TripPlannerSection() {
               <Select value={form.travelers} onValueChange={(v) => update('travelers', v)}>
                 <SelectTrigger id="travelers"><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  {TRAVELER_OPTIONS.map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}
+                  {travelerOptions.map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}
                 </SelectContent>
               </Select>
             </div>

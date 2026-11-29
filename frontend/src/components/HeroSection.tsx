@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { FormEvent } from "react";
 import {
   ArrowRight,
@@ -17,6 +17,7 @@ import {
   HERO_IMAGE,
   TRAVELER_OPTIONS,
 } from "../data/champaData";
+import { getPublicSettings } from "../services/heritageService";
 import { toast } from "./ui/sonner";
 import {
   Select,
@@ -36,10 +37,34 @@ export default function HeroSection({
   onToggleAudio,
   isAudioPlaying = false,
 }: HeroSectionProps) {
+  const [destinationOptions, setDestinationOptions] = useState<string[]>(DESTINATION_OPTIONS);
+  const [experienceOptions, setExperienceOptions] = useState<string[]>(EXPERIENCE_OPTIONS);
+  const [travelerOptions, setTravelerOptions] = useState<string[]>(TRAVELER_OPTIONS);
+
   const [destination, setDestination] = useState(DESTINATION_OPTIONS[0]);
   const [date, setDate] = useState("2025-05-15");
   const [experience, setExperience] = useState(EXPERIENCE_OPTIONS[0]);
   const [travelers, setTravelers] = useState(TRAVELER_OPTIONS[0]);
+
+  useEffect(() => {
+    let isMounted = true;
+    getPublicSettings().then((settings) => {
+      if (isMounted && settings?.booking_options) {
+        if (Array.isArray(settings.booking_options.destinations) && settings.booking_options.destinations.length > 0) {
+          setDestinationOptions(settings.booking_options.destinations);
+        }
+        if (Array.isArray(settings.booking_options.experiences) && settings.booking_options.experiences.length > 0) {
+          setExperienceOptions(settings.booking_options.experiences);
+        }
+        if (Array.isArray(settings.booking_options.travelers) && settings.booking_options.travelers.length > 0) {
+          setTravelerOptions(settings.booking_options.travelers);
+        }
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const handleSearchTrip = (e: FormEvent) => {
     e.preventDefault();
@@ -190,7 +215,7 @@ export default function HeroSection({
                   <SelectValue placeholder="Chọn vùng di sản" />
                 </SelectTrigger>
                 <SelectContent>
-                  {DESTINATION_OPTIONS.map((opt) => (
+                  {destinationOptions.map((opt) => (
                     <SelectItem key={opt} value={opt}>
                       {opt}
                     </SelectItem>
@@ -223,7 +248,7 @@ export default function HeroSection({
                   <SelectValue placeholder="Chọn trải nghiệm" />
                 </SelectTrigger>
                 <SelectContent>
-                  {EXPERIENCE_OPTIONS.map((opt) => (
+                  {experienceOptions.map((opt) => (
                     <SelectItem key={opt} value={opt}>
                       {opt}
                     </SelectItem>
@@ -243,7 +268,7 @@ export default function HeroSection({
                   <SelectValue placeholder="Chọn số lượng khách" />
                 </SelectTrigger>
                 <SelectContent>
-                  {TRAVELER_OPTIONS.map((opt) => (
+                  {travelerOptions.map((opt) => (
                     <SelectItem key={opt} value={opt}>
                       {opt}
                     </SelectItem>

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import Header from "../components/Header";
-import ManifestoSection from "../components/ManifestoSection";
 import DanaLifeCarousel from "../components/DanaLifeCarousel";
-import ToursSection from "../components/ToursSection";
+import DanaTourSection from "../components/DanaTourSection";
+import ManifestoSection from "../components/ManifestoSection";
 import WaypointsSection from "../components/WaypointsSection";
 import ArtisansSection from "../components/ArtisansSection";
 import ChampaCommunityGallery from "../components/ChampaCommunityGallery";
@@ -19,15 +19,15 @@ export default function DanaHome() {
       <Header />
 
       {/* 2. Main Content Stream */}
-      <main className="w-full pt-16 xl:pt-20 bg-surface flex flex-col">
+      <main className="w-full pt-24 lg:pt-16 xl:pt-20 bg-surface flex flex-col">
         {/* BANNER SLIDER FULL-WIDTH NẰM NGAY ĐẦU TRANG */}
         <DanaLifeCarousel />
 
+        {/* Section: Dana Tour & Không Gian Nhà Cổ Palei Baoh Dana */}
+        <DanaTourSection />
+
         {/* Section: Triết lý Di sản */}
         <ManifestoSection />
-
-        {/* Section: Hành trình Độc bản */}
-        <ToursSection />
 
         {/* Section: Bản đồ Tuyến Khảo Cổ & Văn Hóa */}
         <WaypointsSection

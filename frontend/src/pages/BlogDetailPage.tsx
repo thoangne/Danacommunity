@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useParams } from "react-router-dom";
 import { X } from "lucide-react";
 import Header from "../components/Header";
@@ -155,7 +155,7 @@ export default function BlogDetailPage() {
       />
 
       {/* 3. Main Editorial Flow */}
-      <main className="w-full pt-16 xl:pt-20 bg-surface min-h-screen flex flex-col">
+      <main className="w-full pt-24 lg:pt-16 xl:pt-20 bg-surface min-h-screen flex flex-col">
         {/* Section 1: Article Header & Reading Controls */}
         <BlogDetailHeader
           article={article}

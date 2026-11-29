@@ -249,8 +249,7 @@ export const BAOH_DANA_TOUR_STATIONS: TourGuideStation[] = [
     openHours: "08:00 - 17:30 (Đón tiếp du khách theo lịch hẹn)",
     distance: "Cách trung tâm Phan Rang 8 km",
     rules: "Chào hỏi người cao tuổi trong làng, tôn trọng nếp sống và không gian sinh hoạt của các gia đình mẫu hệ.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuByRjv3i0FgHFxRrA7jzb_vp4kh7-P-4NrSYq9Zkk1lt5uKtg0Nqhq3LnRPLql0yHGiNMjL6ZdJ4bvwAco_jKoi5cKVVQyrhDXC_CtMT08OA5ogzdkhkYr96QFa4Jly_q9fjQIvrK6GcFT1JJlUR6bxy0yVImxdXGO8N5wDrB4tcuYiFJUP6SevjiPWkYr2orVSIoCNJDpVkrUBSCZVndc03_Kqs_3OkB2XPFgcw_7FdSU08jQAjDT5ZQ",
+    image: "/images/dana-life/nha_co_dana.png",
     badge: "Trạm 08 • Tọa độ Nhà Cổ Baoh Dana",
     badgeClass: "bg-emerald-700 text-white shadow-xs",
     highlights: [

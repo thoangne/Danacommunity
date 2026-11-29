@@ -7,6 +7,8 @@ const authRoutes = require("./authRoutes");
 const postRoutes = require("./postRoute");
 const adminRoutes = require("./adminRoutes");
 const craftRoutes = require("./craftRoutes");
+const heritageRoutes = require("./heritageRoutes");
+const heritageController = require("../controllers/heritageController");
 const adminController = require("../controllers/adminController");
 const { testConnection } = require("../config/db");
 const { NODE_ENV } = require("../config/env");
@@ -17,6 +19,14 @@ router.use("/newsletter", newsletterRoutes);
 router.use("/posts", postRoutes);
 router.use("/admin", adminRoutes);
 router.use("/craft", craftRoutes);
+router.use("/heritage", heritageRoutes);
+
+// Direct shortcut endpoints for Waypoints, Testimonials & Tours
+router.get("/waypoints", heritageController.getWaypoints);
+router.get("/waypoints/:slug", heritageController.getWaypointBySlug);
+router.get("/testimonials", heritageController.getTestimonials);
+router.get("/tours", heritageController.getTours);
+router.get("/tours/:slug", heritageController.getTourBySlug);
 
 // Public settings endpoint (Carousel, Site Info, Social Links, SEO)
 router.get("/settings/public", adminController.getPublicSettings);

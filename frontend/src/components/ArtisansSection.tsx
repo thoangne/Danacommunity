@@ -1,8 +1,24 @@
+import { useState, useEffect } from "react";
 import { ArrowRight, Quote } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ARTISANS } from "../data/champaData";
+import { getArtisans } from "../services/heritageService";
+import type { Artisan } from "../types/heritage";
 
 export default function ArtisansSection() {
+  const [artisans, setArtisans] = useState<Artisan[]>(ARTISANS);
+
+  useEffect(() => {
+    let isMounted = true;
+    getArtisans().then((data) => {
+      if (isMounted && data && data.length > 0) {
+        setArtisans(data);
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
   return (
     <section id="nghe-nhan" className="w-full bg-surface py-space-xl">
       <div className="max-w-7xl mx-auto px-margin-mobile xl:px-margin">
@@ -31,7 +47,7 @@ export default function ArtisansSection() {
 
         {/* Feature Split Section: Spotlight Master Artisans */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-gutter">
-          {ARTISANS.map((artisan) => (
+          {artisans.map((artisan) => (
             <div
               key={artisan.name}
               className="p-3.5 sm:p-space-lg rounded-2xl bg-surface-container-low shadow-sm sm:shadow-md flex flex-col justify-between border border-outline-variant/30 hover:shadow-lg transition-all"
