@@ -6,7 +6,6 @@ import {
   Clock,
   Compass,
   ShieldCheck,
-  Sparkles,
   ChevronLeft,
   ChevronRight,
   BookOpen,
@@ -195,7 +194,7 @@ export default function HeritageCommentaryModal({
           {/* Key Highlights */}
           <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/60">
             <h4 className="text-xs uppercase tracking-wider font-bold text-amber-900 flex items-center gap-1.5 mb-2">
-              <Sparkles className="w-3.5 h-3.5 text-amber-700" />
+              <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
               <span>Điểm nhấn di sản nổi bật</span>
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs text-amber-950 font-medium">

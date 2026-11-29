@@ -9,7 +9,6 @@ import {
   Globe,
   Newspaper,
   Landmark,
-  Sparkles,
   Image as ImageIcon,
   BookOpen,
   Scroll,
@@ -34,11 +33,12 @@ interface HeaderProps {
 
 // Từ điển đa ngữ cho Navigation Header (Tiếng Việt & Tiếng Anh)
 const NAV_LABELS: Record<string, { vi: string; en: string }> = {
+  "/dana-center": { vi: "Dana Center", en: "Dana Center" },
   "/tour": { vi: "Dana Tour", en: "Dana Tour" },
-  "/san-pham": { vi: "Sản phẩm", en: "Crafts & Products" },
-  "/nghe-nhan": { vi: "Chân dung nghệ nhân", en: "Master Artisans" },
   "/bai-viet": { vi: "Bài Viết", en: "Articles" },
-  "/so-hoa-di-san": { vi: "Số hoá di sản", en: "Digital Heritage" },
+  "/nghe-nhan": { vi: "Chân dung nghệ nhân", en: "Master Artisans" },
+  "/san-pham": { vi: "Sản phẩm", en: "Crafts & Products" },
+  "/so-hoa-di-san": { vi: "Dana Center", en: "Dana Center" },
 };
 
 const SUB_NAV_LABELS: Record<string, { vi: string; en: string; descVi: string; descEn: string }> = {
@@ -49,9 +49,9 @@ const SUB_NAV_LABELS: Record<string, { vi: string; en: string; descVi: string; d
     descEn: "Events, preservation & local life",
   },
   "/bai-viet?category=lich-su": {
-    vi: "Lịch sử",
-    en: "History",
-    descVi: "Vương triều, khảo cổ học & di tích ngàn năm",
+    vi: "1. Nghiên cứu",
+    en: "1. Heritage Research",
+    descVi: "Khảo cứu lịch sử, vương triều & di tích ngàn năm",
     descEn: "Dynasties, archaeology & ancient relics",
   },
   "/bai-viet?category=van-hoa": {
@@ -60,23 +60,23 @@ const SUB_NAV_LABELS: Record<string, { vi: string; en: string; descVi: string; d
     descVi: "Đền tháp, làng nghề gốm - dệt & lễ hội",
     descEn: "Towers, pottery, weaving & sacred festivals",
   },
-  "/so-hoa-di-san?tab=hinh-anh": {
-    vi: "Hình ảnh Văn hoá",
-    en: "Cultural Gallery",
-    descVi: "Kho ảnh nghệ thuật điền dã & bảo tàng số",
-    descEn: "Fieldwork photography & digital museum",
+  "/so-hoa-di-san?tab=van-bia": {
+    vi: "2. Số hoá di sản",
+    en: "2. Digital Heritage & Inscriptions",
+    descVi: "Bản dập bia ký sa thạch Sanskrit - Chăm",
+    descEn: "Sanskrit - Cham sandstone stele rubbings",
   },
   "/so-hoa-di-san?tab=ngon-ngu": {
-    vi: "Ngôn ngữ Chăm Akhar Thrah",
-    en: "Akhar Thrah Script",
+    vi: "3. Ngôn ngữ Chăm",
+    en: "3. Cham Akhar Thrah Script",
     descVi: "Ký tự cổ tương tác, âm thanh & từ điển số",
     descEn: "Interactive ancient script, audio & dictionary",
   },
-  "/so-hoa-di-san?tab=van-bia": {
-    vi: "Giải mã Văn bia Cổ",
-    en: "Ancient Inscriptions",
-    descVi: "Bản dập bia ký sa thạch Sanskrit - Chăm",
-    descEn: "Sanskrit - Cham sandstone stele rubbings",
+  "/so-hoa-di-san?tab=hinh-anh": {
+    vi: "4. Hình ảnh văn hoá",
+    en: "4. Cultural Gallery",
+    descVi: "Kho ảnh nghệ thuật điền dã & bảo tàng số",
+    descEn: "Fieldwork photography & digital museum",
   },
 };
 
@@ -92,7 +92,7 @@ const SUB_MENU_ICONS: Record<string, { icon: typeof Newspaper; color: string; bg
     bg: "bg-[#FDF2EE]",
   },
   "/bai-viet?category=van-hoa": {
-    icon: Sparkles,
+    icon: Compass,
     color: "text-[#B85A32]",
     bg: "bg-[#FFF5EE]",
   },
@@ -128,6 +128,7 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openMobileSubMenus, setOpenMobileSubMenus] = useState<Record<string, boolean>>({
+    "/dana-center": true,
     "/bai-viet": true,
     "/so-hoa-di-san": true,
   });
@@ -278,8 +279,9 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
               ? location.pathname.startsWith("/bai-viet") ||
                 location.pathname.startsWith("/blog") ||
                 location.pathname.startsWith("/di-san")
-              : link.href === "/so-hoa-di-san"
+              : link.href === "/dana-center" || link.href === "/so-hoa-di-san"
               ? location.pathname.startsWith("/so-hoa-di-san") ||
+                location.pathname.startsWith("/dana-center") ||
                 location.pathname.startsWith("/hinh-anh") ||
                 location.pathname.startsWith("/ngon-ngu") ||
                 location.pathname.startsWith("/ban-do")
@@ -580,6 +582,11 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
               const isRouteActive = link.href.includes("#")
                 ? location.pathname === (link.href.split("#")[0] || "/") &&
                   location.hash === link.href.substring(link.href.indexOf("#"))
+                : link.href === "/dana-center" || link.href === "/so-hoa-di-san"
+                ? location.pathname.startsWith("/so-hoa-di-san") ||
+                  location.pathname.startsWith("/dana-center") ||
+                  location.pathname.startsWith("/hinh-anh") ||
+                  location.pathname.startsWith("/ngon-ngu")
                 : location.pathname.startsWith(link.href);
 
               const translatedLabel =

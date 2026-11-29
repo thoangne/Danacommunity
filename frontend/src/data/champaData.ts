@@ -193,6 +193,7 @@ export const ARTISANS: Artisan[] = [
     name: 'Muk Đàng Thị Phan',
     slug: 'muk-dang-thi-phan',
     title: 'Nghệ nhân Ưu tú Bàu Trúc',
+    categoryKey: 'gom',
     experience: '58 năm giữ lửa • Đệ nhất bàn tay vàng gốm mẹ',
     village: 'Làng gốm Bàu Trúc',
     specialty: 'Gốm đất nung lộ thiên không bàn xoay',
@@ -219,6 +220,7 @@ export const ARTISANS: Artisan[] = [
     name: 'Nghệ nhân Phú Thị Mỡ',
     slug: 'nghe-nhan-phu-thi-mo',
     title: 'Nghệ nhân Thổ cẩm Mỹ Nghiệp',
+    categoryKey: 'det',
     experience: '45 năm dệt khung • Bậc thầy đồ án hoa văn Katê',
     village: 'Làng dệt Mỹ Nghiệp',
     specialty: 'Dệt luồn hoa văn cổ hoàng cung & Thảo mộc tự nhiên',
@@ -245,6 +247,7 @@ export const ARTISANS: Artisan[] = [
     name: 'Nghệ nhân Đàng Xem',
     slug: 'nghe-nhan-dang-xem',
     title: 'Bậc Thầy Chế Tác Nhạc Cụ Chăm',
+    categoryKey: 'dan-gian',
     experience: '48 năm giữ nhịp • Truyền nhân thanh âm thiêng Katê',
     village: 'Làng Chăm Hữu Đức',
     specialty: 'Chế tác trọn bộ nhạc khí: Kèn Saranai, Trống Paranưng & Ginăng',
@@ -271,6 +274,7 @@ export const ARTISANS: Artisan[] = [
     name: 'Nghệ nhân Đàng Năng Xoay',
     slug: 'nghe-nhan-dang-nang-xoay',
     title: 'Nghệ nhân Điêu Khắc Gốm Phù Điêu',
+    categoryKey: 'gom',
     experience: '42 năm tạo tác • Phục dựng mỹ thuật đền tháp',
     village: 'Làng gốm Bàu Trúc',
     specialty: 'Điêu khắc phù điêu thần thoại Champa & Gốm mỹ nghệ cổ vật',
@@ -332,10 +336,33 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const PC_NAV_LINKS: PcNavLink[] = [
-  { href: '/', label: 'Trang chủ' },
+  {
+    href: '/dana-center',
+    label: 'Dana Center',
+    children: [
+      {
+        href: '/bai-viet?category=lich-su',
+        label: '1. Nghiên cứu',
+        desc: 'Khảo cứu lịch sử, vương triều & di tích ngàn năm',
+      },
+      {
+        href: '/so-hoa-di-san?tab=van-bia',
+        label: '2. Số hoá di sản',
+        desc: 'Giải mã văn bia sa thạch Sanskrit - Chăm cổ',
+      },
+      {
+        href: '/so-hoa-di-san?tab=ngon-ngu',
+        label: '3. Ngôn ngữ Chăm',
+        desc: 'Ký tự Akhar Thrah tương tác, âm thanh & từ điển',
+      },
+      {
+        href: '/so-hoa-di-san?tab=hinh-anh',
+        label: '4. Hình ảnh văn hoá',
+        desc: 'Kho ảnh nghệ thuật điền dã & bảo tàng số',
+      },
+    ],
+  },
   { href: '/tour', label: 'Dana Tour' },
-  { href: '/san-pham', label: 'Sản phẩm' },
-  { href: '/nghe-nhan', label: 'Chân dung nghệ nhân' },
   {
     href: '/bai-viet',
     label: 'Bài Viết',
@@ -357,27 +384,8 @@ export const PC_NAV_LINKS: PcNavLink[] = [
       },
     ],
   },
-  {
-    href: '/so-hoa-di-san',
-    label: 'Số hoá di sản',
-    children: [
-      {
-        href: '/so-hoa-di-san?tab=hinh-anh',
-        label: 'Hình ảnh Văn hoá',
-        desc: 'Kho ảnh nghệ thuật điền dã & bảo tàng số',
-      },
-      {
-        href: '/so-hoa-di-san?tab=ngon-ngu',
-        label: 'Ngôn ngữ Chăm Akhar Thrah',
-        desc: 'Ký tự cổ tương tác, âm thanh & từ điển số',
-      },
-      {
-        href: '/so-hoa-di-san?tab=van-bia',
-        label: 'Giải mã Văn bia Cổ',
-        desc: 'Bản dập bia ký sa thạch Sanskrit - Chăm',
-      },
-    ],
-  },
+  { href: '/nghe-nhan', label: 'Chân dung nghệ nhân' },
+  { href: '/san-pham', label: 'Sản phẩm' },
 ];
 
 export const DESTINATION_OPTIONS = [

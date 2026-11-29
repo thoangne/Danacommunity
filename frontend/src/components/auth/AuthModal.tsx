@@ -1,4 +1,5 @@
 import { useState, useEffect, type FormEvent, useMemo } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import {
   X,
@@ -14,7 +15,6 @@ import {
   ArrowLeft,
   KeyRound,
   AlertCircle,
-  Sparkles,
   Quote,
 } from "lucide-react";
 import { LOGO_URL } from "../../data/champaData";
@@ -198,11 +198,6 @@ export default function AuthModal() {
 
           {/* Center Content: Headline & Testimonial Card */}
           <div className="relative z-10 my-auto py-8">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-bold tracking-wide mb-4">
-              <Sparkles className="w-3 h-3 text-primary" />
-              <span>Nền tảng Du lịch Di sản Bản địa</span>
-            </div>
-
             <h3 className="font-serif text-2xl lg:text-3xl font-bold text-stone-900 leading-snug tracking-tight">
               Nơi trầm tích ngàn năm hòa cùng nhịp sống đương đại.
             </h3>
@@ -605,13 +600,21 @@ export default function AuthModal() {
           <div className="pt-3 mt-3 border-t border-stone-100 text-center">
             <p className="text-[10px] text-stone-400 leading-tight">
               Bằng việc tiếp tục, bạn đồng ý với{" "}
-              <a href="#dieu-khoan" className="underline hover:text-stone-700">
+              <Link
+                to="/dieu-khoan"
+                onClick={closeAuthModal}
+                className="underline hover:text-stone-700"
+              >
                 Điều khoản dịch vụ
-              </a>{" "}
+              </Link>{" "}
               &{" "}
-              <a href="#chinh-sach" className="underline hover:text-stone-700">
+              <Link
+                to="/dieu-khoan#dieu-2"
+                onClick={closeAuthModal}
+                className="underline hover:text-stone-700"
+              >
                 Chính sách bảo mật di sản
-              </a>
+              </Link>
               .
             </p>
           </div>

@@ -4,7 +4,6 @@ import {
   Quote,
   Calendar,
   MapPin,
-  Sparkles,
   ArrowRight,
   Flame,
   Check,
@@ -19,17 +18,17 @@ import { ARTISANS } from "../data/champaData";
 import { CRAFT_PRODUCTS } from "../data/productData";
 import { toast } from "../components/ui/sonner";
 
-const VILLAGE_TABS = [
+const ARTISAN_CRAFT_TABS = [
   { id: "all", label: "Tất cả nghệ nhân", count: 4 },
-  { id: "Làng gốm Bàu Trúc", label: "Gốm Bàu Trúc", count: 2 },
-  { id: "Làng dệt Mỹ Nghiệp", label: "Dệt Mỹ Nghiệp", count: 1 },
-  { id: "Làng Chăm Hữu Đức", label: "Âm nhạc Hữu Đức", count: 1 },
+  { id: "det", label: "Nghệ Nhân Dệt", count: 1 },
+  { id: "gom", label: "Nghệ Nhân Gốm", count: 2 },
+  { id: "dan-gian", label: "Nghệ nhân dân gian (Múa & nhạc cụ)", count: 1 },
 ];
 
 export default function ArtisansPage() {
   const location = useLocation();
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
-  const [selectedVillage, setSelectedVillage] = useState<string>("all");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
   // State Modal đặt hẹn ghé thăm xưởng
   const [bookingArtisan, setBookingArtisan] = useState<(typeof ARTISANS)[0] | null>(null);
@@ -57,9 +56,9 @@ export default function ArtisansPage() {
   }, [location.hash]);
 
   const filteredArtisans = useMemo(() => {
-    if (selectedVillage === "all") return ARTISANS;
-    return ARTISANS.filter((a) => a.village === selectedVillage);
-  }, [selectedVillage]);
+    if (selectedCategory === "all") return ARTISANS;
+    return ARTISANS.filter((a) => a.categoryKey === selectedCategory);
+  }, [selectedCategory]);
 
   const handleBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -164,17 +163,17 @@ export default function ArtisansPage() {
         </section>
 
         {/* ========================================================
-            2. Bộ lọc theo Làng nghề & Vùng di sản
+            2. Bộ lọc theo Lĩnh vực Nghệ thuật & Nghề truyền thống
         ======================================================== */}
         <section className="sticky top-16 xl:top-20 z-30 bg-surface/95 backdrop-blur-md border-b border-surface-container-high py-3 shadow-xs">
           <div className="max-w-7xl mx-auto px-margin-mobile xl:px-margin">
             <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-              {VILLAGE_TABS.map((tab) => {
-                const isActive = selectedVillage === tab.id;
+              {ARTISAN_CRAFT_TABS.map((tab) => {
+                const isActive = selectedCategory === tab.id;
                 return (
                   <button
                     key={tab.id}
-                    onClick={() => setSelectedVillage(tab.id)}
+                    onClick={() => setSelectedCategory(tab.id)}
                     className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all border shrink-0 flex items-center gap-2 ${
                       isActive
                         ? "bg-secondary text-white border-secondary shadow-xs"
@@ -282,8 +281,8 @@ export default function ArtisansPage() {
                       <div>
                         {/* Specialty pill */}
                         <div className="flex items-center gap-2 mb-1 sm:mb-2">
-                          <span className="text-[11px] sm:text-xs font-bold text-secondary flex items-center gap-1 uppercase tracking-wider">
-                            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                          <span className="text-[11px] sm:text-xs font-bold text-secondary flex items-center gap-1.5 uppercase tracking-wider">
+                            <span className="w-1.5 h-1.5 rounded-full bg-secondary shrink-0" />
                             {artisan.specialty || "Nghệ nhân truyền thống Champa"}
                           </span>
                         </div>

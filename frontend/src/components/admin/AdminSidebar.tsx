@@ -10,7 +10,7 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
-  Sparkles,
+  Landmark,
   Package,
   Award,
 } from "lucide-react";
@@ -162,7 +162,7 @@ export default function AdminSidebar({
             className="flex items-center gap-2.5 overflow-hidden group cursor-pointer"
           >
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#8F4E00] to-[#972F12] text-white flex items-center justify-center shrink-0 shadow-xs">
-              <Sparkles className="w-5 h-5" />
+              <Landmark className="w-5 h-5" />
             </div>
             {!isCollapsed && (
               <div className="flex flex-col truncate">

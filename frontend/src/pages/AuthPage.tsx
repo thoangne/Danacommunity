@@ -14,7 +14,6 @@ import {
   Check,
   AlertCircle,
   KeyRound,
-  Sparkles,
   Quote,
 } from "lucide-react";
 import { LOGO_URL } from "../data/champaData";
@@ -157,11 +156,6 @@ export default function AuthPage({ initialMode = "login" }: AuthPageProps) {
 
         {/* Center: Brand Manifesto & Core Value */}
         <div className="relative z-10 max-w-lg my-auto py-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[11px] font-semibold tracking-wide mb-6">
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
-            <span>Nền tảng Du lịch Di sản Bản địa</span>
-          </div>
-
           <h1 className="font-serif text-3xl xl:text-4xl 2xl:text-5xl font-bold text-stone-900 leading-tight tracking-tight">
             Nơi trầm tích ngàn năm hòa cùng nhịp sống đương đại.
           </h1>
@@ -580,13 +574,13 @@ export default function AuthPage({ initialMode = "login" }: AuthPageProps) {
         <div className="w-full max-w-[420px] mx-auto text-center pt-4 border-t border-stone-100">
           <p className="text-[11px] text-stone-400 leading-tight">
             Bằng việc tiếp tục, bạn đồng ý với{" "}
-            <a href="#dieu-khoan" className="underline hover:text-stone-700">
+            <Link to="/dieu-khoan" className="underline hover:text-stone-700">
               Điều khoản dịch vụ
-            </a>{" "}
+            </Link>{" "}
             và{" "}
-            <a href="#chinh-sach" className="underline hover:text-stone-700">
+            <Link to="/dieu-khoan#dieu-2" className="underline hover:text-stone-700">
               Chính sách bảo mật di sản
-            </a>
+            </Link>
             .
           </p>
         </div>

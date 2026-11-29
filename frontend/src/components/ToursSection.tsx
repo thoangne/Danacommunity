@@ -4,7 +4,6 @@ import {
   Clock,
   Star,
   MapPin,
-  Sparkles,
 } from "lucide-react";
 import { TOURS } from "../data/champaData";
 
@@ -17,10 +16,6 @@ export default function ToursSection() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-space-md">
           <div className="max-w-3xl">
-            <span className="font-label-md text-xs uppercase tracking-widest text-primary font-bold block mb-space-xs flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-primary" />
-              Sản Phẩm Trải Nghiệm Cốt Lõi • Dana Community
-            </span>
             <h2 className="font-serif text-3xl xl:text-4xl text-on-surface font-semibold">
               Dana Tour: Hành Trình 8 Điểm Chạm Palei Baoh Dana
             </h2>

@@ -6,7 +6,7 @@ import {
   ShieldCheck,
   Star,
   MapPin,
-  Sparkles,
+  Compass,
 } from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -51,7 +51,7 @@ export default function TourListPage() {
             {/* Main Heading Lockup */}
             <div className="flex flex-col gap-space-xs max-w-4xl">
               <div className="inline-flex items-center gap-space-xs px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/30 w-fit shadow-sm">
-                <Sparkles className="h-4 w-4 text-primary" />
+                <Compass className="h-4 w-4 text-primary" />
                 <span className="font-label-sm text-[11px] uppercase tracking-widest text-primary font-bold">
                   Sản Phẩm Trải Nghiệm Cốt Lõi
                 </span>
@@ -265,7 +265,7 @@ export default function TourListPage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-space-md">
               <div>
                 <span className="font-label-sm text-xs uppercase tracking-widest text-primary font-bold block mb-space-xs flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-primary" />
+                  <Compass className="w-3.5 h-3.5 text-primary" />
                   Cẩm Nang Thuyết Minh Điểm Chạm
                 </span>
                 <h3 className="font-serif text-2xl sm:text-3xl font-bold text-on-surface">

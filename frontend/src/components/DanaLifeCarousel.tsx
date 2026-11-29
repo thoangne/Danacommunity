@@ -350,17 +350,6 @@ export default function DanaLifeCarousel() {
               </button>
             ))}
           </div>
-
-          <div className="hidden sm:flex items-center gap-2 text-xs text-on-surface-variant font-mono">
-            <span>Dùng phím</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-surface-container-high border border-outline-variant font-mono text-[10px]">
-              &larr;
-            </kbd>
-            <kbd className="px-1.5 py-0.5 rounded bg-surface-container-high border border-outline-variant font-mono text-[10px]">
-              &rarr;
-            </kbd>
-            <span>để chuyển ảnh</span>
-          </div>
         </div>
       </div>
 

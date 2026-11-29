@@ -26,7 +26,7 @@ import {
   X,
   ChevronLeft,
   Loader2,
-  Sparkles,
+  Compass,
 } from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -705,7 +705,7 @@ export default function TourDetailPage() {
                   <div className="flex items-center gap-2">
                     <span className="w-6 h-0.5 bg-primary"></span>
                     <span className="font-label-sm text-xs uppercase tracking-widest text-primary font-bold flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-primary" />
+                      <Compass className="w-3.5 h-3.5 text-primary" />
                       Cẩm Nang Thuyết Minh Tuyến Điểm
                     </span>
                   </div>

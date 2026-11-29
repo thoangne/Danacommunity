@@ -17,6 +17,7 @@ const ProductListPage = lazy(() => import("./pages/ProductListPage"));
 const ArtisansPage = lazy(() => import("./pages/ArtisansPage"));
 const AuthPage = lazy(() => import("./pages/AuthPage"));
 const OAuthCallbackPage = lazy(() => import("./pages/OAuthCallbackPage"));
+const TermsOfServicePage = lazy(() => import("./pages/TermsOfServicePage"));
 
 // Admin CMS Modules (Tách chunk Lazy Load giúp giảm kích thước bundle trang người dùng)
 const AdminDashboardPage = lazy(() => import("./pages/admin/AdminDashboardPage"));
@@ -77,6 +78,12 @@ export default function App() {
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/di-san" element={<BlogPage />} />
 
+              {/* Điều khoản & Dịch vụ */}
+              <Route path="/dieu-khoan" element={<TermsOfServicePage />} />
+              <Route path="/dieu-khoan-dich-vu" element={<Navigate to="/dieu-khoan" replace />} />
+              <Route path="/terms" element={<Navigate to="/dieu-khoan" replace />} />
+              <Route path="/terms-of-service" element={<Navigate to="/dieu-khoan" replace />} />
+
               {/* Hệ thống Quản trị Nội dung Toàn diện (CMS Admin Management - Code Splitted) */}
               <Route path="/admin" element={<AdminDashboardPage />} />
               <Route path="/admin/articles" element={<AdminArticlesPage />} />
@@ -107,8 +114,9 @@ export default function App() {
               <Route path="/ngon-ngu" element={<Navigate to="/so-hoa-di-san?tab=ngon-ngu" replace />} />
               <Route path="/hinh-anh" element={<Navigate to="/so-hoa-di-san?tab=hinh-anh" replace />} />
 
-              {/* Phân hệ Số hoá di sản (Hình ảnh Văn hoá, Ngôn ngữ Chăm, Giải mã Văn bia) */}
+              {/* Phân hệ Số hoá di sản & Dana Center (Hình ảnh Văn hoá, Ngôn ngữ Chăm, Giải mã Văn bia) */}
               <Route path="/so-hoa-di-san" element={<DigitalHeritagePage />} />
+              <Route path="/dana-center" element={<Navigate to="/so-hoa-di-san" replace />} />
               <Route path="/ban-do" element={<Navigate to="/#ban-do" replace />} />
             </Routes>
           </Suspense>

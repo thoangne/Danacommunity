@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { isSupabaseConfigured, supabase } from "../lib/supabase";
-import { Loader2, Sparkles, AlertCircle, ArrowLeft } from "lucide-react";
+import { Loader2, ShieldCheck, AlertCircle, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 
 export default function OAuthCallbackPage() {
@@ -109,7 +109,7 @@ export default function OAuthCallbackPage() {
         ) : (
           <>
             <div className="w-16 h-16 bg-amber-100 text-amber-800 rounded-2xl mx-auto flex items-center justify-center shadow-xs animate-pulse">
-              <Sparkles className="w-8 h-8" />
+              <ShieldCheck className="w-8 h-8" />
             </div>
 
             <div className="space-y-2">

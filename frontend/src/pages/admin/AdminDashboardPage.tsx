@@ -9,7 +9,7 @@ import {
   Plus,
   ArrowUpRight,
   Clock,
-  Sparkles,
+  Landmark,
   CheckCircle2,
   AlertCircle,
   Loader2,
@@ -136,7 +136,7 @@ export default function AdminDashboardPage() {
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#8F4E00] via-[#972F12] to-[#58423C] p-6 sm:p-8 text-white shadow-md">
           <div className="relative z-10 max-w-2xl space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-white text-xs font-semibold tracking-wider uppercase border border-white/20">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <Landmark className="w-3.5 h-3.5 text-amber-300" />
               <span>Trung tâm Quản trị CMS Dana Community</span>
             </div>
             <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight">
@@ -178,7 +178,7 @@ export default function AdminDashboardPage() {
           </div>
           {/* Subtle background ornamentation */}
           <div className="absolute right-0 bottom-0 translate-x-8 translate-y-8 opacity-10 pointer-events-none">
-            <Sparkles className="w-80 h-80" />
+            <Landmark className="w-80 h-80" />
           </div>
         </div>
 

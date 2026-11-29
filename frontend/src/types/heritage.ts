@@ -78,6 +78,7 @@ export interface Artisan {
   name: string;
   slug?: string;
   title: string;
+  categoryKey?: 'det' | 'gom' | 'dan-gian' | string;
   experience: string;
   village: string;
   specialty?: string;

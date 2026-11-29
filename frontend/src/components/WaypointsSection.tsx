@@ -7,7 +7,6 @@ import {
   Waves,
   Mountain,
   Landmark,
-  Sparkles,
   Home,
   MapPin,
   ExternalLink,
@@ -47,10 +46,6 @@ export default function WaypointsSection({
       <div className="max-w-7xl mx-auto px-margin-mobile xl:px-margin">
         {/* Section Header */}
         <div className="max-w-3xl mb-space-xl">
-          <span className="font-label-md text-label-md uppercase tracking-widest text-primary font-bold block mb-space-xs flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-primary" />
-            <span>Bản đồ Điểm chạm Di sản • Tuyến Khảo cứu Panduranga</span>
-          </span>
           <h2 className="font-serif text-3xl xl:text-4xl text-on-surface font-semibold">
             Khảo cứu Tuyến đường Di sản Panduranga
           </h2>
@@ -105,7 +100,7 @@ export default function WaypointsSection({
                         {w.id === 4 && <Landmark className="h-3.5 w-3.5 text-amber-600" />}
                         {w.id === 5 && <Shirt className="h-3.5 w-3.5 text-purple-600" />}
                         {w.id === 6 && <ShoppingBag className="h-3.5 w-3.5 text-primary" />}
-                        {w.id === 7 && <Sparkles className="h-3.5 w-3.5 text-rose-600" />}
+                        {w.id === 7 && <Landmark className="h-3.5 w-3.5 text-rose-600" />}
                         {w.id === 8 && <Home className="h-3.5 w-3.5 text-emerald-700" />}
                         <span>{w.district}</span>
                       </span>

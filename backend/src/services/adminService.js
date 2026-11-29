@@ -62,7 +62,7 @@ const DEFAULT_SITE_INFO = {
     "Cổng thông tin chuyên sâu về khảo cứu lịch sử, kiến trúc đền tháp Kalan, làng nghề gốm cổ Bàu Trúc, dệt thổ cẩm Mỹ Nghiệp và du lịch di sản cộng đồng Chăm.",
   contactEmail: "admin@danacommunity.vn",
   contactPhone: "0976 029 004",
-  address: "Thôn Chất Thường, Xã Phước Hậu, Huyện Ninh Phước, Tỉnh Ninh Thuận",
+  address: "Chất Thường, Phước Hậu, Khánh Hoà",
 };
 
 class AdminService {

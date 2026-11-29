@@ -49,6 +49,9 @@ All implementation tasks must adhere to this sequence:
 - **Never commit, push, or deploy**: Git commits, pushes, and Cloud Run deployments require explicit user authorization.
 - **Preserve working tree changes**: Respect any preexisting uncommitted modifications in the user's workspace.
 - **Maintain backward compatibility**: Preserve existing public interfaces, route paths, and DB column conventions.
+- **Frontend UI & Anti-AI Cliché Rule**:
+  - **Strictly forbid AI-cliché icons**: NEVER use icons commonly associated with AI magic / chatbots / generative placeholders, specifically `Sparkles`, `Stars`, `Wand2`, `Bot` (e.g. from `lucide-react` or SVG elements with `class="lucide lucide-sparkles lucide-stars"`) to decorate headers, pill tags, badges, buttons, cards, or feature lists.
+  - **Use contextual & cultural iconography**: Use intentional domain-specific icons (e.g., `Compass`, `MapPin`, `Landmark`, `ShieldCheck`, `BookOpen`, `History`) or clean typographic badges instead. Preserve the authentic cultural aesthetic of Champa.
 
 ---
 

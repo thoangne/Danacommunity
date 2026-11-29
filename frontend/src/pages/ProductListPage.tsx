@@ -3,7 +3,6 @@ import { Link, useSearchParams } from "react-router-dom";
 import {
   Search,
   SlidersHorizontal,
-  Sparkles,
   ArrowRight,
   Eye,
   Check,
@@ -432,7 +431,7 @@ export default function ProductListPage() {
             {/* Empty state */}
             {filteredProducts.length === 0 ? (
               <div className="p-space-xl rounded-3xl bg-surface-container-low text-center border border-outline-variant/30 max-w-lg mx-auto my-12">
-                <Sparkles className="w-12 h-12 text-outline/50 mx-auto mb-3" />
+                <Search className="w-12 h-12 text-outline/50 mx-auto mb-3 stroke-1" />
                 <h3 className="font-serif text-lg font-bold text-on-surface">
                   Không tìm thấy tác phẩm phù hợp
                 </h3>

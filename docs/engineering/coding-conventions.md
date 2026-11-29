@@ -132,6 +132,9 @@ npm run deploy:cloudrun
 - **Cultural & Brand Alignment**:
   - Preserve regional Cham cultural identity (warm earth tones, terracotta, deep indigo, forest green, natural stone textures).
   - Use authentic cultural terminology (e.g., *Palei*, *Thang*, *Baoh Dana*, *Ging*, *Sukur*) rather than generic filler copy.
+- **Anti-AI Cliché & Iconography Rules**:
+  - **No AI Sparkles / Stars**: Strictly forbidden to use `Sparkles`, `Stars`, `Wand2`, `Bot` (e.g., `lucide-react` or `<svg class="lucide lucide-sparkles lucide-stars ...">`) to decorate badges, pills, section headings, or buttons.
+  - **Authentic Icons**: Replace with domain-specific icons (e.g., `Compass`, `MapPin`, `Landmark`, `ShieldCheck`, `History`) or clean typographic badges.
 
 ---
 

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { Mail, MapPin, Phone, Loader2, Sparkles, Compass, ShieldCheck } from "lucide-react";
+import { Mail, MapPin, Phone, Loader2, Compass, ShieldCheck } from "lucide-react";
 import { LOGO_URL } from "../data/champaData";
 import { toast } from "./ui/sonner";
 
@@ -30,7 +30,7 @@ const DEFAULT_SITE_INFO: SiteInfo = {
     "Cổng thông tin chuyên sâu về khảo cứu lịch sử, kiến trúc đền tháp Kalan, làng nghề gốm cổ Bàu Trúc, dệt thổ cẩm Mỹ Nghiệp và du lịch di sản cộng đồng Chăm.",
   contactEmail: "admin@danacommunity.vn",
   contactPhone: "0976 029 004",
-  address: "Thôn Chất Thường, Xã Phước Hậu, Huyện Ninh Phước, Tỉnh Ninh Thuận",
+  address: "Chất Thường, Phước Hậu, Khánh Hoà",
 };
 
 export default function Footer() {
@@ -126,11 +126,6 @@ export default function Footer() {
                   Panduranga Living Heritage
                 </span>
               </div>
-            </div>
-
-            <div className="flex items-center gap-2 text-xs text-secondary font-medium">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-              <span>{siteInfo.tagline}</span>
             </div>
           </div>
 
@@ -284,6 +279,10 @@ export default function Footer() {
             <span>© {currentYear} {siteInfo.siteName}. Bảo lưu mọi quyền di sản cộng đồng.</span>
           </div>
           <div className="flex flex-wrap items-center gap-space-sm sm:gap-space-md font-label-md text-[11px] sm:text-xs">
+            <Link to="/dieu-khoan" className="hover:text-primary transition-colors cursor-pointer">
+              Điều khoản & Dịch vụ
+            </Link>
+            <span>•</span>
             <span className="hover:text-primary transition-colors cursor-pointer">
               Quy tắc Ứng xử Di sản
             </span>
