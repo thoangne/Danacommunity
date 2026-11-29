@@ -148,7 +148,8 @@ export default function AuthPage({ initialMode = "login" }: AuthPageProps) {
           {/* Social One-Tap Authentication */}
           {mode !== "forgot" && (
             <SocialAuthButtons
-              onSocialLogin={handleSocialLogin}
+              onGoogleClick={() => handleSocialLogin("google")}
+              onFacebookClick={() => handleSocialLogin("facebook")}
               socialLoading={socialLoading}
               isLoading={isLoading}
             />
