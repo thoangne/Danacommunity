@@ -403,6 +403,8 @@ class PostService {
       excerpt: row.summary || row.excerpt || "",
       content: row.content,
       coverImage: row.featured_image || row.cover_image || "",
+      galleryImages: Array.isArray(row.gallery_images) ? row.gallery_images : [],
+      tags: Array.isArray(row.tags) ? row.tags : [],
       mainCategory: row.main_category,
       category: row.category_id || row.category || "craft",
       badge: row.badge,

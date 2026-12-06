@@ -69,15 +69,15 @@ export default function ArtisansPage() {
         cfg.id === "all"
           ? artisansList.length
           : artisansList.filter((a) => {
-              const cat =
-                a.categoryKey ||
-                (a.village.includes("dệt") || a.title.includes("Thổ cẩm")
-                  ? "det"
-                  : a.village.includes("gốm") || a.title.includes("Gốm")
+            const cat =
+              a.categoryKey ||
+              (a.village.includes("dệt") || a.title.includes("Thổ cẩm")
+                ? "det"
+                : a.village.includes("gốm") || a.title.includes("Gốm")
                   ? "gom"
                   : "dan-gian");
-              return cat === cfg.id;
-            }).length,
+            return cat === cfg.id;
+          }).length,
     }));
   }, [artisansList]);
 
@@ -90,8 +90,8 @@ export default function ArtisansPage() {
         (a.village.includes("dệt") || a.title.includes("Thổ cẩm")
           ? "det"
           : a.village.includes("gốm") || a.title.includes("Gốm")
-          ? "gom"
-          : "dan-gian");
+            ? "gom"
+            : "dan-gian");
       return cat === selectedCategory;
     });
   }, [selectedCategory, artisansList]);

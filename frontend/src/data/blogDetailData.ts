@@ -43,6 +43,7 @@ export interface BlogDetailArticle {
   coverImage: string;
   coverCaption: string;
   coverSource: string;
+  galleryImages?: string[];
   audioTitle: string;
   audioDuration: string;
   epigraphyQuote?: {

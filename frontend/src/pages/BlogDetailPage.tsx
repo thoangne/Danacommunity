@@ -70,6 +70,7 @@ export default function BlogDetailPage() {
               coverImage: raw.coverImage,
               coverCaption: raw.title,
               coverSource: "Kho tư liệu khảo cứu Panduranga",
+              galleryImages: Array.isArray(raw.galleryImages) ? raw.galleryImages : [],
               audioTitle: "Thanh âm kèn Saranai & Lễ hội",
               audioDuration: "03:45",
               chapters,
@@ -177,6 +178,7 @@ export default function BlogDetailPage() {
             <BlogDetailContent
               article={article}
               fontSize={fontSize}
+              onOpenLightbox={(img) => setLightboxImage(img)}
             />
 
             {/* Sticky Research Sidebar (4 cols) */}

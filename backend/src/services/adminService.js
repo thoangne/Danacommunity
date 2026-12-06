@@ -1590,20 +1590,20 @@ class AdminService {
     const materials = Array.isArray(data.materials)
       ? data.materials
       : data.materials
-      ? [data.materials]
-      : [];
+        ? [data.materials]
+        : [];
     const images =
       Array.isArray(data.images) && data.images.length > 0
         ? data.images
         : data.image
-        ? [data.image]
-        : ["/images/dana-life/IMG_9911.JPG"];
+          ? [data.image]
+          : ["/images/dana-life/IMG_9911.JPG"];
     const rawPrice =
       data.raw_price !== undefined
         ? parseFloat(data.raw_price)
         : data.rawPrice
-        ? parseFloat(data.rawPrice)
-        : 0;
+          ? parseFloat(data.rawPrice)
+          : 0;
     const priceEstimate =
       data.price_estimate?.trim() ||
       data.priceEstimate?.trim() ||
@@ -1618,8 +1618,8 @@ class AdminService {
       artisan_id: data.artisan_id
         ? parseInt(data.artisan_id, 10)
         : data.artisanId
-        ? parseInt(data.artisanId, 10)
-        : null,
+          ? parseInt(data.artisanId, 10)
+          : null,
       price_estimate: priceEstimate,
       raw_price: rawPrice,
       materials,
@@ -1636,8 +1636,8 @@ class AdminService {
         data.is_featured !== undefined
           ? Boolean(data.is_featured)
           : data.isFeatured !== undefined
-          ? Boolean(data.isFeatured)
-          : false,
+            ? Boolean(data.isFeatured)
+            : false,
       preservation_status:
         data.preservation_status?.trim() ||
         data.preservationStatus?.trim() ||

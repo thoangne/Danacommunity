@@ -232,11 +232,10 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-[90] transition-all duration-300 ${
-        isScrolled
+      className={`fixed top-0 left-0 w-full z-[90] transition-all duration-300 ${isScrolled
           ? "bg-[#FAF9F6]/92 backdrop-blur-md border-b border-[#DEDAD2]/80 shadow-[0_4px_24px_-4px_rgba(36,25,21,0.04)]"
           : "bg-[#FAF9F6]/80 backdrop-blur-xs border-b border-[#DEDAD2]/40"
-      }`}
+        }`}
     >
       <div className="w-full max-w-[1680px] mx-auto h-14 sm:h-16 xl:h-20 px-3 sm:px-6 lg:px-8 xl:px-12 flex items-center justify-between gap-2 sm:gap-4">
         {/* ========================================================
@@ -275,18 +274,18 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
           {activeNavLinks.map((link) => {
             const isRouteActive = link.href.includes("#")
               ? location.pathname === (link.href.split("#")[0] || "/") &&
-                location.hash === link.href.substring(link.href.indexOf("#"))
+              location.hash === link.href.substring(link.href.indexOf("#"))
               : link.href === "/bai-viet"
-              ? location.pathname.startsWith("/bai-viet") ||
+                ? location.pathname.startsWith("/bai-viet") ||
                 location.pathname.startsWith("/blog") ||
                 location.pathname.startsWith("/di-san")
-              : link.href === "/dana-center" || link.href === "/so-hoa-di-san"
-              ? location.pathname.startsWith("/so-hoa-di-san") ||
-                location.pathname.startsWith("/dana-center") ||
-                location.pathname.startsWith("/hinh-anh") ||
-                location.pathname.startsWith("/ngon-ngu") ||
-                location.pathname.startsWith("/ban-do")
-              : location.pathname.startsWith(link.href);
+                : link.href === "/dana-center" || link.href === "/so-hoa-di-san"
+                  ? location.pathname.startsWith("/so-hoa-di-san") ||
+                  location.pathname.startsWith("/dana-center") ||
+                  location.pathname.startsWith("/hinh-anh") ||
+                  location.pathname.startsWith("/ngon-ngu") ||
+                  location.pathname.startsWith("/ban-do")
+                  : location.pathname.startsWith(link.href);
 
             // Nhãn theo ngôn ngữ
             const translatedLabel =
@@ -385,11 +384,10 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
           {/* 3.1 Nút âm thanh Saranai - Acoustic Pill thanh lịch, KHÔNG nhấp nháy giật mắt */}
           <button
             onClick={handleAudioToggle}
-            className={`flex items-center justify-center gap-1.5 sm:gap-2 h-8 sm:h-9 px-2 sm:px-3 xl:px-3.5 rounded-full border text-xs transition-all duration-200 cursor-pointer ${
-              currentIsPlaying
+            className={`flex items-center justify-center gap-1.5 sm:gap-2 h-8 sm:h-9 px-2 sm:px-3 xl:px-3.5 rounded-full border text-xs transition-all duration-200 cursor-pointer ${currentIsPlaying
                 ? "bg-[#8F4E00]/10 border-[#8F4E00]/40 text-[#8F4E00] shadow-2xs font-semibold"
                 : "bg-transparent hover:bg-stone-200/40 border-[#DEDAD2] text-[#77716A] hover:text-[#24231F] font-medium"
-            }`}
+              }`}
             title={
               language === "vi"
                 ? "Bật/tắt thanh âm nhạc cụ Chăm (Saranai - Paranưng)"
@@ -399,15 +397,13 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
           >
             <span className="flex h-2 w-2 relative shrink-0">
               <span
-                className={`relative inline-flex rounded-full h-2 w-2 transition-colors ${
-                  currentIsPlaying ? "bg-[#8F4E00]" : "bg-[#77716A]"
-                }`}
+                className={`relative inline-flex rounded-full h-2 w-2 transition-colors ${currentIsPlaying ? "bg-[#8F4E00]" : "bg-[#77716A]"
+                  }`}
               ></span>
             </span>
             <AudioLines
-              className={`h-3.5 w-3.5 shrink-0 transition-colors ${
-                currentIsPlaying ? "text-[#8F4E00]" : "text-[#77716A]"
-              }`}
+              className={`h-3.5 w-3.5 shrink-0 transition-colors ${currentIsPlaying ? "text-[#8F4E00]" : "text-[#77716A]"
+                }`}
             />
             <span className="hidden xl:inline text-[11px] tracking-wide font-medium">
               {currentIsPlaying
@@ -460,8 +456,8 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
                       {user.provider === "google"
                         ? "Google Account"
                         : user.provider === "facebook"
-                        ? "Facebook Account"
-                        : "Champa Account"}
+                          ? "Facebook Account"
+                          : "Champa Account"}
                     </span>
                   </div>
 
@@ -523,9 +519,8 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
             <button
               type="button"
               onClick={() => handleLanguageChange("vi")}
-              className={`transition-colors cursor-pointer ${
-                language === "vi" ? "text-[#8F4E00] font-bold" : "text-[#77716A] hover:text-[#24231F]"
-              }`}
+              className={`transition-colors cursor-pointer ${language === "vi" ? "text-[#8F4E00] font-bold" : "text-[#77716A] hover:text-[#24231F]"
+                }`}
               title="Tiếng Việt"
             >
               VI
@@ -534,9 +529,8 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
             <button
               type="button"
               onClick={() => handleLanguageChange("en")}
-              className={`transition-colors cursor-pointer ${
-                language === "en" ? "text-[#8F4E00] font-bold" : "text-[#77716A] hover:text-[#24231F]"
-              }`}
+              className={`transition-colors cursor-pointer ${language === "en" ? "text-[#8F4E00] font-bold" : "text-[#77716A] hover:text-[#24231F]"
+                }`}
               title="English"
             >
               EN
@@ -564,17 +558,17 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
         {activeNavLinks.map((link) => {
           const isRouteActive = link.href.includes("#")
             ? location.pathname === (link.href.split("#")[0] || "/") &&
-              location.hash === link.href.substring(link.href.indexOf("#"))
+            location.hash === link.href.substring(link.href.indexOf("#"))
             : link.href === "/bai-viet"
-            ? location.pathname.startsWith("/bai-viet") ||
+              ? location.pathname.startsWith("/bai-viet") ||
               location.pathname.startsWith("/blog") ||
               location.pathname.startsWith("/di-san")
-            : link.href === "/so-hoa-di-san"
-            ? location.pathname.startsWith("/so-hoa-di-san") ||
-              location.pathname.startsWith("/hinh-anh") ||
-              location.pathname.startsWith("/ngon-ngu") ||
-              location.pathname.startsWith("/ban-do")
-            : location.pathname.startsWith(link.href);
+              : link.href === "/so-hoa-di-san"
+                ? location.pathname.startsWith("/so-hoa-di-san") ||
+                location.pathname.startsWith("/hinh-anh") ||
+                location.pathname.startsWith("/ngon-ngu") ||
+                location.pathname.startsWith("/ban-do")
+                : location.pathname.startsWith(link.href);
 
           const translatedLabel =
             language === "en" && NAV_LABELS[link.href]
@@ -586,11 +580,10 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
               key={link.href}
               to={link.href}
               onClick={() => handleNavClick(link.href)}
-              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 ${
-                isRouteActive
+              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 ${isRouteActive
                   ? "bg-[#8F4E00] text-white shadow-xs"
                   : "bg-[#FAF4EF] text-[#55433C] hover:bg-[#F0EAE1] hover:text-[#24231F] border border-[#DEDAD2]/70"
-              }`}
+                }`}
             >
               {translatedLabel}
             </Link>
@@ -624,13 +617,13 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
             {activeNavLinks.map((link, idx) => {
               const isRouteActive = link.href.includes("#")
                 ? location.pathname === (link.href.split("#")[0] || "/") &&
-                  location.hash === link.href.substring(link.href.indexOf("#"))
+                location.hash === link.href.substring(link.href.indexOf("#"))
                 : link.href === "/dana-center" || link.href === "/so-hoa-di-san"
-                ? location.pathname.startsWith("/so-hoa-di-san") ||
+                  ? location.pathname.startsWith("/so-hoa-di-san") ||
                   location.pathname.startsWith("/dana-center") ||
                   location.pathname.startsWith("/hinh-anh") ||
                   location.pathname.startsWith("/ngon-ngu")
-                : location.pathname.startsWith(link.href);
+                  : location.pathname.startsWith(link.href);
 
               const translatedLabel =
                 language === "en" && NAV_LABELS[link.href]
@@ -647,9 +640,8 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
                       <Link
                         to={link.href}
                         onClick={() => handleNavClick(link.href)}
-                        className={`flex items-baseline gap-3 text-sm tracking-wide ${
-                          isRouteActive ? "text-[#8F4E00] font-bold" : "text-[#24231F] font-medium"
-                        }`}
+                        className={`flex items-baseline gap-3 text-sm tracking-wide ${isRouteActive ? "text-[#8F4E00] font-bold" : "text-[#24231F] font-medium"
+                          }`}
                       >
                         <span className="font-mono text-[10px] text-[#77716A]">{numberStr}</span>
                         <span>{translatedLabel}</span>
@@ -661,9 +653,8 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
                         aria-label="Thu phóng mục con"
                       >
                         <ChevronDown
-                          className={`h-4 w-4 transition-transform duration-200 ${
-                            isSubOpen ? "rotate-180 text-[#8F4E00]" : ""
-                          }`}
+                          className={`h-4 w-4 transition-transform duration-200 ${isSubOpen ? "rotate-180 text-[#8F4E00]" : ""
+                            }`}
                         />
                       </button>
                     </div>
@@ -697,9 +688,8 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
                   key={link.href}
                   to={link.href}
                   onClick={() => handleNavClick(link.href)}
-                  className={`flex items-baseline gap-3 py-3 border-b border-[#DEDAD2]/40 text-sm tracking-wide transition-colors ${
-                    isRouteActive ? "text-[#8F4E00] font-bold" : "text-[#24231F] font-medium hover:text-[#8F4E00]"
-                  }`}
+                  className={`flex items-baseline gap-3 py-3 border-b border-[#DEDAD2]/40 text-sm tracking-wide transition-colors ${isRouteActive ? "text-[#8F4E00] font-bold" : "text-[#24231F] font-medium hover:text-[#8F4E00]"
+                    }`}
                 >
                   <span className="font-mono text-[10px] text-[#77716A]">{numberStr}</span>
                   <span>{translatedLabel}</span>
@@ -713,11 +703,10 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
             {/* Saranai Audio Toggle on Mobile */}
             <button
               onClick={handleAudioToggle}
-              className={`flex items-center justify-between p-3 rounded-xl border text-xs transition-all ${
-                currentIsPlaying
+              className={`flex items-center justify-between p-3 rounded-xl border text-xs transition-all ${currentIsPlaying
                   ? "bg-[#8F4E00]/10 border-[#8F4E00]/30 text-[#8F4E00]"
                   : "bg-white border-[#DEDAD2] text-[#24231F]"
-              }`}
+                }`}
               type="button"
             >
               <div className="flex items-center gap-2">
@@ -732,8 +721,8 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
                     ? "Đang phát"
                     : "Playing"
                   : language === "vi"
-                  ? "Bật âm thanh"
-                  : "Turn on"}
+                    ? "Bật âm thanh"
+                    : "Turn on"}
               </span>
             </button>
 
@@ -747,22 +736,20 @@ export default function Header({ onToggleAudio, isAudioPlaying }: HeaderProps) {
                 <button
                   type="button"
                   onClick={() => handleLanguageChange("vi")}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                    language === "vi"
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${language === "vi"
                       ? "bg-[#8F4E00] text-white"
                       : "text-[#77716A] hover:text-[#24231F]"
-                  }`}
+                    }`}
                 >
                   Tiếng Việt
                 </button>
                 <button
                   type="button"
                   onClick={() => handleLanguageChange("en")}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                    language === "en"
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${language === "en"
                       ? "bg-[#8F4E00] text-white"
                       : "text-[#77716A] hover:text-[#24231F]"
-                  }`}
+                    }`}
                 >
                   English
                 </button>
