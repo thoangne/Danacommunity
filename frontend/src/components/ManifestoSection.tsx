@@ -4,8 +4,15 @@ import {
   Landmark,
   Award,
 } from "lucide-react";
-import { MANIFESTO_METRICS } from "../data/champaData";
 import { getPublicSettings } from "../services/heritageService";
+
+interface ManifestoMetric {
+  icon: string;
+  value: string;
+  title: string;
+  desc: string;
+  colorClass: string;
+}
 
 const METRIC_ICONS = {
   handshake: Handshake,
@@ -14,13 +21,13 @@ const METRIC_ICONS = {
 };
 
 export default function ManifestoSection() {
-  const [metrics, setMetrics] = useState(MANIFESTO_METRICS);
+  const [metrics, setMetrics] = useState<ManifestoMetric[]>([]);
 
   useEffect(() => {
     let isMounted = true;
     getPublicSettings().then((settings) => {
-      if (isMounted && settings?.manifesto_metrics && Array.isArray(settings.manifesto_metrics) && settings.manifesto_metrics.length > 0) {
-        setMetrics(settings.manifesto_metrics);
+      if (isMounted && settings?.manifesto_metrics && Array.isArray(settings.manifesto_metrics)) {
+        setMetrics(settings.manifesto_metrics as ManifestoMetric[]);
       }
     });
     return () => {
@@ -59,6 +66,7 @@ export default function ManifestoSection() {
         </div>
 
         {/* 3 Impact Metric Cards Grid - Ẩn trên màn hình Smartphone (SP), hiển thị từ breakpoint md (Tablet/Desktop) */}
+        {metrics.length > 0 && (
         <div className="hidden md:grid md:grid-cols-3 gap-gutter">
           {metrics.map((metric) => {
             const IconComponent =
@@ -89,6 +97,7 @@ export default function ManifestoSection() {
             );
           })}
         </div>
+        )}
       </div>
     </section>
   );

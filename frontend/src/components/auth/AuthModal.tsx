@@ -17,7 +17,7 @@ import {
   AlertCircle,
   Quote,
 } from "lucide-react";
-import { LOGO_URL } from "../../data/champaData";
+import { LOGO_URL } from "../../config/navigation";
 
 export default function AuthModal() {
   const {

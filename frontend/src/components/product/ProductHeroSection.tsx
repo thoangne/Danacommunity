@@ -1,15 +1,16 @@
 import { Link } from "react-router-dom";
 import { Flame, Phone, ArrowRight } from "lucide-react";
-import { CRAFT_PRODUCTS, type CraftProduct } from "../../data/productData";
+import type { CraftProduct } from "../../types/content";
+import SafeImage from "../ui/SafeImage";
 
 interface ProductHeroSectionProps {
   onOpenPreview: (product: CraftProduct) => void;
-  spotlightProduct?: CraftProduct;
+  spotlightProduct?: CraftProduct | null;
 }
 
 export default function ProductHeroSection({
   onOpenPreview,
-  spotlightProduct = CRAFT_PRODUCTS[0],
+  spotlightProduct = null,
 }: ProductHeroSectionProps) {
   return (
     <section className="relative w-full bg-gradient-to-b from-surface-container-low via-surface to-surface py-space-xl overflow-hidden border-b border-surface-container-high/60">
@@ -96,41 +97,53 @@ export default function ProductHeroSection({
 
           {/* Hero Spotlight Right: Featured Highlight Card */}
           <div className="lg:col-span-5">
-            <div className="relative rounded-3xl overflow-hidden bg-surface-container-lowest border border-outline-variant/40 shadow-lg p-3 group">
-              <div className="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-surface-container">
-                <img
-                  src={spotlightProduct.images[0] || "/images/dana-life/IMG_9911.JPG"}
-                  alt={spotlightProduct.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-primary text-white text-xs font-bold shadow-xs">
-                  Tác phẩm Spotlight
-                </span>
-                <div className="absolute bottom-3 left-3 right-3 text-white">
-                  <span className="text-[11px] uppercase tracking-wider text-primary-fixed block font-semibold">
-                    {spotlightProduct.categoryLabel} • {spotlightProduct.artisanName}
+            {spotlightProduct ? (
+              <div className="relative rounded-3xl overflow-hidden bg-surface-container-lowest border border-outline-variant/40 shadow-lg p-3 group">
+                <div className="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-surface-container">
+                  <SafeImage
+                    src={spotlightProduct.images?.[0] ?? null}
+                    alt={spotlightProduct.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-primary text-white text-xs font-bold shadow-xs">
+                    Tác phẩm Spotlight
                   </span>
-                  <h3 className="font-serif text-lg font-bold">
-                    {spotlightProduct.name}
-                  </h3>
+                  <div className="absolute bottom-3 left-3 right-3 text-white">
+                    <span className="text-[11px] uppercase tracking-wider text-primary-fixed block font-semibold">
+                      {spotlightProduct.categoryLabel} • {spotlightProduct.artisanName}
+                    </span>
+                    <h3 className="font-serif text-lg font-bold">
+                      {spotlightProduct.name}
+                    </h3>
+                  </div>
+                </div>
+                <div className="p-3 flex items-center justify-between">
+                  <div>
+                    <span className="text-xs text-on-surface-variant block">Giá tham khảo thỉnh tác phẩm:</span>
+                    <span className="font-serif text-base font-bold text-primary">{spotlightProduct.priceEstimate}</span>
+                  </div>
+                  <button
+                    onClick={() => onOpenPreview(spotlightProduct)}
+                    className="px-3.5 py-1.5 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-primary/90 transition-all flex items-center gap-1 shadow-xs cursor-pointer"
+                    type="button"
+                  >
+                    <span>Xem câu chuyện</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
-              <div className="p-3 flex items-center justify-between">
-                <div>
-                  <span className="text-xs text-on-surface-variant block">Giá tham khảo thỉnh tác phẩm:</span>
-                  <span className="font-serif text-base font-bold text-primary">{spotlightProduct.priceEstimate}</span>
-                </div>
-                <button
-                  onClick={() => onOpenPreview(spotlightProduct)}
-                  className="px-3.5 py-1.5 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-primary/90 transition-all flex items-center gap-1 shadow-xs cursor-pointer"
-                  type="button"
-                >
-                  <span>Xem câu chuyện</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+            ) : (
+              <div className="relative rounded-3xl overflow-hidden bg-surface-container-lowest border border-outline-variant/40 shadow-sm p-6 text-center min-h-[280px] flex flex-col items-center justify-center">
+                <Flame className="w-8 h-8 text-primary/40 mb-3" />
+                <p className="font-serif text-base font-semibold text-on-surface">
+                  Bộ sưu tập thủ công đang được cập nhật
+                </p>
+                <p className="text-xs text-on-surface-variant mt-1 max-w-xs">
+                  Các tác phẩm độc bản sẽ hiển thị ngay khi được thêm từ trang quản trị.
+                </p>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>

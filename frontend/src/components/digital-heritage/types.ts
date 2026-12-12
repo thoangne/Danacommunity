@@ -1,7 +1,6 @@
 import type { ComponentType } from "react";
-import type { GalleryPhoto } from "../../data/galleryData";
+import type { GalleryPhoto, DigitalInscription } from "../../types/content";
 import type { AkharLetter } from "../../data/languageData";
-import type { DigitalInscription } from "../../data/digitalHeritageData";
 
 export type DigitalHeritageTab = "hinh-anh" | "ngon-ngu" | "van-bia";
 

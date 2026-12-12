@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Compass, Eye, Phone } from "lucide-react";
-import type { CraftProduct } from "../../data/productData";
+import type { CraftProduct } from "../../types/content";
+import SafeImage from "../ui/SafeImage";
 
 interface ProductCardProps {
   product: CraftProduct;
@@ -17,8 +18,8 @@ export default function ProductCard({
     <article className="group rounded-2xl bg-surface-container-lowest border border-outline-variant/30 hover:border-primary/50 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden">
       {/* Image Area */}
       <div className="relative aspect-[4/3] sm:aspect-square overflow-hidden bg-surface-container-high">
-        <img
-          src={product.images[0]}
+        <SafeImage
+          src={product.images?.[0] ?? null}
           alt={product.name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
@@ -88,9 +89,11 @@ export default function ProductCard({
             to={`/nghe-nhan#artisan-${product.artisanId}`}
             className="flex items-center gap-2 group/author hover:bg-surface-container-low p-1 rounded-lg transition-colors mb-2"
           >
-            <img
+            <SafeImage
               src={product.artisanAvatar}
               alt={product.artisanName}
+              fallbackVariant="avatar"
+              fallbackIcon="user"
               className="w-6 h-6 rounded-full object-cover border border-primary/50 shrink-0"
             />
             <div className="min-w-0">

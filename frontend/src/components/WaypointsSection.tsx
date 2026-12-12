@@ -11,13 +11,9 @@ import {
   MapPin,
   ExternalLink,
 } from "lucide-react";
-import { WAYPOINTS } from "../data/champaData";
-import { getWaypoints } from "../services/heritageService";
+import { getTourStations, getWaypoints } from "../services/heritageService";
 import type { Waypoint } from "../types/heritage";
-import {
-  BAOH_DANA_TOUR_STATIONS,
-  type TourGuideStation,
-} from "../data/baohDanaTourGuideData";
+import type { TourGuideStation } from "../types/content";
 import HeritageMap from "./HeritageMap";
 import HeritageCommentaryModal from "./HeritageCommentaryModal";
 
@@ -30,17 +26,18 @@ export default function WaypointsSection({
   activeStation,
   onSelectStation,
 }: WaypointsSectionProps) {
-  const [waypoints, setWaypoints] = useState<Waypoint[]>(WAYPOINTS);
+  const [waypoints, setWaypoints] = useState<Waypoint[]>([]);
+  const [stations, setStations] = useState<TourGuideStation[]>([]);
   const [selectedStationForModal, setSelectedStationForModal] =
     useState<TourGuideStation | null>(null);
   const [isCommentaryModalOpen, setIsCommentaryModalOpen] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
-    getWaypoints().then((data) => {
-      if (isMounted && data && data.length > 0) {
-        setWaypoints(data);
-      }
+    Promise.all([getWaypoints(), getTourStations()]).then(([wps, sts]) => {
+      if (!isMounted) return;
+      setWaypoints(wps);
+      setStations(sts);
     });
     return () => {
       isMounted = false;
@@ -50,8 +47,10 @@ export default function WaypointsSection({
   const handleOpenCommentary = (stationId: number, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
     const found =
-      BAOH_DANA_TOUR_STATIONS.find((s) => s.order === stationId) ||
-      BAOH_DANA_TOUR_STATIONS[0];
+      stations.find((s) => s.order === stationId) ||
+      stations[0] ||
+      null;
+    if (!found) return;
     setSelectedStationForModal(found);
     setIsCommentaryModalOpen(true);
   };
@@ -159,6 +158,7 @@ export default function WaypointsSection({
           <div className="lg:col-span-7 lg:sticky lg:top-24 mt-space-md lg:mt-0 flex flex-col gap-3">
             <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl bg-surface-container-high border border-outline-variant/40">
               <HeritageMap
+                waypoints={waypoints}
                 activeStation={activeStation}
                 onSelectStation={onSelectStation}
               />
@@ -171,6 +171,7 @@ export default function WaypointsSection({
       <HeritageCommentaryModal
         isOpen={isCommentaryModalOpen}
         station={selectedStationForModal}
+        stations={stations}
         onClose={() => setIsCommentaryModalOpen(false)}
         onSelectStation={(st) => {
           setSelectedStationForModal(st);

@@ -4,7 +4,7 @@ export interface Chip {
 }
 
 export interface GalleryItem {
-  url: string;
+  url: string | null;
   tag?: string;
   caption: string;
   subcaption?: string;
@@ -30,7 +30,7 @@ export interface Keeper {
   experience: string;
   quote: string;
   bio: string;
-  avatar?: string;
+  avatar?: string | null;
 }
 
 export interface Tour {
@@ -45,7 +45,7 @@ export interface Tour {
   childPrice?: number;
   title: string;
   description: string;
-  image: string;
+  image: string | null;
   category?: 'all' | 'craft' | 'architecture' | 'ritual';
   rating?: string | number;
   reviewsCount?: string | number;
@@ -85,13 +85,13 @@ export interface Artisan {
   yearsOfDedication?: number;
   achievements?: string[];
   workshopLocation?: string;
-  handsImage?: string;
+  handsImage?: string | null;
   featuredProductIds?: string[];
   quote: string;
   bio: string;
   schedule: string;
-  image: string;
-  productImage?: string;
+  image: string | null;
+  productImage?: string | null;
   productName?: string;
   badgeClass: string;
 }

@@ -1,5 +1,6 @@
 import { Maximize2, Camera } from "lucide-react";
-import type { BlogDetailArticle } from "../../data/blogDetailData";
+import type { BlogDetailArticle } from "../../types/content";
+import SafeImage from "../ui/SafeImage";
 
 interface BlogDetailHeroProps {
   article: BlogDetailArticle;
@@ -15,7 +16,7 @@ export default function BlogDetailHero({
       <div className="max-w-7xl mx-auto flex flex-col gap-space-xs">
         {/* Panoramic Curated Cover Image */}
         <div className="relative w-full h-[320px] sm:h-[420px] md:h-[520px] rounded-3xl overflow-hidden shadow-2xl border border-outline-variant/30 group bg-surface-container-high">
-          <img
+          <SafeImage
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             alt={article.coverCaption || article.title}
             src={article.coverImage}
@@ -24,9 +25,9 @@ export default function BlogDetailHero({
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none"></div>
 
           {/* Quick Lightbox Action Button */}
-          {onOpenLightbox && (
+          {onOpenLightbox && article.coverImage && (
             <button
-              onClick={() => onOpenLightbox(article.coverImage)}
+              onClick={() => onOpenLightbox(article.coverImage as string)}
               className="absolute top-4 right-4 p-2.5 rounded-xl bg-black/60 hover:bg-black/80 backdrop-blur-md text-white transition-all shadow-lg border border-white/20 cursor-pointer flex items-center gap-1.5 text-xs font-semibold"
               title="Phóng to ảnh độ phân giải cao"
               type="button"

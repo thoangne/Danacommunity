@@ -6,17 +6,17 @@ import {
   Star,
   MapPin,
 } from "lucide-react";
-import { TOURS } from "../data/champaData";
 import { getTours } from "../services/heritageService";
 import type { Tour } from "../types/heritage";
+import SafeImage from "./ui/SafeImage";
 
 export default function ToursSection() {
-  const [tours, setTours] = useState<Tour[]>(TOURS);
+  const [tours, setTours] = useState<Tour[]>([]);
 
   useEffect(() => {
     let isMounted = true;
     getTours().then((data) => {
-      if (isMounted && data && data.length > 0) {
+      if (isMounted) {
         setTours(data);
       }
     });
@@ -25,7 +25,7 @@ export default function ToursSection() {
     };
   }, []);
 
-  const danaTour = tours[0] || TOURS[0];
+  const danaTour = tours[0] ?? null;
 
   return (
     <section id="hanh-trinh" className="w-full bg-surface py-space-xl">
@@ -52,13 +52,24 @@ export default function ToursSection() {
         </div>
 
         {/* Grand Single Tour Showcase Card */}
+        {!danaTour ? (
+          <div className="bg-surface-container-lowest rounded-3xl p-8 sm:p-12 text-center border border-outline-variant/40 shadow-xs">
+            <p className="font-serif text-lg text-on-surface font-semibold">
+              Lịch trình Dana Tour đang được cập nhật từ cơ sở dữ liệu
+            </p>
+            <p className="text-xs sm:text-sm text-on-surface-variant mt-2">
+              Vui lòng quay lại sau hoặc liên hệ trực tiếp để nhận lịch trình chi tiết 8 điểm chạm Palei Baoh Dana.
+            </p>
+          </div>
+        ) : (
         <div className="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-lg border border-outline-variant/40 transition-all">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Cột trái: Ảnh tiêu biểu & Điểm nhấn (5 cols) */}
             <div className="lg:col-span-5 relative min-h-[320px] lg:min-h-full overflow-hidden bg-surface-container-high group">
-              <img
+              <SafeImage
                 src={danaTour.image}
                 alt={danaTour.title}
+                fallbackIcon="landmark"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -201,6 +212,7 @@ export default function ToursSection() {
             </div>
           </div>
         </div>
+        )}
       </div>
     </section>
   );

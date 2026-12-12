@@ -93,7 +93,7 @@ exports.up = async function (knex) {
         value: JSON.stringify({
           metaTitle: "Dana Community | Di sản & Văn hóa Champa",
           metaDescription: "Khám phá chiều sâu văn hóa Champa qua khảo cứu lịch sử, đền tháp Kalan và du lịch di sản cộng đồng.",
-          ogImage: "https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?auto=format&fit=crop&w=1200&q=80",
+          ogImage: null,
           keywords: "Champa, Panduranga, Tháp Chàm, Gốm Bàu Trúc, Dệt Mỹ Nghiệp, Baoh Dana, Po Klong Garai",
         }),
         description: "Cấu hình SEO mặc định toàn trang",

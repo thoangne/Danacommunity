@@ -13,6 +13,8 @@ import {
   Landmark,
   Package,
   Award,
+  Camera,
+  Database,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
@@ -76,6 +78,16 @@ export default function AdminSidebar({
           label: "Chuyên mục & Thẻ",
           href: "/admin/categories",
           icon: FolderTree,
+        },
+        {
+          label: "Thư viện Ảnh Di sản",
+          href: "/admin/gallery",
+          icon: Camera,
+        },
+        {
+          label: "Số hóa Di sản",
+          href: "/admin/digital-heritage",
+          icon: Database,
         },
       ],
     },

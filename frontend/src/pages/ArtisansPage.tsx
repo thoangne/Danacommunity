@@ -4,8 +4,8 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import BottomNav from "../components/BottomNav";
 import AudioPlayerBar from "../components/AudioPlayerBar";
-import { ARTISANS } from "../data/champaData";
-import { getArtisans } from "../services/heritageService";
+import { getArtisans, getCraftProducts } from "../services/heritageService";
+import type { CraftProduct } from "../types/content";
 import type { Artisan } from "../types/heritage";
 import {
   ArtisansHeroSection,
@@ -27,14 +27,15 @@ export default function ArtisansPage() {
   const location = useLocation();
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [artisansList, setArtisansList] = useState<Artisan[]>(ARTISANS);
+  const [artisansList, setArtisansList] = useState<Artisan[]>([]);
+  const [productsList, setProductsList] = useState<CraftProduct[]>([]);
 
   useEffect(() => {
     let isMounted = true;
-    getArtisans().then((data) => {
-      if (isMounted && data && data.length > 0) {
-        setArtisansList(data);
-      }
+    Promise.all([getArtisans(), getCraftProducts()]).then(([arts, prods]) => {
+      if (!isMounted) return;
+      setArtisansList(arts);
+      setProductsList(prods);
     });
     return () => {
       isMounted = false;
@@ -129,6 +130,7 @@ export default function ArtisansPage() {
         {/* 3. Danh sách Chân dung Nghệ nhân */}
         <ArtisansListSection
           artisans={filteredArtisans}
+          products={productsList}
           onBook={(artisan) => handleOpenBooking(artisan)}
         />
 

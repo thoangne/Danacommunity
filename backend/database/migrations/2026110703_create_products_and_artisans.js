@@ -21,7 +21,7 @@ exports.up = async function (knex) {
     table.text("quote").nullable();
     table.text("bio").notNullable();
     table.string("schedule", 150).nullable();
-    table.text("avatar_image").notNullable();
+    table.text("avatar_image").nullable();
     table.text("hands_image").nullable();
     table.string("badge_class", 100).defaultTo("bg-amber-100 text-amber-900 border-amber-300");
     table.boolean("is_active").defaultTo(true);

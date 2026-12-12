@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -11,7 +11,14 @@ import ProductCraftProcessSection from "../components/product/ProductCraftProces
 import ProductCtaSection from "../components/product/ProductCtaSection";
 import ProductQuickViewModal from "../components/product/ProductQuickViewModal";
 import ProductOrderModal from "../components/product/ProductOrderModal";
-import { CRAFT_PRODUCTS, type CraftProduct } from "../data/productData";
+import { toast } from "../components/ui/sonner";
+import {
+  getArtisans,
+  getCraftCategories,
+  getCraftProducts,
+} from "../services/heritageService";
+import type { CraftCategory, CraftProduct } from "../types/content";
+import type { Artisan } from "../types/heritage";
 import type { ProductSortOption } from "../components/product/types";
 
 export default function ProductListPage() {
@@ -28,6 +35,44 @@ export default function ProductListPage() {
   const [selectedBadge, setSelectedBadge] = useState<string>("all");
   const [sortBy, setSortBy] = useState<ProductSortOption>("featured");
 
+  // Dữ liệu từ Database
+  const [products, setProducts] = useState<CraftProduct[]>([]);
+  const [dbCategories, setDbCategories] = useState<CraftCategory[]>([]);
+  const [artisans, setArtisans] = useState<Artisan[]>([]);
+
+  useEffect(() => {
+    let isMounted = true;
+    Promise.all([getCraftProducts(), getCraftCategories(), getArtisans()]).then(
+      ([prods, cats, arts]) => {
+        if (!isMounted) return;
+        setProducts(prods);
+        setDbCategories(cats);
+        setArtisans(arts);
+      }
+    );
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const categories = useMemo<CraftCategory[]>(() => {
+    const base = dbCategories.map((c) => ({
+      ...c,
+      count: products.filter((p) => p.category === c.id).length,
+    }));
+    const hasAll = base.some((c) => c.id === "all");
+    return hasAll
+      ? base
+      : [
+          {
+            id: "all",
+            label: "Tất cả tác phẩm",
+            count: products.length,
+          },
+          ...base,
+        ];
+  }, [dbCategories, products]);
+
   // State Modals
   const [previewProduct, setPreviewProduct] = useState<CraftProduct | null>(null);
   const [orderModalProduct, setOrderModalProduct] = useState<CraftProduct | null>(null);
@@ -37,20 +82,20 @@ export default function ProductListPage() {
 
   // Danh sách sản phẩm được lọc & sắp xếp
   const filteredProducts = useMemo(() => {
-    return CRAFT_PRODUCTS.filter((product) => {
+    return products.filter((product) => {
       const matchCat =
         selectedCategory === "all" || product.category === selectedCategory;
       const matchArtisan =
         selectedArtisanId === null || product.artisanId === selectedArtisanId;
       const matchBadge =
         selectedBadge === "all" || product.badgeType === selectedBadge;
+      const q = searchQuery.toLowerCase();
       const matchSearch =
-        product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        product.village.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        product.artisanName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        product.materials.some((m) =>
-          m.toLowerCase().includes(searchQuery.toLowerCase())
-        );
+        !q ||
+        product.name.toLowerCase().includes(q) ||
+        product.village.toLowerCase().includes(q) ||
+        product.artisanName.toLowerCase().includes(q) ||
+        product.materials.some((m) => m.toLowerCase().includes(q));
       return matchCat && matchArtisan && matchBadge && matchSearch;
     }).sort((a, b) => {
       if (sortBy === "price-asc") {
@@ -64,7 +109,7 @@ export default function ProductListPage() {
       }
       return (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0);
     });
-  }, [selectedCategory, selectedArtisanId, selectedBadge, searchQuery, sortBy]);
+  }, [products, selectedCategory, selectedArtisanId, selectedBadge, searchQuery, sortBy]);
 
   const hasActiveFilters =
     selectedCategory !== "all" ||
@@ -113,8 +158,14 @@ export default function ProductListPage() {
   };
 
   const handleOpenCustomOrder = () => {
-    handleOpenOrderModal(CRAFT_PRODUCTS[0], "Đặt chế tác độc bản theo yêu cầu");
+    if (products.length === 0) {
+      toast.info("Hiện chưa có tác phẩm mẫu nào trong cơ sở dữ liệu. Vui lòng liên hệ Hotline 0918.388.998 để đặt chế tác theo yêu cầu.");
+      return;
+    }
+    handleOpenOrderModal(products[0], "Đặt chế tác độc bản theo yêu cầu");
   };
+
+  const spotlightProduct = products.find((p) => p.isFeatured) ?? products[0] ?? null;
 
   return (
     <div className="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
@@ -125,10 +176,15 @@ export default function ProductListPage() {
 
       <main className="w-full pt-24 lg:pt-16 xl:pt-20 bg-surface flex-1">
         {/* 1. Hero Banner: Tinh hoa thủ công Panduranga */}
-        <ProductHeroSection onOpenPreview={setPreviewProduct} />
+        <ProductHeroSection
+          onOpenPreview={setPreviewProduct}
+          spotlightProduct={spotlightProduct}
+        />
 
         {/* 2. Bộ lọc thông minh & Thanh điều khiển */}
         <ProductFilterToolbar
+          categories={categories}
+          artisans={artisans}
           selectedCategory={selectedCategory}
           onCategoryChange={handleCategoryChange}
           searchQuery={searchQuery}

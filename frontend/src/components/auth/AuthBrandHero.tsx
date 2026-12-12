@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Compass, Quote, ArrowLeft } from "lucide-react";
-import { LOGO_URL } from "../../data/champaData";
+import { LOGO_URL } from "../../config/navigation";
 
 export interface AuthBrandHeroProps {
   showHomeLink?: boolean;

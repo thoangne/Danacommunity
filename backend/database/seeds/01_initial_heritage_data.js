@@ -26,7 +26,7 @@ exports.seed = async function (knex) {
         id: adminId,
         email: "admin@champaweb.vn",
         full_name: "Quản Trị Viên Di Sản Champa",
-        avatar_url: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80",
+        avatar_url: null,
         role: "admin",
         provider: "email",
         phone_number: "+84901234567",
@@ -36,7 +36,7 @@ exports.seed = async function (knex) {
         id: demoUserId,
         email: "demo@champaweb.vn",
         full_name: "Nguyễn Chăm Demo",
-        avatar_url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+        avatar_url: null,
         role: "customer",
         provider: "email",
         phone_number: "+84912345678",
@@ -74,54 +74,8 @@ exports.seed = async function (knex) {
     .onConflict("id")
     .merge();
 
-  // 3. Bài viết khảo cứu mẫu
-  await knex("blog_articles")
-    .insert([
-      {
-        slug: "ky-thuat-nung-gom-lo-thien-bau-truc",
-        title: "Kỹ thuật nung gốm lộ thiên Bàu Trúc: Ngọn lửa 800 năm không tắt",
-        main_category: "van-hoa",
-        category_id: "van-hoa",
-        badge: "UNESCO Vinh Danh",
-        badge_class: "bg-amber-100 text-amber-800",
-        field_location: "Làng gốm Bàu Trúc, Ninh Phước, Ninh Thuận",
-        read_time: "6 phút đọc",
-        author_id: adminId,
-        author_name: "Ban Nghiên Cứu Di Sản Panduranga",
-        author_avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80",
-        summary: "Khám phá bí quyết tạo nên lớp vỏ ngấn khói đen bóng đặc trưng của gốm Chăm cổ truyền không dùng bàn xoay.",
-        content: "Làng gốm Bàu Trúc (Paley Hamu Craok) tọa lạc tại thị trấn Phước Dân, huyện Ninh Phước, tỉnh Ninh Thuận, được xem là một trong những làng gốm cổ xưa nhất Đông Nam Á còn bảo lưu phương thức chế tác nguyên bản từ thời kỳ vương quốc Panduranga. Điểm độc nhất vô nhị của gốm Bàu Trúc là nghệ nhân hoàn toàn không dùng bàn xoay.",
-        featured_image: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1200&q=80",
-        gallery_images: ["https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=80"],
-        is_featured: true,
-        is_published: true,
-        views_count: 1420,
-        likes_count: 85,
-      },
-      {
-        slug: "bi-an-gach-nung-khong-vua-po-klong-garai",
-        title: "Bí ẩn gạch nung không vữa tại Kalan Po Klong Garai",
-        main_category: "lich-su",
-        category_id: "lich-su",
-        badge: "Di tích Quốc gia Đặc biệt",
-        badge_class: "bg-red-100 text-red-800",
-        field_location: "Đồi Trầu, Đô Vinh, Phan Rang - Tháp Chàm",
-        read_time: "8 phút đọc",
-        author_id: adminId,
-        author_name: "TS. Sử học Trương Văn Chăm",
-        author_avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80",
-        summary: "Giải mã chất kết dính thảo mộc tự nhiên và kỹ thuật mài chập tạo nên cụm tháp hùng vĩ trên đồi Trầu qua hơn 8 thế kỷ.",
-        content: "Tháp Po Klong Garai được xây dựng vào cuối thế kỷ XIII đầu thế kỷ XIV dưới triều vua Chế Mân (Jaya Simhavarman III) để tôn vinh vị vua huyền thoại Po Klong Garai. Các viên gạch Chăm có trọng lượng nhẹ, xốp nhưng chịu lực và chống thấm cực tốt.",
-        featured_image: "https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?auto=format&fit=crop&w=1200&q=80",
-        gallery_images: ["https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?auto=format&fit=crop&w=800&q=80"],
-        is_featured: true,
-        is_published: true,
-        views_count: 2350,
-        likes_count: 120,
-      },
-    ])
-    .onConflict("slug")
-    .merge();
+  // 3. Bài viết khảo cứu: Đã gỡ 2 bài viết mẫu do AI tạo (sao lưu tại Google Drive: ChampaWeb_AI_Backup).
+  // Các bài viết thật được nạp qua các migration 2026120601, 2026120602, 2026120603 hoặc qua Admin CMS.
 
   // 4. Nghệ nhân tiêu biểu
   await knex("artisans")
@@ -139,8 +93,8 @@ exports.seed = async function (knex) {
         quote: "Đất có linh hồn, người thợ gốm chỉ là người đánh thức vẻ đẹp tiềm ẩn của đất Mẹ.",
         bio: "Bà Đàng Thị Phan là một trong những cây đại thụ của làng gốm Bàu Trúc, từng đại diện Việt Nam trình diễn nghệ thuật gốm Chăm tại nhiều diễn đàn văn hóa quốc tế.",
         schedule: "8:00 - 17:00 hàng ngày",
-        avatar_image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
-        hands_image: "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=800&q=80",
+        avatar_image: null,
+        hands_image: null,
         is_active: true,
       },
       {
@@ -156,8 +110,8 @@ exports.seed = async function (knex) {
         quote: "Từng sợi chỉ màu là nhịp đập của trái tim người phụ nữ Chăm trao gửi cho thế hệ mai sau.",
         bio: "Nghệ nhân Thuận Thị Trụ đã phục dựng thành công hơn 20 mẫu hoa văn thổ cẩm cổ thời Panduranga đang có nguy cơ thất truyền.",
         schedule: "8:30 - 16:30 hàng ngày",
-        avatar_image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
-        hands_image: "https://images.unsplash.com/photo-1606744837616-56c9a5c6a6eb?auto=format&fit=crop&w=800&q=80",
+        avatar_image: null,
+        hands_image: null,
         is_active: true,
       },
     ])
@@ -206,7 +160,7 @@ exports.seed = async function (knex) {
         badge: "Độc Bản",
         summary: "Bình gốm tạo tác hoàn toàn bằng tay không bàn xoay, họa tiết nữ thần Apsara múa thiêng.",
         cultural_meaning: "Nữ thần Apsara biểu trưng cho sự hòa bình, thịnh vượng và vẻ đẹp thanh cao trong văn hóa Champa.",
-        images: ["https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=800&q=80"],
+        images: [],
         is_featured: true,
         stock_quantity: 3,
         views_count: 450,
@@ -226,7 +180,7 @@ exports.seed = async function (knex) {
         badge: "Thủ Công Tinh Xảo",
         summary: "Khăn choàng dệt thủ công với hoa văn cổ Atâu mang ý nghĩa hộ mệnh và may mắn.",
         cultural_meaning: "Họa tiết Atâu là biểu tượng cổ xưa kết nối tâm thức con người với đất trời và tổ tiên.",
-        images: ["https://images.unsplash.com/photo-1606744837616-56c9a5c6a6eb?auto=format&fit=crop&w=800&q=80"],
+        images: [],
         is_featured: true,
         stock_quantity: 10,
         views_count: 320,
@@ -250,7 +204,7 @@ exports.seed = async function (knex) {
         adult_price: 750000,
         child_price: 375000,
         description: "Hành trình trải nghiệm kiến trúc huyền bí của ngọn tháp gạch thế kỷ XIII, thưởng thức hòa tấu kèn Saranai và ẩm thực truyền thống Chăm.",
-        image: "https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?auto=format&fit=crop&w=1200&q=80",
+        image: null,
         category: "heritage",
         rating: 4.9,
         reviews_count: 68,
@@ -270,7 +224,7 @@ exports.seed = async function (knex) {
         adult_price: 450000,
         child_price: 225000,
         description: "Tự tay nặn gốm không bàn xoay cùng nghệ nhân Ưu tú Đàng Thị Phan và trải nghiệm quay tơ dệt thổ cẩm tại Mỹ Nghiệp.",
-        image: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1200&q=80",
+        image: null,
         category: "craft",
         rating: 5.0,
         reviews_count: 94,

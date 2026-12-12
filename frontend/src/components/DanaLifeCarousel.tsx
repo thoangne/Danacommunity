@@ -7,58 +7,21 @@ import {
   Maximize2,
   X,
 } from "lucide-react";
+import SafeImage from "./ui/SafeImage";
+import { getPublicSettings } from "../services/heritageService";
 
 export interface PhotoSlide {
   id: number;
-  image: string;
+  image: string | null;
   title: string;
   subtitle?: string;
   link?: string;
+  isActive?: boolean;
+  order?: number;
 }
 
-const DEFAULT_PHOTO_SLIDES: PhotoSlide[] = [
-  {
-    id: 1,
-    image: "/images/dana-life/nha_co_dana.png",
-    title: "Nhà Cổ Chăm Baoh Dana - Dấu Ấn Trăm Năm Panduranga",
-    subtitle: "Ngôi nhà cổ kết hợp kiến trúc Chăm - Pháp hơn trăm năm tuổi độc đáo tại Palei Dana (thôn Chất Thường)",
-    link: "#dana-tour",
-  },
-  {
-    id: 2,
-    image: "/images/dana-life/nha_co_dana2.png",
-    title: "Cấu Trúc Mộc Kê Đá & Hàng Hiên Làng Cổ",
-    subtitle: "Palei Dana - vùng đất 'gah praong' trù phú ngàn đời gắn liền con đập Nha Trinh huyền thoại",
-    link: "#dana-tour",
-  },
-  {
-    id: 3,
-    image: "/images/dana-life/nha_co_dana3.png",
-    title: "Gian Nội Thất Ấm Cúng & Nếp Nhà Mẫu Hệ",
-    subtitle: "Nơi hội tụ các dòng tộc lớn và là cái nôi nuôi dưỡng nhiều thế hệ trí thức Chăm ưu tú",
-    link: "#dana-tour",
-  },
-  {
-    id: 4,
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBWzz5wVWN2Rre_bf3lzTZ89szZW61A19gyuIM1D6eHB2bgjSvLJ2IjqYRR2_FvWNOaiuYH_mZKTaaCYHyrAo6Y-MHZRm5QMjTQqVYlWO-UTZpP7j-38TvaXGvTC0E43MbjaK6OcYizspkYPA97vZ7ux2qQedU074FLdyFMB7zxmwJM_GGaJUJxVOmC--t3UtTdUYuMj2PhxbPFLX9SyKZLF-p5BPhi_fHZpOUSInajqnNWFka72rYwew=s0",
-    title: "Vệ Tinh Khám Phá: Đền Tháp Po Klong Garai",
-    subtitle: "Di tích quốc gia đặc biệt kết nối trong hành trình du lịch từ Nhà cổ Baoh Dana",
-    link: "/tour",
-  },
-  {
-    id: 5,
-    image: "/images/dana-life/IMG_9911.JPG",
-    title: "Vệ Tinh Khám Phá: Làng Gốm Bàu Trúc & Dệt Mỹ Nghiệp",
-    subtitle: "Di sản phi vật thể nhân loại UNESCO cách Palei Baoh Dana chỉ ít phút di chuyển",
-    link: "/tour",
-  },
-];
-
-const API_BASE = import.meta.env.VITE_API_URL || "/api";
-
 export default function DanaLifeCarousel() {
-  const [slides, setSlides] = useState<PhotoSlide[]>(DEFAULT_PHOTO_SLIDES);
+  const [slides, setSlides] = useState<PhotoSlide[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [progress, setProgress] = useState(0);
@@ -67,36 +30,22 @@ export default function DanaLifeCarousel() {
 
   const SLIDE_DURATION = 4000;
 
-  // Tải danh sách slide động được Admin cấu hình trong CMS
+  // Tải danh sách slide động từ Database (site_settings.home_carousel)
   useEffect(() => {
     let isMounted = true;
-    const fetchSlides = async () => {
-      try {
-        const res = await fetch(`${API_BASE}/settings/public`);
-        const data = await res.json();
-        if (
-          isMounted &&
-          data.success &&
-          data.data?.home_carousel &&
-          Array.isArray(data.data.home_carousel)
-        ) {
-          const activeSlides = data.data.home_carousel
-            .filter((s: { isActive?: boolean }) => s.isActive !== false)
-            .sort(
-              (a: { order?: number }, b: { order?: number }) =>
-                (a.order || 0) - (b.order || 0)
-            );
+    getPublicSettings().then((settings) => {
+      if (
+        isMounted &&
+        settings?.home_carousel &&
+        Array.isArray(settings.home_carousel)
+      ) {
+        const activeSlides = (settings.home_carousel as PhotoSlide[])
+          .filter((s) => s.isActive !== false)
+          .sort((a, b) => (a.order || 0) - (b.order || 0));
 
-          if (activeSlides.length > 0) {
-            setSlides(activeSlides);
-          }
-        }
-      } catch {
-        // Dự phòng âm thầm dùng DEFAULT_PHOTO_SLIDES
+        setSlides(activeSlides);
       }
-    };
-
-    fetchSlides();
+    });
     return () => {
       isMounted = false;
     };
@@ -105,11 +54,13 @@ export default function DanaLifeCarousel() {
   const totalSlides = slides.length;
 
   const nextSlide = useCallback(() => {
+    if (totalSlides === 0) return;
     setCurrentIndex((prev) => (prev >= totalSlides - 1 ? 0 : prev + 1));
     setProgress(0);
   }, [totalSlides]);
 
   const prevSlide = useCallback(() => {
+    if (totalSlides === 0) return;
     setCurrentIndex((prev) => (prev === 0 ? totalSlides - 1 : prev - 1));
     setProgress(0);
   }, [totalSlides]);
@@ -117,13 +68,14 @@ export default function DanaLifeCarousel() {
   // Preload toàn bộ ảnh trước vào bộ nhớ trình duyệt để chuyển slide sắc nét tức thì
   useEffect(() => {
     slides.forEach((slide) => {
+      if (!slide.image) return;
       const img = new Image();
       img.src = slide.image;
     });
   }, [slides]);
 
   useEffect(() => {
-    if (!isPlaying || isLightboxOpen) return;
+    if (!isPlaying || isLightboxOpen || totalSlides === 0) return;
 
     const intervalTime = 50;
     const step = (intervalTime / SLIDE_DURATION) * 100;
@@ -170,7 +122,11 @@ export default function DanaLifeCarousel() {
     touchStartX.current = null;
   };
 
-  const currentSlide = slides[currentIndex] || slides[0] || DEFAULT_PHOTO_SLIDES[0];
+  if (slides.length === 0) {
+    return null;
+  }
+
+  const currentSlide = slides[currentIndex] || slides[0];
 
   return (
     <section className="relative w-full py-6 sm:py-8 lg:py-10 bg-surface select-none">
@@ -221,9 +177,10 @@ export default function DanaLifeCarousel() {
               className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
                 }`}
             >
-              <img
+              <SafeImage
                 src={slide.image}
                 alt={slide.title}
+                fallbackVariant="dark"
                 className="w-full h-full object-cover object-center transform transition-transform duration-[7000ms] ease-out group-hover:scale-105 contrast-[1.03] saturate-[1.05]"
                 loading={idx === 0 ? "eager" : "lazy"}
               />
@@ -332,9 +289,10 @@ export default function DanaLifeCarousel() {
                 title={slide.title}
               >
                 <div className="w-12 h-8 sm:w-16 sm:h-10 rounded-xl overflow-hidden bg-surface-container shrink-0">
-                  <img
+                  <SafeImage
                     src={slide.image}
                     alt={slide.title}
+                    fallbackVariant="compact"
                     className="w-full h-full object-cover"
                     loading="lazy"
                   />
@@ -379,10 +337,11 @@ export default function DanaLifeCarousel() {
             className="relative flex-1 flex items-center justify-center my-4 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
+            <SafeImage
               src={currentSlide.image}
               alt={currentSlide.title}
-              className="max-h-[85vh] max-w-[95vw] object-contain rounded-2xl shadow-2xl contrast-[1.04] saturate-[1.05]"
+              fallbackVariant="dark"
+              className="max-h-[85vh] max-w-[95vw] min-h-[240px] min-w-[320px] object-contain rounded-2xl shadow-2xl contrast-[1.04] saturate-[1.05]"
             />
           </div>
 

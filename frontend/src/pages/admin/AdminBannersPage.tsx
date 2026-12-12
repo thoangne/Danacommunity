@@ -21,6 +21,7 @@ import { toast } from "sonner";
 import { useAuth } from "../../context/AuthContext";
 import AdminLayout from "../../components/admin/AdminLayout";
 import MediaPickerModal from "../../components/admin/MediaPickerModal";
+import SafeImage from "../../components/ui/SafeImage";
 
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
@@ -131,8 +132,7 @@ export default function AdminBannersPage() {
       title: "",
       subtitle: "",
       category: "Kiến Trúc Đền Tháp Kỳ Vĩ",
-      image_url:
-        "https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?auto=format&fit=crop&w=1200&q=80",
+      image_url: "",
       location: "",
       date_display: "",
       description: "",
@@ -523,9 +523,10 @@ export default function AdminBannersPage() {
                           onClick={() => setPreviewBanner(banner)}
                           className="relative w-32 sm:w-36 h-20 rounded-xl overflow-hidden bg-stone-900 border border-[#DEDAD2] shadow-xs cursor-pointer group/img"
                         >
-                          <img
+                          <SafeImage
                             src={banner.image_url}
                             alt={banner.title}
+                            fallbackVariant="compact"
                             className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500"
                           />
                           <div className="absolute inset-0 bg-black/30 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-white">

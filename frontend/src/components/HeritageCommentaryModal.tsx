@@ -11,13 +11,12 @@ import {
   BookOpen,
   ExternalLink,
 } from "lucide-react";
-import {
-  BAOH_DANA_TOUR_STATIONS,
-  type TourGuideStation,
-} from "../data/baohDanaTourGuideData";
+import type { TourGuideStation } from "../types/content";
+import SafeImage from "./ui/SafeImage";
 
 interface HeritageCommentaryModalProps {
   station: TourGuideStation | null;
+  stations?: TourGuideStation[];
   isOpen: boolean;
   onClose: () => void;
   onSelectStation?: (station: TourGuideStation) => void;
@@ -25,6 +24,7 @@ interface HeritageCommentaryModalProps {
 
 export default function HeritageCommentaryModal({
   station,
+  stations = [],
   isOpen,
   onClose,
   onSelectStation,
@@ -38,16 +38,14 @@ export default function HeritageCommentaryModal({
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
-      if (!station || !onSelectStation) return;
+      if (!station || !onSelectStation || stations.length < 2) return;
+      const idx = stations.findIndex((s) => s.id === station.id);
+      if (idx === -1) return;
       if (e.key === "ArrowRight") {
-        const nextIdx = (station.order % BAOH_DANA_TOUR_STATIONS.length);
-        onSelectStation(BAOH_DANA_TOUR_STATIONS[nextIdx]);
+        onSelectStation(stations[(idx + 1) % stations.length]);
       }
       if (e.key === "ArrowLeft") {
-        const prevIdx =
-          (station.order - 2 + BAOH_DANA_TOUR_STATIONS.length) %
-          BAOH_DANA_TOUR_STATIONS.length;
-        onSelectStation(BAOH_DANA_TOUR_STATIONS[prevIdx]);
+        onSelectStation(stations[(idx - 1 + stations.length) % stations.length]);
       }
     };
 
@@ -56,18 +54,18 @@ export default function HeritageCommentaryModal({
       document.body.style.overflow = originalOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, station, onClose, onSelectStation]);
+  }, [isOpen, station, stations, onClose, onSelectStation]);
 
   if (!isOpen || !station) return null;
 
-  const currentIdx = station.order - 1;
-  const prevStation =
-    BAOH_DANA_TOUR_STATIONS[
-      (currentIdx - 1 + BAOH_DANA_TOUR_STATIONS.length) %
-        BAOH_DANA_TOUR_STATIONS.length
-    ];
-  const nextStation =
-    BAOH_DANA_TOUR_STATIONS[(currentIdx + 1) % BAOH_DANA_TOUR_STATIONS.length];
+  const currentIdx = stations.findIndex((s) => s.id === station.id);
+  const canNavigate = Boolean(onSelectStation && stations.length > 1 && currentIdx >= 0);
+  const prevStation = canNavigate
+    ? stations[(currentIdx - 1 + stations.length) % stations.length]
+    : null;
+  const nextStation = canNavigate
+    ? stations[(currentIdx + 1) % stations.length]
+    : null;
 
   return createPortal(
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 md:p-6 bg-black/80 backdrop-blur-sm animate-fadeIn">
@@ -85,7 +83,7 @@ export default function HeritageCommentaryModal({
           </div>
 
           <div className="flex items-center gap-2">
-            {onSelectStation && (
+            {canNavigate && prevStation && nextStation && onSelectStation && (
               <div className="flex items-center gap-1 mr-2 text-xs text-stone-500">
                 <button
                   type="button"
@@ -96,7 +94,7 @@ export default function HeritageCommentaryModal({
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <span className="font-mono font-semibold">
-                  {station.order}/8
+                  {station.order}/{stations.length}
                 </span>
                 <button
                   type="button"
@@ -173,14 +171,11 @@ export default function HeritageCommentaryModal({
 
           {/* Featured Image */}
           <div className="relative w-full h-64 sm:h-80 md:h-96 rounded-2xl overflow-hidden shadow-md bg-stone-100">
-            <img
+            <SafeImage
               src={station.image}
               alt={station.title}
+              fallbackIcon="landmark"
               className="w-full h-full object-cover"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src =
-                  "https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?auto=format&fit=crop&w=800&q=80";
-              }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
             <div className="absolute bottom-3 left-4 right-4 text-white text-xs">
@@ -236,7 +231,7 @@ export default function HeritageCommentaryModal({
         </div>
 
         {/* Modal Footer with Station Switcher */}
-        {onSelectStation && (
+        {canNavigate && prevStation && nextStation && onSelectStation && (
           <div className="sticky bottom-0 z-20 flex items-center justify-between px-5 py-3.5 bg-surface-container-lowest/95 backdrop-blur-md border-t border-surface-container-high/80">
             <button
               type="button"

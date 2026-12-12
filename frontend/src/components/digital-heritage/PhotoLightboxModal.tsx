@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
 import type { PhotoLightboxModalProps } from "./types";
+import SafeImage from "../ui/SafeImage";
 
 export default function PhotoLightboxModal({
   photo,
@@ -59,11 +60,12 @@ export default function PhotoLightboxModal({
       </button>
 
       <div className="relative max-w-5xl w-full max-h-[90vh] bg-surface-container-lowest rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row border border-white/10">
-        <div className="md:w-3/5 bg-black flex items-center justify-center overflow-hidden max-h-[50vh] md:max-h-full">
-          <img
+        <div className="md:w-3/5 bg-black flex items-center justify-center overflow-hidden min-h-[260px] max-h-[50vh] md:max-h-full">
+          <SafeImage
             src={photo.imageUrl}
             alt={photo.title}
-            className="w-full h-full object-contain max-h-[80vh]"
+            fallbackVariant="dark"
+            className="w-full h-full min-h-[260px] object-contain max-h-[80vh]"
           />
         </div>
 

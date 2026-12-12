@@ -1,17 +1,17 @@
 import { useState, useEffect } from "react";
 import { ArrowRight, Quote } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ARTISANS } from "../data/champaData";
 import { getArtisans } from "../services/heritageService";
 import type { Artisan } from "../types/heritage";
+import SafeImage from "./ui/SafeImage";
 
 export default function ArtisansSection() {
-  const [artisans, setArtisans] = useState<Artisan[]>(ARTISANS);
+  const [artisans, setArtisans] = useState<Artisan[]>([]);
 
   useEffect(() => {
     let isMounted = true;
     getArtisans().then((data) => {
-      if (isMounted && data && data.length > 0) {
+      if (isMounted) {
         setArtisans(data);
       }
     });
@@ -46,6 +46,13 @@ export default function ArtisansSection() {
         </div>
 
         {/* Feature Split Section: Spotlight Master Artisans */}
+        {artisans.length === 0 ? (
+          <div className="p-8 rounded-2xl bg-surface-container-low border border-outline-variant/30 text-center">
+            <p className="font-serif text-base text-on-surface-variant">
+              Hồ sơ các nghệ nhân đang được cập nhật từ cơ sở dữ liệu.
+            </p>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-gutter">
           {artisans.map((artisan) => (
             <div
@@ -55,10 +62,11 @@ export default function ArtisansSection() {
               <div>
                 <div className="flex flex-row sm:grid sm:grid-cols-12 gap-3 sm:gap-space-md mb-2.5 sm:mb-space-md items-start sm:items-center">
                   <div className="w-24 h-28 sm:w-auto sm:h-56 sm:col-span-5 rounded-xl overflow-hidden bg-surface-container-high shadow-inner shrink-0">
-                    <img
+                    <SafeImage
                       className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                       alt={artisan.name}
                       src={artisan.image}
+                      fallbackIcon="user"
                       loading="lazy"
                     />
                   </div>
@@ -105,6 +113,7 @@ export default function ArtisansSection() {
             </div>
           ))}
         </div>
+        )}
       </div>
     </section>
   );

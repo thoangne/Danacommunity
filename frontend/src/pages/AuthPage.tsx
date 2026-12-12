@@ -10,7 +10,7 @@ import {
   ArrowLeft,
   Check,
 } from "lucide-react";
-import { LOGO_URL } from "../data/champaData";
+import { LOGO_URL } from "../config/navigation";
 import {
   type AuthMode,
   type SocialProvider,

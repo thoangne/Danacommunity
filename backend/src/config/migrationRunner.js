@@ -102,6 +102,18 @@ async function runDatabaseMigrations() {
           console.log("✅ [AUTO-SEED] Đồng bộ thành công dữ liệu di sản (waypoints, slides, settings) vào Database!");
         }
       }
+
+      const hasGallery = await db.schema.hasTable("gallery_photos");
+      if (hasGallery) {
+        const galleryCountRes = await db("gallery_photos").count("id as count").first();
+        const galleryCount = parseInt(galleryCountRes?.count || "0", 10);
+        if (galleryCount === 0 || process.env.AUTO_SEED === "true") {
+          console.log("🌱 [AUTO-SEED] Nạp khung dữ liệu thư viện ảnh & số hóa di sản vào PostgreSQL...");
+          const gallerySeedModule = require("../../database/seeds/03_gallery_and_digital_heritage_seed");
+          await gallerySeedModule.seed(db);
+          console.log("✅ [AUTO-SEED] Đồng bộ thành công gallery_photos & digital_heritage vào Database!");
+        }
+      }
     } catch (seedErr) {
       console.warn("⚠️ [AUTO-SEED] Bỏ qua seeder tự động:", seedErr.message);
     }

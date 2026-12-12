@@ -11,7 +11,7 @@ import {
   Volume2,
 } from "lucide-react";
 import { useAudio } from "../../lib/AudioContext";
-import type { BlogDetailArticle } from "../../data/blogDetailData";
+import type { BlogDetailArticle } from "../../types/content";
 import { toast } from "../ui/sonner";
 
 interface BlogDetailContentProps {

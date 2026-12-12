@@ -1,12 +1,14 @@
 import type { InscriptionCardProps } from "./types";
+import SafeImage from "../ui/SafeImage";
 
 export default function InscriptionCard({ inscription }: InscriptionCardProps) {
   return (
     <div className="rounded-3xl bg-surface-container-lowest border border-outline-variant/30 shadow-sm overflow-hidden flex flex-col md:flex-row gap-4 p-5 hover:shadow-md transition-shadow">
       <div className="md:w-2/5 aspect-square bg-surface-container rounded-2xl overflow-hidden shrink-0">
-        <img
+        <SafeImage
           src={inscription.image}
           alt={inscription.title}
+          fallbackIcon="landmark"
           loading="lazy"
           className="w-full h-full object-cover"
         />

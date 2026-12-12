@@ -8,6 +8,7 @@ const postRoutes = require("./postRoute");
 const adminRoutes = require("./adminRoutes");
 const craftRoutes = require("./craftRoutes");
 const heritageRoutes = require("./heritageRoutes");
+const contentRoutes = require("./contentRoutes");
 const heritageController = require("../controllers/heritageController");
 const adminController = require("../controllers/adminController");
 const { testConnection } = require("../config/db");
@@ -20,6 +21,7 @@ router.use("/posts", postRoutes);
 router.use("/admin", adminRoutes);
 router.use("/craft", craftRoutes);
 router.use("/heritage", heritageRoutes);
+router.use("/", contentRoutes);
 
 // Direct shortcut endpoints for Waypoints, Testimonials & Tours
 router.get("/waypoints", heritageController.getWaypoints);

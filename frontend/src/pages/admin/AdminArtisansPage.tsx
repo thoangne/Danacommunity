@@ -15,6 +15,7 @@ import { toast } from "sonner";
 import { useAuth } from "../../context/AuthContext";
 import AdminLayout from "../../components/admin/AdminLayout";
 import MediaPickerModal from "../../components/admin/MediaPickerModal";
+import SafeImage from "../../components/ui/SafeImage";
 
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
@@ -79,7 +80,7 @@ export default function AdminArtisansPage() {
     quote: "",
     bio: "",
     schedule: "Đón khách các ngày trong tuần",
-    avatar_image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
+    avatar_image: "",
     hands_image: "",
     is_active: true,
   });
@@ -142,7 +143,7 @@ export default function AdminArtisansPage() {
       quote: "Đất có linh hồn, người thợ gốm chỉ là người đánh thức vẻ đẹp tiềm ẩn của đất Mẹ.",
       bio: "Nghệ nhân gắn bó trọn đời với di sản văn hóa Champa, truyền dạy kỹ nghệ cho thế hệ trẻ.",
       schedule: "8:00 - 17:00 các ngày trong tuần",
-      avatar_image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
+      avatar_image: "",
       hands_image: "/images/dana-life/IMG_9911.JPG",
       is_active: true,
     });
@@ -378,9 +379,11 @@ export default function AdminArtisansPage() {
                       <td className="py-3.5 pl-6 pr-3">
                         <div className="flex items-center gap-3">
                           <div className="w-11 h-11 rounded-full bg-stone-100 border border-stone-200 overflow-hidden shrink-0">
-                            <img
-                              src={a.avatar_image || "/images/dana-life/IMG_9911.JPG"}
-                              alt=""
+                            <SafeImage
+                              src={a.avatar_image}
+                              alt={a.name}
+                              fallbackVariant="avatar"
+                              fallbackIcon="user"
                               className="w-full h-full object-cover"
                             />
                           </div>

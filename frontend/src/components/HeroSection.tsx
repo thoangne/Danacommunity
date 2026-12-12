@@ -11,14 +11,9 @@ import {
   Search,
   Users,
 } from "lucide-react";
-import {
-  DESTINATION_OPTIONS,
-  EXPERIENCE_OPTIONS,
-  HERO_IMAGE,
-  TRAVELER_OPTIONS,
-} from "../data/champaData";
 import { getPublicSettings } from "../services/heritageService";
 import { toast } from "./ui/sonner";
+import SafeImage from "./ui/SafeImage";
 import {
   Select,
   SelectContent,
@@ -37,28 +32,48 @@ export default function HeroSection({
   onToggleAudio,
   isAudioPlaying = false,
 }: HeroSectionProps) {
-  const [destinationOptions, setDestinationOptions] = useState<string[]>(DESTINATION_OPTIONS);
-  const [experienceOptions, setExperienceOptions] = useState<string[]>(EXPERIENCE_OPTIONS);
-  const [travelerOptions, setTravelerOptions] = useState<string[]>(TRAVELER_OPTIONS);
+  const [destinationOptions, setDestinationOptions] = useState<string[]>([]);
+  const [experienceOptions, setExperienceOptions] = useState<string[]>([]);
+  const [travelerOptions, setTravelerOptions] = useState<string[]>([]);
+  const [heroImage, setHeroImage] = useState<string | null>(null);
 
-  const [destination, setDestination] = useState(DESTINATION_OPTIONS[0]);
+  const [destination, setDestination] = useState("");
   const [date, setDate] = useState("2025-05-15");
-  const [experience, setExperience] = useState(EXPERIENCE_OPTIONS[0]);
-  const [travelers, setTravelers] = useState(TRAVELER_OPTIONS[0]);
+  const [experience, setExperience] = useState("");
+  const [travelers, setTravelers] = useState("");
 
   useEffect(() => {
     let isMounted = true;
     getPublicSettings().then((settings) => {
-      if (isMounted && settings?.booking_options) {
-        if (Array.isArray(settings.booking_options.destinations) && settings.booking_options.destinations.length > 0) {
-          setDestinationOptions(settings.booking_options.destinations);
+      if (!isMounted || !settings) return;
+      if (settings.booking_options) {
+        const dests = Array.isArray(settings.booking_options.destinations)
+          ? settings.booking_options.destinations
+          : [];
+        const exps = Array.isArray(settings.booking_options.experiences)
+          ? settings.booking_options.experiences
+          : [];
+        const travs = Array.isArray(settings.booking_options.travelers)
+          ? settings.booking_options.travelers
+          : [];
+
+        if (dests.length > 0) {
+          setDestinationOptions(dests);
+          setDestination((prev) => prev || dests[0]);
         }
-        if (Array.isArray(settings.booking_options.experiences) && settings.booking_options.experiences.length > 0) {
-          setExperienceOptions(settings.booking_options.experiences);
+        if (exps.length > 0) {
+          setExperienceOptions(exps);
+          setExperience((prev) => prev || exps[0]);
         }
-        if (Array.isArray(settings.booking_options.travelers) && settings.booking_options.travelers.length > 0) {
-          setTravelerOptions(settings.booking_options.travelers);
+        if (travs.length > 0) {
+          setTravelerOptions(travs);
+          setTravelers((prev) => prev || travs[0]);
         }
+      }
+      if (typeof settings.hero_image === "string" && settings.hero_image.trim()) {
+        setHeroImage(settings.hero_image);
+      } else if (Array.isArray(settings.home_carousel) && settings.home_carousel[0]?.image) {
+        setHeroImage(settings.home_carousel[0].image);
       }
     });
     return () => {
@@ -152,10 +167,11 @@ export default function HeroSection({
           {/* Right Visual Showcase */}
           <div className="lg:col-span-5 relative mt-space-lg lg:mt-0">
             <div className="relative w-full h-[380px] xl:h-[520px] rounded-2xl overflow-hidden shadow-2xl bg-surface-container-high group border border-outline-variant/30">
-              <img
+              <SafeImage
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 alt="Tháp Po Klong Garai ráng chiều hoàng hôn Ninh Thuận"
-                src={HERO_IMAGE}
+                src={heroImage}
+                fallbackIcon="landmark"
                 loading="eager"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/85 via-inverse-surface/25 to-transparent"></div>

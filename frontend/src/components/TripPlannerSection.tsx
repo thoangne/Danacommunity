@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { FormEvent } from 'react';
 import { CalendarDays, Send, Loader2 } from 'lucide-react';
-import { DESTINATION_OPTIONS, TRAVELER_OPTIONS } from '../data/champaData';
 import { getPublicSettings } from '../services/heritageService';
 import type { TripFormValues } from '../types/heritage';
 import { Button } from '../components/ui/button';
@@ -14,12 +13,12 @@ import { toast } from '../components/ui/sonner';
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 export default function TripPlannerSection() {
-  const [destinationOptions, setDestinationOptions] = useState<string[]>(DESTINATION_OPTIONS);
-  const [travelerOptions, setTravelerOptions] = useState<string[]>(TRAVELER_OPTIONS);
+  const [destinationOptions, setDestinationOptions] = useState<string[]>([]);
+  const [travelerOptions, setTravelerOptions] = useState<string[]>([]);
   const [form, setForm] = useState<TripFormValues>({
-    destination: DESTINATION_OPTIONS[0],
+    destination: '',
     date: new Date().toISOString().slice(0, 10),
-    travelers: TRAVELER_OPTIONS[0],
+    travelers: '',
   });
   const [customerPhone, setCustomerPhone] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -28,11 +27,19 @@ export default function TripPlannerSection() {
     let isMounted = true;
     getPublicSettings().then((settings) => {
       if (isMounted && settings?.booking_options) {
-        if (Array.isArray(settings.booking_options.destinations) && settings.booking_options.destinations.length > 0) {
-          setDestinationOptions(settings.booking_options.destinations);
+        const dests = Array.isArray(settings.booking_options.destinations)
+          ? settings.booking_options.destinations
+          : [];
+        const travs = Array.isArray(settings.booking_options.travelers)
+          ? settings.booking_options.travelers
+          : [];
+        if (dests.length > 0) {
+          setDestinationOptions(dests);
+          setForm((prev) => ({ ...prev, destination: prev.destination || dests[0] }));
         }
-        if (Array.isArray(settings.booking_options.travelers) && settings.booking_options.travelers.length > 0) {
-          setTravelerOptions(settings.booking_options.travelers);
+        if (travs.length > 0) {
+          setTravelerOptions(travs);
+          setForm((prev) => ({ ...prev, travelers: prev.travelers || travs[0] }));
         }
       }
     });

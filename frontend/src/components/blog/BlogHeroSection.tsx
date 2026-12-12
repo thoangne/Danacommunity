@@ -1,17 +1,16 @@
 import { Link } from "react-router-dom";
 import { BookOpen, Plus, ShieldCheck } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
-import {
-  BLOG_CATEGORIES,
-  BLOG_MAIN_CATEGORIES,
-  type BlogMainCategoryType,
-} from "../../data/blogData";
+import { BLOG_MAIN_CATEGORIES } from "../../config/navigation";
+import type { BlogCategory, BlogMainCategoryType } from "../../types/content";
 
 interface BlogHeroSectionProps {
   mainCategory: BlogMainCategoryType;
   onSelectMainCategory: (cat: BlogMainCategoryType) => void;
   selectedCategory: string;
   onSelectCategory: (id: string) => void;
+  categories?: BlogCategory[];
+  totalCount?: number;
 }
 
 export default function BlogHeroSection({
@@ -19,8 +18,14 @@ export default function BlogHeroSection({
   onSelectMainCategory,
   selectedCategory,
   onSelectCategory,
+  categories = [],
+  totalCount = 0,
 }: BlogHeroSectionProps) {
   const { isAdmin } = useAuth();
+  const displayCategories: BlogCategory[] = [
+    { id: "all", label: "Tất cả chuyên đề", count: totalCount },
+    ...categories,
+  ];
 
   return (
     <section className="w-full bg-surface-container-low/60 pt-space-md sm:pt-space-lg pb-space-lg sm:pb-space-xl border-b border-surface-container-high/60">
@@ -123,7 +128,7 @@ export default function BlogHeroSection({
               <span className="text-xs text-on-surface-variant font-medium mr-1">
                 Chuyên mục chi tiết:
               </span>
-              {BLOG_CATEGORIES.map((cat) => {
+              {displayCategories.map((cat) => {
                 const isActive = selectedCategory === cat.id;
 
                 return (

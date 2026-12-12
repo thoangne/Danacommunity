@@ -175,7 +175,7 @@ CREATE TABLE IF NOT EXISTS public.artisans (
     quote TEXT,
     bio TEXT NOT NULL,
     schedule VARCHAR(150),
-    avatar_image TEXT NOT NULL,
+    avatar_image TEXT,
     hands_image TEXT,
     badge_class VARCHAR(100) DEFAULT 'bg-amber-100 text-amber-900 border-amber-300',
     is_active BOOLEAN DEFAULT true,
@@ -239,7 +239,7 @@ CREATE TABLE IF NOT EXISTS public.tours (
     adult_price NUMERIC(12, 2) NOT NULL DEFAULT 0,
     child_price NUMERIC(12, 2) DEFAULT 0,
     description TEXT NOT NULL,
-    image TEXT NOT NULL,
+    image TEXT,
     category VARCHAR(50) DEFAULT 'craft' CHECK (category IN ('all', 'craft', 'architecture', 'ritual')),
     rating NUMERIC(2, 1) DEFAULT 5.0,
     reviews_count INT DEFAULT 0,
@@ -432,3 +432,86 @@ CREATE TABLE IF NOT EXISTS public.activity_logs (
 CREATE INDEX IF NOT EXISTS idx_activity_logs_created_at ON public.activity_logs(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_activity_logs_action ON public.activity_logs(action);
 CREATE INDEX IF NOT EXISTS idx_activity_logs_target ON public.activity_logs(target_type, target_id);
+
+-- =========================================================================
+-- 12. THƯ VIỆN ẢNH & SỐ HÓA DI SẢN (Gallery & Digital Heritage)
+-- =========================================================================
+
+CREATE TABLE IF NOT EXISTS gallery_photos (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    slug VARCHAR(150) NOT NULL UNIQUE,
+    title VARCHAR(255) NOT NULL,
+    subtitle VARCHAR(255),
+    placement VARCHAR(50) NOT NULL DEFAULT 'culture_gallery',
+    category VARCHAR(60) NOT NULL DEFAULT 'kalan',
+    badge VARCHAR(100),
+    badge_class VARCHAR(120),
+    image_url TEXT,
+    author VARCHAR(150),
+    location VARCHAR(255),
+    year VARCHAR(20),
+    description TEXT,
+    curator_note TEXT,
+    tags TEXT[] DEFAULT '{}',
+    row_group INTEGER NOT NULL DEFAULT 1,
+    display_order INTEGER NOT NULL DEFAULT 0,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS digital_heritage_sites (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    slug VARCHAR(150) NOT NULL UNIQUE,
+    name VARCHAR(255) NOT NULL,
+    ancient_name VARCHAR(255),
+    century VARCHAR(100),
+    district VARCHAR(255),
+    coords JSONB NOT NULL DEFAULT '[]',
+    preservation_status VARCHAR(100) NOT NULL DEFAULT 'Đang bảo tồn tốt',
+    scan_resolution VARCHAR(150),
+    model_3d_url TEXT,
+    image_url TEXT,
+    description TEXT,
+    artifacts_count INTEGER NOT NULL DEFAULT 0,
+    display_order INTEGER NOT NULL DEFAULT 0,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS digital_models_3d (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    slug VARCHAR(150) NOT NULL UNIQUE,
+    title VARCHAR(255) NOT NULL,
+    category VARCHAR(60) NOT NULL DEFAULT 'monument',
+    material VARCHAR(255),
+    period VARCHAR(150),
+    origin VARCHAR(255),
+    polygon_count VARCHAR(100),
+    preview_image TEXT,
+    model_url TEXT,
+    description TEXT,
+    highlights JSONB NOT NULL DEFAULT '[]',
+    display_order INTEGER NOT NULL DEFAULT 0,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS digital_inscriptions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    code VARCHAR(100) NOT NULL UNIQUE,
+    title VARCHAR(255) NOT NULL,
+    language VARCHAR(100) NOT NULL DEFAULT 'Chăm Cổ',
+    material VARCHAR(255),
+    found_location VARCHAR(255),
+    preservation_place VARCHAR(255),
+    transliteration_snippet TEXT,
+    vietnamese_meaning TEXT,
+    image_url TEXT,
+    display_order INTEGER NOT NULL DEFAULT 0,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);

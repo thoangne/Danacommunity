@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Compass } from "lucide-react";
-import type { TourGuideStation } from "../../data/baohDanaTourGuideData";
+import type { TourGuideStation } from "../../types/content";
+import SafeImage from "../ui/SafeImage";
 
 interface TourStationsShowcaseProps {
   stations: TourGuideStation[];
@@ -11,6 +12,10 @@ export default function TourStationsShowcase({
   stations,
   tourSlug,
 }: TourStationsShowcaseProps) {
+  if (stations.length === 0) {
+    return null;
+  }
+
   return (
     <section className="w-full bg-surface-container-lowest py-space-xl border-t border-surface-container-high/60">
       <div className="max-w-7xl mx-auto px-margin-mobile xl:px-margin">
@@ -29,7 +34,7 @@ export default function TourStationsShowcase({
           </div>
 
           <Link
-            to="/bai-viet/thuyet-minh-du-lich-cong-dong-palei-baoh-dana"
+            to={tourSlug ? `/tour/${tourSlug}#thuyet-minh-di-san` : "/bai-viet"}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-white font-bold text-xs shrink-0 transition-all cursor-pointer"
           >
             <span>Xem toàn văn 8 bài thuyết minh</span>
@@ -46,14 +51,11 @@ export default function TourStationsShowcase({
             >
               <div className="space-y-2">
                 <div className="relative h-36 rounded-xl overflow-hidden bg-stone-200">
-                  <img
+                  <SafeImage
                     src={st.image}
                     alt={st.title}
+                    fallbackIcon="landmark"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src =
-                        "https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?auto=format&fit=crop&w=400&q=80";
-                    }}
                   />
                   <span className={`absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${st.badgeClass}`}>
                     Trạm 0{st.order}

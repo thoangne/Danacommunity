@@ -13,7 +13,7 @@ import {
   Check,
 } from "lucide-react";
 import { toast } from "../ui/sonner";
-import type { BlogDetailArticle } from "../../data/blogDetailData";
+import type { BlogDetailArticle } from "../../types/content";
 
 interface BlogDetailHeaderProps {
   article: BlogDetailArticle;

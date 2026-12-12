@@ -28,6 +28,19 @@ class PostController {
     }
   }
 
+  // 1.5 Công khai: Lấy danh mục bài viết kèm số lượng bài đã xuất bản từ DB
+  async getPublishedCategories(req, res, next) {
+    try {
+      const categories = await postService.getPublishedCategories();
+      res.status(200).json({
+        success: true,
+        data: categories,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
   // 2. Công khai: Lấy chi tiết bài viết theo Slug
   async getPostBySlug(req, res, next) {
     try {

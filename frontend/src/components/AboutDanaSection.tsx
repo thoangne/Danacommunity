@@ -14,98 +14,35 @@ import {
   Award,
 } from "lucide-react";
 
+import SafeImage from "./ui/SafeImage";
+
 interface HousePhoto {
   id: string;
   title: string;
   viewLabel: string;
-  image: string;
+  image: string | null;
   caption: string;
   detail: string;
 }
 
-const HOUSE_PHOTOS: HousePhoto[] = [
-  {
-    id: "front",
-    viewLabel: "Nhà cổ • Phía trước",
-    title: "Mặt tiền & Mái ngói rêu phong trăm năm",
-    image: "/images/dana-life/nha_co_dana.png",
-    caption:
-      "Ngôi nhà cổ kết hợp hài hòa giữa kiến trúc mộc truyền thống Chăm và nét Pháp cổ kính hơn trăm năm tuổi.",
-    detail:
-      "Mái ngói âm dương rêu phong nhuốm màu thời gian, hiên rộng thoáng đãng đón luồng gió mát lành từ cánh đồng phì nhiêu vùng Gah Praong.",
-  },
-  {
-    id: "left",
-    viewLabel: "Nhà cổ • Bên trái",
-    title: "Cấu trúc mộc kê đá & hàng hiên làng cổ",
-    image: "/images/dana-life/nha_co_dana2.png",
-    caption:
-      "Hệ thống cột mộc vững chãi kê trên đá tảng tự nhiên, kỹ thuật mộng mộc truyền thống không dùng đinh kim loại.",
-    detail:
-      "Các vì kèo, đòn tay bằng gỗ quý bản địa thích ứng hoàn hảo với khí hậu nắng gió Ninh Phước, tạo nên một nếp nhà vững chãi qua nhiều thế hệ.",
-  },
-  {
-    id: "inside",
-    viewLabel: "Nhà cổ • Bên trong",
-    title: "Gian nội thất ấm cúng & nếp sống mẫu hệ",
-    image: "/images/dana-life/nha_co_dana3.png",
-    caption:
-      "Không gian sinh hoạt tôn nghiêm, nơi phụ nữ mẫu hệ giữ ngọn lửa ấm gia đình và lưu giữ các kỷ vật tiền nhân.",
-    detail:
-      "Cột cái kê đá trang trọng, ánh sáng tự nhiên len lỏi qua từng ô cửa gỗ mộc, mở ra không gian sum vầy bên những câu chuyện sử thi cổ truyền.",
-  },
-];
+interface AncientCitation {
+  source: string;
+  chamText: string;
+  translation: string;
+  meaning: string;
+  badge: string;
+}
 
-const ANCIENT_CITATIONS = [
-  {
-    source: "Truyền thuyết 'Nai Mah Ghang'",
-    chamText: "palei Baoh Dana hu danaok Po Sah",
-    translation: "Làng Chất Thường có đền Po Sah",
-    meaning:
-      "Ghi nhận đền thờ nữ thần Po Sah linh thiêng, khẳng định vị thế tâm linh và sự hình thành từ thuở xa xưa của ngôi làng.",
-    badge: "Truyền Thuyết Cổ Bản",
-  },
-  {
-    source: "Thánh ca Po Girai Bhaok (Nghi lễ Kadhar)",
-    chamText: "padei tak ni tel Baoh Dana",
-    translation: "Dừng chân nơi đây, làng Chất Thường",
-    meaning:
-      "Lời xướng ca của thầy Kadhar trong nghi lễ tôn giáo thiêng liêng, xem Baoh Dana là điểm dừng chân quan trọng của chư thần tiền hiền.",
-    badge: "Thánh Ca Nghi Lễ",
-  },
-  {
-    source: "Tác phẩm Ariya Po Pareng (Cuối TK XIX)",
-    chamText: "Ja Theng Ong baoh Dana ruak kaok luic jalan",
-    translation: "Ja Theng Ong, làng Chất Thường bệnh đau suốt dọc đường",
-    meaning:
-      "Étienne Aymonier cùng trí thức Chăm ghi chép chuyến khảo sát đền tháp từ Panduranga ra Hải Phòng, minh chứng sự tham gia của nhân sĩ Palei Dana.",
-    badge: "Du Khảo Lịch Sử 1885",
-  },
-];
-
-const PROMINENT_FIGURES = [
-  {
-    group: "Thời Triều Nguyễn & Dân Biểu Thời Pháp",
-    names: "Ông Trượng Chỉ, ông Huyện Quảng Đại Minh (sinh tại Phước Đồng, lấy vợ palei Dana)",
-    desc: "Đại diện cho các dòng tộc lớn, giữ trọng trách quan trường và uy tín xã hội.",
-  },
-  {
-    group: "Trí Thức & Học Giả Kính Mến",
-    names:
-      "Ông Dương Tấn Thời, Quận trưởng Dương Tấn Sở, Thầy Thành Phú Bá (Hiệu trưởng Po Klong)",
-    desc: "Những bậc trí thức tiên phong trong giáo dục và quản trị cộng đồng Chăm.",
-  },
-  {
-    group: "Nghiên Cứu & Bảo Tồn Văn Hóa",
-    names: "Ông Quảng Văn Đại (Nhà nghiên cứu văn hóa), PGS. TS Po Dharma (Học giả quốc tế)",
-    desc: "Những người con ưu tú cống hiến trọn đời để số hóa, giải mã và đưa di sản Champa ra thế giới.",
-  },
-];
+interface ProminentFigure {
+  group: string;
+  names: string;
+  desc: string;
+}
 
 export default function AboutDanaSection() {
-  const [housePhotos, setHousePhotos] = useState<HousePhoto[]>(HOUSE_PHOTOS);
-  const [ancientCitations, setAncientCitations] = useState(ANCIENT_CITATIONS);
-  const [prominentFigures, setProminentFigures] = useState(PROMINENT_FIGURES);
+  const [housePhotos, setHousePhotos] = useState<HousePhoto[]>([]);
+  const [ancientCitations, setAncientCitations] = useState<AncientCitation[]>([]);
+  const [prominentFigures, setProminentFigures] = useState<ProminentFigure[]>([]);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
@@ -113,14 +50,14 @@ export default function AboutDanaSection() {
     let isMounted = true;
     getPublicSettings().then((settings) => {
       if (isMounted && settings) {
-        if (Array.isArray(settings.about_dana_photos) && settings.about_dana_photos.length > 0) {
+        if (Array.isArray(settings.about_dana_photos)) {
           setHousePhotos(settings.about_dana_photos as HousePhoto[]);
         }
-        if (Array.isArray(settings.about_dana_ancient_citations) && settings.about_dana_ancient_citations.length > 0) {
-          setAncientCitations(settings.about_dana_ancient_citations as typeof ANCIENT_CITATIONS);
+        if (Array.isArray(settings.about_dana_ancient_citations)) {
+          setAncientCitations(settings.about_dana_ancient_citations as AncientCitation[]);
         }
-        if (Array.isArray(settings.about_dana_prominent_figures) && settings.about_dana_prominent_figures.length > 0) {
-          setProminentFigures(settings.about_dana_prominent_figures as typeof PROMINENT_FIGURES);
+        if (Array.isArray(settings.about_dana_prominent_figures)) {
+          setProminentFigures(settings.about_dana_prominent_figures as ProminentFigure[]);
         }
       }
     });
@@ -129,7 +66,7 @@ export default function AboutDanaSection() {
     };
   }, []);
 
-  const activePhoto = housePhotos[selectedPhotoIndex] || housePhotos[0] || HOUSE_PHOTOS[0];
+  const activePhoto = housePhotos[selectedPhotoIndex] ?? housePhotos[0] ?? null;
 
   return (
     <section id="ve-dana" className="w-full bg-surface py-space-xl scroll-mt-20">
@@ -298,8 +235,9 @@ export default function AboutDanaSection() {
         </div>
 
         {/* ========================================================
-            4. BỘ SƯU TẬP 3 HÌNH ẢNH THỰC TẾ: NHÀ CỔ BAOH DANA
+            4. BỘ SƯU TẬP HÌNH ẢNH THỰC TẾ: NHÀ CỔ BAOH DANA
         ======================================================== */}
+        {activePhoto && (
         <div className="mb-space-xl">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-sm mb-space-md">
             <div>
@@ -336,9 +274,10 @@ export default function AboutDanaSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-surface-container-low border border-outline-variant/40 shadow-md">
             {/* Cột trái: Ảnh tiêu điểm lớn (7 cols) */}
             <div className="lg:col-span-7 relative group min-h-[340px] sm:min-h-[440px] overflow-hidden bg-black/10">
-              <img
+              <SafeImage
                 src={activePhoto.image}
                 alt={activePhoto.title}
+                fallbackIcon="landmark"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -398,9 +337,10 @@ export default function AboutDanaSection() {
                           : "border-transparent opacity-70 hover:opacity-100 hover:border-outline-variant"
                         }`}
                     >
-                      <img
+                      <SafeImage
                         src={photo.image}
                         alt={photo.title}
+                        fallbackVariant="compact"
                         className="w-full h-full object-cover"
                       />
                       <div className="absolute inset-0 bg-black/25" />
@@ -428,6 +368,7 @@ export default function AboutDanaSection() {
             </div>
           </div>
         </div>
+        )}
 
         {/* ========================================================
             5. TẦM NHÌN TƯƠNG LAI & LỜI KÊU GỌI HÀNH ĐỘNG (CTA)
@@ -471,7 +412,7 @@ export default function AboutDanaSection() {
       {/* ========================================================
           LIGHTBOX MODAL XEM ẢNH FULL-SCREEN
       ======================================================== */}
-      {isLightboxOpen && (
+      {isLightboxOpen && activePhoto && (
         <div
           className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4"
           onClick={() => setIsLightboxOpen(false)}
@@ -488,9 +429,10 @@ export default function AboutDanaSection() {
             className="max-w-5xl max-h-[85vh] flex flex-col items-center"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
+            <SafeImage
               src={activePhoto.image}
               alt={activePhoto.title}
+              fallbackVariant="dark"
               className="max-h-[75vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
             />
             <div className="mt-4 text-center text-white">

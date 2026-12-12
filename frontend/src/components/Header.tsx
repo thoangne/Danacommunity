@@ -1,4 +1,4 @@
-import { LOGO_URL, PC_NAV_LINKS } from "../data/champaData";
+import { LOGO_URL, PC_NAV_LINKS } from "../config/navigation";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback } from "./ui/avatar";
 import {

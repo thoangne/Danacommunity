@@ -1,5 +1,5 @@
 import { RotateCcw, Search } from "lucide-react";
-import type { CraftProduct } from "../../data/productData";
+import type { CraftProduct } from "../../types/content";
 import ProductCard from "./ProductCard";
 
 interface ProductGridSectionProps {

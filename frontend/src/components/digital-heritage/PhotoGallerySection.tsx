@@ -1,25 +1,60 @@
-import { useState, useMemo } from "react";
-import {
-  GALLERY_CATEGORIES,
-  GALLERY_PHOTOS,
-  type GalleryPhoto,
-} from "../../data/galleryData";
+import { useState, useEffect, useMemo } from "react";
+import { Loader2 } from "lucide-react";
+import { getGalleryPhotos } from "../../services/heritageService";
+import type { GalleryPhoto } from "../../types/content";
 import GalleryPhotoCard from "./GalleryPhotoCard";
 import PhotoLightboxModal from "./PhotoLightboxModal";
 import type { PhotoGallerySectionProps } from "./types";
+
+const GALLERY_CATEGORY_LABELS: Record<string, string> = {
+  all: "Tất cả kho ảnh",
+  kalan: "Đền tháp Kalan",
+  craft: "Làng nghề Gốm & Thổ cẩm",
+  ritual: "Lễ hội Katê & Nghi thức",
+  portrait: "Chân dung Panduranga",
+};
 
 export default function PhotoGallerySection({
   initialCategory = "all",
   onPhotoClick,
 }: PhotoGallerySectionProps) {
-  const [selectedGalleryCategory, setSelectedGalleryCategory] =
-    useState<string>(initialCategory);
+  const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [selectedGalleryCategory, setSelectedGalleryCategory] = useState<string>(initialCategory);
   const [activePhoto, setActivePhoto] = useState<GalleryPhoto | null>(null);
 
+  useEffect(() => {
+    let isMounted = true;
+    getGalleryPhotos({ placement: "culture_gallery" })
+      .then((data) => {
+        if (isMounted) setPhotos(data);
+      })
+      .finally(() => {
+        if (isMounted) setIsLoading(false);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const categories = useMemo(() => {
+    const counts = new Map<string, number>();
+    photos.forEach((p) => counts.set(p.category, (counts.get(p.category) || 0) + 1));
+    const keys = Array.from(new Set(["kalan", "craft", "ritual", "portrait", ...counts.keys()]));
+    return [
+      { id: "all", label: GALLERY_CATEGORY_LABELS.all, count: photos.length },
+      ...keys.map((id) => ({
+        id,
+        label: GALLERY_CATEGORY_LABELS[id] || id,
+        count: counts.get(id) || 0,
+      })),
+    ];
+  }, [photos]);
+
   const filteredPhotos = useMemo(() => {
-    if (selectedGalleryCategory === "all") return GALLERY_PHOTOS;
-    return GALLERY_PHOTOS.filter((p) => p.category === selectedGalleryCategory);
-  }, [selectedGalleryCategory]);
+    if (selectedGalleryCategory === "all") return photos;
+    return photos.filter((p) => p.category === selectedGalleryCategory);
+  }, [photos, selectedGalleryCategory]);
 
   const activePhotoIndex = useMemo(() => {
     if (!activePhoto) return -1;
@@ -27,16 +62,15 @@ export default function PhotoGallerySection({
   }, [activePhoto, filteredPhotos]);
 
   const handleNextPhoto = () => {
-    if (activePhotoIndex === -1) return;
-    const nextIndex = (activePhotoIndex + 1) % filteredPhotos.length;
-    setActivePhoto(filteredPhotos[nextIndex]);
+    if (activePhotoIndex === -1 || filteredPhotos.length === 0) return;
+    setActivePhoto(filteredPhotos[(activePhotoIndex + 1) % filteredPhotos.length]);
   };
 
   const handlePrevPhoto = () => {
-    if (activePhotoIndex === -1) return;
-    const prevIndex =
-      (activePhotoIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
-    setActivePhoto(filteredPhotos[prevIndex]);
+    if (activePhotoIndex === -1 || filteredPhotos.length === 0) return;
+    setActivePhoto(
+      filteredPhotos[(activePhotoIndex - 1 + filteredPhotos.length) % filteredPhotos.length]
+    );
   };
 
   const handleOpenPhoto = (photo: GalleryPhoto) => {
@@ -47,10 +81,9 @@ export default function PhotoGallerySection({
   return (
     <div className="flex flex-col animate-in fade-in duration-200">
       <section className="w-full max-w-7xl mx-auto px-margin-mobile xl:px-margin py-space-xl">
-        {/* Filter Pills */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div className="flex flex-wrap items-center gap-2.5">
-            {GALLERY_CATEGORIES.map((cat) => {
+            {categories.map((cat) => {
               const isActive = selectedGalleryCategory === cat.id;
               return (
                 <button
@@ -83,19 +116,31 @@ export default function PhotoGallerySection({
           </span>
         </div>
 
-        {/* Masonry Grid */}
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
-          {filteredPhotos.map((photo) => (
-            <GalleryPhotoCard
-              key={photo.id}
-              photo={photo}
-              onClick={handleOpenPhoto}
-            />
-          ))}
-        </div>
+        {isLoading ? (
+          <div className="py-16 flex flex-col items-center justify-center gap-3 text-on-surface-variant">
+            <Loader2 className="w-7 h-7 animate-spin text-primary" />
+            <span className="text-sm">Đang tải kho ảnh di sản từ cơ sở dữ liệu...</span>
+          </div>
+        ) : filteredPhotos.length === 0 ? (
+          <div className="py-16 text-center bg-surface-container-low/50 rounded-3xl border border-dashed border-outline-variant/60">
+            <p className="font-serif text-xl text-on-surface">Chưa có hình ảnh nào trong chuyên mục này</p>
+            <p className="text-sm text-on-surface-variant mt-1">
+              Quản trị viên có thể thêm hình ảnh mới trong mục Thư viện Ảnh tại Admin CMS.
+            </p>
+          </div>
+        ) : (
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+            {filteredPhotos.map((photo) => (
+              <GalleryPhotoCard
+                key={photo.id}
+                photo={photo}
+                onClick={handleOpenPhoto}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
-      {/* Lightbox Modal */}
       {activePhoto && (
         <PhotoLightboxModal
           photo={activePhoto}

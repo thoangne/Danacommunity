@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Clock, Star, MapPin } from "lucide-react";
 import type { Tour } from "../../types/heritage";
 import TourItineraryTimeline from "./TourItineraryTimeline";
+import SafeImage from "../ui/SafeImage";
 
 interface TourShowcaseCardProps {
   tour: Tour;
@@ -14,9 +15,10 @@ export default function TourShowcaseCard({ tour }: TourShowcaseCardProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Cột trái: Ảnh chính & Thông số */}
           <div className="lg:col-span-5 relative min-h-[350px] lg:min-h-full overflow-hidden bg-surface-container">
-            <img
+            <SafeImage
               src={tour.image}
               alt={tour.title}
+              fallbackIcon="landmark"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />

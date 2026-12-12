@@ -1,5 +1,6 @@
 const express = require("express");
 const adminController = require("../controllers/adminController");
+const contentController = require("../controllers/contentController");
 const { authenticateUser } = require("../middlewares/authMiddleware");
 const { requireRole } = require("../middlewares/requireRole");
 const upload = require("../middlewares/uploadMiddleware");
@@ -63,6 +64,28 @@ router.delete("/products/:id", requireRole(["admin"]), adminController.deletePro
 
 // 10. Craft Categories
 router.get("/craft-categories", requireRole(["admin", "editor"]), adminController.getCraftCategories);
+
+// 11. Gallery Photos Management (Kho ảnh văn hóa, băng ảnh cộng đồng, carousel đời sống)
+router.get("/gallery", requireRole(["admin", "editor"]), contentController.getAdminGallery);
+router.post("/gallery", requireRole(["admin", "editor"]), contentController.createGalleryPhoto);
+router.put("/gallery/:id", requireRole(["admin", "editor"]), contentController.updateGalleryPhoto);
+router.delete("/gallery/:id", requireRole(["admin"]), contentController.deleteGalleryPhoto);
+
+// 12. Digital Heritage Management (Điểm di sản số hóa, Mô hình 3D, Văn bia cổ)
+router.get("/digital-heritage/sites", requireRole(["admin", "editor"]), contentController.getAdminDigitalSites);
+router.post("/digital-heritage/sites", requireRole(["admin", "editor"]), contentController.createDigitalSite);
+router.put("/digital-heritage/sites/:id", requireRole(["admin", "editor"]), contentController.updateDigitalSite);
+router.delete("/digital-heritage/sites/:id", requireRole(["admin"]), contentController.deleteDigitalSite);
+
+router.get("/digital-heritage/models", requireRole(["admin", "editor"]), contentController.getAdminDigitalModels);
+router.post("/digital-heritage/models", requireRole(["admin", "editor"]), contentController.createDigitalModel);
+router.put("/digital-heritage/models/:id", requireRole(["admin", "editor"]), contentController.updateDigitalModel);
+router.delete("/digital-heritage/models/:id", requireRole(["admin"]), contentController.deleteDigitalModel);
+
+router.get("/digital-heritage/inscriptions", requireRole(["admin", "editor"]), contentController.getAdminDigitalInscriptions);
+router.post("/digital-heritage/inscriptions", requireRole(["admin", "editor"]), contentController.createDigitalInscription);
+router.put("/digital-heritage/inscriptions/:id", requireRole(["admin", "editor"]), contentController.updateDigitalInscription);
+router.delete("/digital-heritage/inscriptions/:id", requireRole(["admin"]), contentController.deleteDigitalInscription);
 
 module.exports = router;
 

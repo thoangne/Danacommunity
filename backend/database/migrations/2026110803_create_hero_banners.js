@@ -13,7 +13,7 @@ exports.up = async function (knex) {
       table.string("title", 255).notNullable();
       table.string("subtitle", 255).nullable();
       table.string("category", 100).notNullable();
-      table.text("image_url").notNullable();
+      table.text("image_url").nullable();
       table.string("location", 255).nullable();
       table.string("date_display", 100).nullable();
       table.text("description").nullable();
@@ -32,8 +32,7 @@ exports.up = async function (knex) {
         title: "Tháp Cổ Po Klong Garai - Đỉnh Cao Nghệ Thuật Champa",
         subtitle: "Quần thể đền tháp gạch nung thế kỷ XIII - Di tích Quốc gia đặc biệt",
         category: "Kiến Trúc Đền Tháp Kỳ Vĩ",
-        image_url:
-          "https://lh3.googleusercontent.com/aida-public/AB6AXuBWzz5wVWN2Rre_bf3lzTZ89szZW61A19gyuIM1D6eHB2bgjSvLJ2IjqYRR2_FvWNOaiuYH_mZKTaaCYHyrAo6Y-MHZRm5QMjTQqVYlWO-UTZpP7j-38TvaXGvTC0E43MbjaK6OcYizspkYPA97vZ7ux2qQedU074FLdyFMB7zxmwJM_GGaJUJxVOmC--t3UtTdUYuMj2PhxbPFLX9SyKZLF-p5BPhi_fHZpOUSInajqnNWFka72rYwew",
+        image_url: null,
         location: "Đồi Trầu, Phường Đô Vinh, TP. Phan Rang - Tháp Chàm (Cách trung tâm 7km)",
         date_display: "Xây dựng TK XIII - XIV",
         description:
@@ -63,8 +62,7 @@ exports.up = async function (knex) {
         title: "Làng Dệt Thổ Cẩm Mỹ Nghiệp - Sợi Chỉ Vàng Katê",
         subtitle: "Phục dựng hơn 20 mẫu hoa văn hoàng gia Champa thế kỷ XVII",
         category: "Nghệ Thuật Sợi Dệt Cung Đình",
-        image_url:
-          "https://lh3.googleusercontent.com/aida-public/AB6AXuDXDHM6yk37AcZTWKD2kHI9jPGZKP1I4JY5yxSnfX4BbftErgSz5JHk80zz2TUzC_obO4A9NMXDFx8yx6BPBGmoGhCEaCXQvDZl1oXbqVoWkpJ3biH8-ERIAfE760E73pitqQdKh1Cszx9wZVscKNWrs_AhSvA-Knlo8t0FpNAlnZWyKlwoQFLeUtM0rrVeqUM5MhUYT5g8PyjacjFmVVYeo1XjeHE7PUh2mJzLoBrzGxvfV-vafEjkXA",
+        image_url: null,
         location: "Thôn Mỹ Nghiệp, Huyện Ninh Phước (Cách làng gốm Bàu Trúc 2km)",
         date_display: "Bảo tồn làng nghề cổ",
         description:
@@ -79,8 +77,7 @@ exports.up = async function (knex) {
         title: "Đền Tháp Po Rome - Vị Vua Cuối Cùng Trên Đồi Đá",
         subtitle: "Ngôi đền tháp xây dựng trên đỉnh đồi đá biệt lập giữa thảo nguyên",
         category: "Thánh Địa Huyền Bí",
-        image_url:
-          "https://lh3.googleusercontent.com/aida-public/AB6AXuAzljZH7__gmKglHYhA2NZtHh2wp1_j6eufhB24fW5dLEg6Q3iVPhcklfXTyfQfftG0s3kkeFa45XwJi0fI0t965d-lV9hy3Bp86bWdiRgQjJMFwqoPZzvC1Puek_bg_vu8Hy90bDTysgtbAXLReE5kLRMopjTkjh5Fgl-uWE2PDhyzuKEA3B_xFsrORw9XqbKdNdrSvBBD0BLP1ezotbfBBmrZCZNeWb86lbUY2kjNCncvJkPSIpv7pA",
+        image_url: null,
         location: "Làng Hậu Sanh, Xã Phước Hữu, Huyện Ninh Phước",
         date_display: "Thế kỷ XVII",
         description:

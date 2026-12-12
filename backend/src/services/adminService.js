@@ -4,25 +4,13 @@ const { db } = require("../config/db");
 const cache = require("../config/cache");
 const activityLogService = require("./activityLogService");
 const storageService = require("./storageService");
-const {
-  DEFAULT_CAROUSEL_SLIDES,
-  DEFAULT_SITE_INFO,
-  DEFAULT_BOOKING_OPTIONS,
-  DEFAULT_MANIFESTO_METRICS,
-  DEFAULT_MANIFESTO_STATS,
-  DEFAULT_ABOUT_PHOTOS,
-  DEFAULT_ABOUT_CITATIONS,
-  DEFAULT_ABOUT_FIGURES,
-  DEFAULT_ARTISANS,
-  DEFAULT_CRAFT_CATEGORIES,
-  DEFAULT_CRAFT_PRODUCTS,
-} = require("../fixtures/adminDefaults");
 
 class AdminService {
   constructor() {
-    this.mockArtisans = new Map(DEFAULT_ARTISANS);
-    this.mockCraftCategories = DEFAULT_CRAFT_CATEGORIES;
-    this.mockCraftProducts = new Map(DEFAULT_CRAFT_PRODUCTS);
+    // Không nạp dữ liệu cứng từ fixtures vào runtime; PostgreSQL là nguồn dữ liệu duy nhất.
+    this.mockArtisans = new Map();
+    this.mockCraftCategories = [];
+    this.mockCraftProducts = new Map();
   }
   // =========================================================================
   // 1. DASHBOARD METRICS (CONCURRENT FETCHING VIA PROMISE.ALL)
@@ -963,76 +951,18 @@ class AdminService {
     const cached = cache.get("settings:all");
     if (cached) return cached;
 
-    if (db) {
-      try {
-        const rows = await db("site_settings").select("*");
-        const settings = {};
-        rows.forEach((r) => {
-          settings[r.key] = typeof r.value === "string" ? JSON.parse(r.value) : r.value;
-        });
-        if (
-          !settings.site_info ||
-          settings.site_info.contactEmail === "contact@champaweb.vn" ||
-          (settings.site_info.siteName && settings.site_info.siteName.includes("ChampaWeb"))
-        ) {
-          settings.site_info = {
-            ...DEFAULT_SITE_INFO,
-            ...(settings.site_info || {}),
-            siteName: DEFAULT_SITE_INFO.siteName,
-            tagline: DEFAULT_SITE_INFO.tagline,
-            description: DEFAULT_SITE_INFO.description,
-            contactEmail: DEFAULT_SITE_INFO.contactEmail,
-            contactPhone: DEFAULT_SITE_INFO.contactPhone,
-            address: DEFAULT_SITE_INFO.address,
-          };
-        }
-        if (settings.seo_defaults && settings.seo_defaults.metaTitle && settings.seo_defaults.metaTitle.includes("ChampaWeb")) {
-          settings.seo_defaults.metaTitle = settings.seo_defaults.metaTitle.replace(/ChampaWeb/gi, "Dana Community");
-        }
-        if (settings.social_links && settings.social_links.zalo && settings.social_links.zalo.includes("champaweb")) {
-          settings.social_links.zalo = settings.social_links.zalo.replace(/champaweb/gi, "danacommunity");
-        }
-        if (!settings.home_carousel || !Array.isArray(settings.home_carousel) || settings.home_carousel.length === 0) {
-          settings.home_carousel = DEFAULT_CAROUSEL_SLIDES;
-        }
-        if (!settings.booking_options) {
-          settings.booking_options = DEFAULT_BOOKING_OPTIONS;
-        }
-        if (!settings.manifesto_metrics) {
-          settings.manifesto_metrics = DEFAULT_MANIFESTO_METRICS;
-        }
-        if (!settings.manifesto_stats) {
-          settings.manifesto_stats = DEFAULT_MANIFESTO_STATS;
-        }
-        if (!settings.about_dana_photos) {
-          settings.about_dana_photos = DEFAULT_ABOUT_PHOTOS;
-        }
-        if (!settings.about_dana_ancient_citations) {
-          settings.about_dana_ancient_citations = DEFAULT_ABOUT_CITATIONS;
-        }
-        if (!settings.about_dana_prominent_figures) {
-          settings.about_dana_prominent_figures = DEFAULT_ABOUT_FIGURES;
-        }
-
-        cache.set("settings:all", settings, { ttlMs: 5 * 60 * 1000, tags: ["settings"] });
-        return settings;
-      } catch (err) {
-        console.warn("⚠️ [AdminService] Lỗi DB getSettings, dùng fallback in-memory:", err.message);
-      }
+    if (!db) {
+      return {};
     }
 
-    const fallback = {
-      site_info: DEFAULT_SITE_INFO,
-      home_carousel: DEFAULT_CAROUSEL_SLIDES,
-      booking_options: DEFAULT_BOOKING_OPTIONS,
-      manifesto_metrics: DEFAULT_MANIFESTO_METRICS,
-      manifesto_stats: DEFAULT_MANIFESTO_STATS,
-      about_dana_photos: DEFAULT_ABOUT_PHOTOS,
-      about_dana_ancient_citations: DEFAULT_ABOUT_CITATIONS,
-      about_dana_prominent_figures: DEFAULT_ABOUT_FIGURES,
-    };
-    cache.set("settings:all", fallback, { ttlMs: 60 * 1000, tags: ["settings"] });
-    return fallback;
+    const rows = await db("site_settings").select("*");
+    const settings = {};
+    rows.forEach((r) => {
+      settings[r.key] = typeof r.value === "string" ? JSON.parse(r.value) : r.value;
+    });
+
+    cache.set("settings:all", settings, { ttlMs: 3 * 60 * 1000, tags: ["settings"] });
+    return settings;
   }
 
   async getPublicSettings() {
@@ -1043,13 +973,27 @@ class AdminService {
       social_links: settings.social_links || null,
       home_carousel: Array.isArray(settings.home_carousel)
         ? settings.home_carousel.filter((s) => s.isActive !== false)
-        : DEFAULT_CAROUSEL_SLIDES,
-      booking_options: settings.booking_options || DEFAULT_BOOKING_OPTIONS,
-      manifesto_metrics: settings.manifesto_metrics || DEFAULT_MANIFESTO_METRICS,
-      manifesto_stats: settings.manifesto_stats || DEFAULT_MANIFESTO_STATS,
-      about_dana_photos: settings.about_dana_photos || DEFAULT_ABOUT_PHOTOS,
-      about_dana_ancient_citations: settings.about_dana_ancient_citations || DEFAULT_ABOUT_CITATIONS,
-      about_dana_prominent_figures: settings.about_dana_prominent_figures || DEFAULT_ABOUT_FIGURES,
+        : [],
+      booking_options: settings.booking_options || {
+        destinations: [],
+        experiences: [],
+        travelers: [],
+      },
+      manifesto_metrics: Array.isArray(settings.manifesto_metrics)
+        ? settings.manifesto_metrics
+        : [],
+      manifesto_stats: Array.isArray(settings.manifesto_stats)
+        ? settings.manifesto_stats
+        : [],
+      about_dana_photos: Array.isArray(settings.about_dana_photos)
+        ? settings.about_dana_photos
+        : [],
+      about_dana_ancient_citations: Array.isArray(settings.about_dana_ancient_citations)
+        ? settings.about_dana_ancient_citations
+        : [],
+      about_dana_prominent_figures: Array.isArray(settings.about_dana_prominent_figures)
+        ? settings.about_dana_prominent_figures
+        : [],
     };
   }
 
@@ -1251,10 +1195,7 @@ class AdminService {
       quote: data.quote?.trim() || "",
       bio: data.bio?.trim() || "Nghệ nhân gìn giữ di sản văn hóa Champa.",
       schedule: data.schedule?.trim() || "Đón khách các ngày trong tuần",
-      avatar_image:
-        data.avatar_image ||
-        data.avatarUrl ||
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
+      avatar_image: data.avatar_image || data.avatarUrl || null,
       hands_image: data.hands_image || null,
       badge_class: data.badge_class || "bg-amber-100 text-amber-900 border-amber-300",
       is_active: data.is_active !== undefined ? Boolean(data.is_active) : true,

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
-import type { BlogArticle } from "../../data/blogData";
+import type { BlogArticle } from "../../types/content";
+import SafeImage from "../ui/SafeImage";
 
 interface BlogArticlesGridProps {
   articles: BlogArticle[];
@@ -69,7 +70,7 @@ export default function BlogArticlesGrid({ articles }: BlogArticlesGridProps) {
                 className="bg-surface-container-lowest rounded-xl sm:rounded-2xl overflow-hidden shadow-xs sm:shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group border border-outline-variant/30 hover:-translate-y-1 cursor-pointer"
               >
                 <div className="relative h-36 sm:h-52 overflow-hidden bg-surface-container">
-                  <img
+                  <SafeImage
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     alt={post.title}
                     src={post.image}

@@ -7,6 +7,7 @@ const router = express.Router();
 
 // 1. Tuyến đường công khai (Public)
 router.get("/", postController.getPublishedPosts);
+router.get("/categories", postController.getPublishedCategories);
 router.get("/detail/:slug", postController.getPostBySlug);
 
 // 2. Tuyến đường Quản trị viên (Chỉ Admin - Yêu cầu Token & Role = 'admin')

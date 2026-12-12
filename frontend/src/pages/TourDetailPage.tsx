@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
+import SafeImage from "../components/ui/SafeImage";
 import {
   Calendar,
   Camera,
@@ -32,13 +33,9 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import BottomNav from "../components/BottomNav";
 import AudioPlayerBar from "../components/AudioPlayerBar";
-import { TOURS } from "../data/champaData";
-import { getTours } from "../services/heritageService";
+import { getTours, getTourStations } from "../services/heritageService";
 import type { Tour } from "../types/heritage";
-import {
-  BAOH_DANA_TOUR_STATIONS,
-  type TourGuideStation,
-} from "../data/baohDanaTourGuideData";
+import type { TourGuideStation } from "../types/content";
 import HeritageCommentaryModal from "../components/HeritageCommentaryModal";
 import { toast } from "../components/ui/sonner";
 import { useAuth } from "../context/AuthContext";
@@ -49,18 +46,23 @@ export default function TourDetailPage() {
   const { user } = useAuth();
   const { tourSlug } = useParams<{ tourSlug: string }>();
 
-  // Tìm tour theo slug hoặc mặc định tour 1
-  const defaultTour = TOURS.find((t) => t.slug === tourSlug) ?? TOURS[0];
-  const [tour, setTour] = useState<Tour>(defaultTour);
+  const [tour, setTour] = useState<Tour | null>(null);
+  const [stations, setStations] = useState<TourGuideStation[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let isMounted = true;
-    getTours().then((toursList) => {
-      if (isMounted && toursList && toursList.length > 0) {
-        const found = toursList.find((t) => t.slug === tourSlug) ?? toursList[0];
-        if (found) setTour(found);
-      }
-    });
+    setIsLoading(true);
+    Promise.all([getTours(), getTourStations()])
+      .then(([toursList, stationsList]) => {
+        if (!isMounted) return;
+        const found = toursList.find((t) => t.slug === tourSlug) ?? toursList[0] ?? null;
+        setTour(found);
+        setStations(stationsList);
+      })
+      .finally(() => {
+        if (isMounted) setIsLoading(false);
+      });
     return () => {
       isMounted = false;
     };
@@ -93,20 +95,19 @@ export default function TourDetailPage() {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
 
-  const photos = useMemo(
-    () =>
-      tour.gallery && tour.gallery.length > 0
-        ? tour.gallery
-        : [
-            {
-              url: tour.image,
-              tag: tour.badge,
-              caption: tour.title,
-              subcaption: tour.description,
-            },
-          ],
-    [tour]
-  );
+  const photos = useMemo(() => {
+    if (!tour) return [];
+    return tour.gallery && tour.gallery.length > 0
+      ? tour.gallery
+      : [
+          {
+            url: tour.image,
+            tag: tour.badge,
+            caption: tour.title,
+            subcaption: tour.description,
+          },
+        ];
+  }, [tour]);
 
   const handleOpenLightbox = (index: number) => {
     setCurrentPhotoIndex(index);
@@ -139,12 +140,13 @@ export default function TourDetailPage() {
   }, [isLightboxOpen, handleNextPhoto, handlePrevPhoto]);
 
   // Giá tính toán
-  const adultPrice = tour.adultPrice ?? 650000;
-  const childPrice = tour.childPrice ?? 450000;
+  const adultPrice = tour?.adultPrice ?? 650000;
+  const childPrice = tour?.childPrice ?? 450000;
   const totalPrice = adults * adultPrice + children * childPrice;
 
   const handleBooking = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!tour) return;
     if (!customerName.trim() || !customerPhone.trim()) {
       toast.error("Vui lòng cung cấp Họ tên và Số điện thoại liên hệ để giữ chỗ.");
       return;
@@ -194,6 +196,48 @@ export default function TourDetailPage() {
       description: "Đang mở cửa sổ hỗ trợ viên bản địa Trượng Văn Hải (Hotline: 0918.388.998).",
     });
   };
+
+  if (isLoading) {
+    return (
+      <div className="bg-surface font-body-md text-on-surface min-h-screen flex flex-col">
+        <Header />
+        <main className="w-full pt-28 pb-20 flex-1 flex items-center justify-center">
+          <div className="flex items-center gap-3 text-on-surface-variant">
+            <Loader2 className="h-5 w-5 animate-spin text-primary" />
+            <span>Đang tải chi tiết hành trình từ cơ sở dữ liệu...</span>
+          </div>
+        </main>
+        <Footer />
+        <BottomNav />
+      </div>
+    );
+  }
+
+  if (!tour) {
+    return (
+      <div className="bg-surface font-body-md text-on-surface min-h-screen flex flex-col">
+        <Header />
+        <main className="w-full pt-28 pb-20 flex-1 flex items-center justify-center px-4">
+          <div className="max-w-md text-center p-8 rounded-3xl bg-surface-container-lowest border border-outline-variant/40 shadow-sm space-y-4">
+            <h1 className="font-serif text-2xl font-bold text-on-surface">
+              Chưa tìm thấy lịch trình tour
+            </h1>
+            <p className="text-sm text-on-surface-variant">
+              Hành trình này hiện chưa có trong cơ sở dữ liệu hoặc đang được cập nhật.
+            </p>
+            <Link
+              to="/tour"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary/90"
+            >
+              <span>Quay lại danh sách Tour</span>
+            </Link>
+          </div>
+        </main>
+        <Footer />
+        <BottomNav />
+      </div>
+    );
+  }
 
   return (
     <div className="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
@@ -320,10 +364,11 @@ export default function TourDetailPage() {
               onClick={() => handleOpenLightbox(0)}
               className="lg:col-span-7 h-[380px] lg:h-[520px] rounded-2xl overflow-hidden relative group shadow-md border border-outline-variant/30 cursor-pointer"
             >
-              <img
+              <SafeImage
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 alt={photos[0]?.caption || tour.title}
                 src={photos[0]?.url || tour.image}
+                fallbackIcon="landmark"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-on-surface/85 via-transparent to-transparent"></div>
               <div className="absolute bottom-6 left-6 right-6 text-on-primary">
@@ -345,7 +390,7 @@ export default function TourDetailPage() {
                 onClick={() => handleOpenLightbox(photos.length > 1 ? 1 : 0)}
                 className="h-full rounded-2xl overflow-hidden relative group shadow-sm border border-outline-variant/30 cursor-pointer"
               >
-                <img
+                <SafeImage
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   alt={photos[1]?.caption || "Nung lộ thiên Bàu Trúc"}
                   src={photos[1]?.url || tour.image}
@@ -360,7 +405,7 @@ export default function TourDetailPage() {
                 onClick={() => handleOpenLightbox(photos.length > 2 ? 2 : 0)}
                 className="h-full rounded-2xl overflow-hidden relative group shadow-sm border border-outline-variant/30 cursor-pointer"
               >
-                <img
+                <SafeImage
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   alt={photos[2]?.caption || "Hoa văn vỏ sò"}
                   src={photos[2]?.url || tour.image}
@@ -375,7 +420,7 @@ export default function TourDetailPage() {
                 onClick={() => handleOpenLightbox(photos.length > 3 ? 3 : 0)}
                 className="h-full rounded-2xl overflow-hidden relative group shadow-sm border border-outline-variant/30 cursor-pointer"
               >
-                <img
+                <SafeImage
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   alt={photos[3]?.caption || "Ẩm thực cơm nhà Paley"}
                   src={photos[3]?.url || tour.image}
@@ -390,7 +435,7 @@ export default function TourDetailPage() {
                 onClick={() => handleOpenLightbox(photos.length > 4 ? 4 : 0)}
                 className="h-full rounded-2xl overflow-hidden relative group shadow-sm border border-outline-variant/30 cursor-pointer"
               >
-                <img
+                <SafeImage
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   alt={photos[4]?.caption || "Nhà rường Chăm"}
                   src={photos[4]?.url || tour.image}
@@ -735,21 +780,18 @@ export default function TourDetailPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {BAOH_DANA_TOUR_STATIONS.map((st) => (
+                  {stations.map((st) => (
                     <div
                       key={st.id}
                       className="p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
                     >
                       <div className="space-y-2.5">
                         <div className="relative h-44 rounded-xl overflow-hidden bg-stone-100">
-                          <img
+                          <SafeImage
                             src={st.image}
                             alt={st.title}
+                            fallbackIcon="landmark"
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src =
-                                "https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?auto=format&fit=crop&w=600&q=80";
-                            }}
                           />
                           <div className="absolute top-2.5 left-2.5">
                             <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${st.badgeClass}`}>
@@ -802,10 +844,11 @@ export default function TourDetailPage() {
                 id="nguoi-giu-lua"
               >
                 <div className="w-full md:w-52 h-64 rounded-xl overflow-hidden shrink-0 shadow">
-                  <img
+                  <SafeImage
                     className="w-full h-full object-cover"
                     alt="Muk Đàng Thị Phan"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXnVPS6oUU6URxfP4TdxHq-UsUwE04_gnpvwkrptd7BS9dXmx1ChJ7WMISmS784kI32f0t8UQRf6k-MDPPx_XQJ664Ju5dHKtYkiO-EGDM0AHxY3pwwfDkogXvFWI_HnsiYVujgmtrvXQitBbSLyAF2U3jmzcl-P6-1W9bb78_xcGU8fN1JZ7J8spZY0Xv9IkZsFQ2keAyI_isVwMyrwg1DzRYwMwraJ8pgS3d9giKmqo58fEtRvN1RA"
+                    src={null}
+                    fallbackIcon="user"
                   />
                 </div>
                 <div className="flex-1 flex flex-col gap-space-xs">
@@ -1224,10 +1267,12 @@ export default function TourDetailPage() {
               {/* Local Concierge Support Card */}
               <div className="p-space-md rounded-2xl bg-surface-container shadow-sm flex items-center gap-space-sm border border-outline-variant/30">
                 <div className="w-12 h-12 rounded-full overflow-hidden shrink-0 shadow">
-                  <img
+                  <SafeImage
                     className="w-full h-full object-cover"
                     alt="Trượng Văn Hải"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQcHxZQnp_K_KkgssTUSr3dpUH-yu8s4Ix1kTcwR7L2z_A2XafhHJGXwyWX_M9ZCnVn31OsSQIT1rzZ_zUtBMMtrtfR0idye9TJqqifJdr86XiZJDFvDui7Slx-nHKp7p5k5Jsp_raRoIJCZXLsOSqPp6iz4rvu_jR8R330yyIxZxNy2ipe4uJpmjtATJXYsPQ-xnmsl1H8Q2alTCaaBYoiKyjfuQyZClVHTmSaYsLpBw01ZN8Tc9xbA"
+                    src={null}
+                    fallbackVariant="avatar"
+                    fallbackIcon="user"
                   />
                 </div>
                 <div className="flex-1">
@@ -1248,13 +1293,7 @@ export default function TourDetailPage() {
                 <span className="font-label-sm text-xs text-secondary font-bold uppercase tracking-wider">
                   Vị trí thực tế
                 </span>
-                <div
-                  className="w-full h-32 bg-cover bg-center rounded-xl shadow-inner relative flex items-end p-2.5 overflow-hidden"
-                  style={{
-                    backgroundImage:
-                      "url('https://lh3.googleusercontent.com/aida-public/AB6AXuDBhZVNn11c5UFMx2DxcaDkmtXTlq7A4saCKD1tNxwbEjoWfYJ_t6QaoLiziz0fOlD-rA7SqUGIOha3JR2EvZ49mfPs_APv5os3hrJOc78sS_6UhEiYDEk4R5zIJVYQmUzsgMSjHwPLtxiQDc3jkpmJpnLh0xBfqzf_O-OQ6yLdUt8hTxIw0cBS2MOmji5p670f2FQMJtMXVhFgnbl3UNENwJEVK2Q9f8Mfo8Vv1TRCE9r2IB8vRFuUwQ')",
-                  }}
-                >
+                <div className="w-full h-32 rounded-xl shadow-inner relative flex items-end p-2.5 overflow-hidden bg-gradient-to-br from-surface-container-high via-surface-container to-surface-container-low border border-outline-variant/30">
                   <span className="px-2.5 py-1 rounded-md bg-inverse-surface/85 backdrop-blur-sm text-white font-label-sm text-xs font-medium">
                     Cách tháp Po Klong Garai 7km
                   </span>
@@ -1407,10 +1446,11 @@ export default function TourDetailPage() {
               <ChevronLeft className="h-6 w-6" />
             </button>
 
-            <img
+            <SafeImage
               src={photos[currentPhotoIndex]?.url || tour.image}
               alt={photos[currentPhotoIndex]?.caption || "Ảnh di sản"}
-              className="max-h-[70vh] max-w-full object-contain rounded-xl shadow-2xl transition-all select-none"
+              fallbackVariant="dark"
+              className="max-h-[70vh] max-w-full min-h-[260px] min-w-[320px] object-contain rounded-xl shadow-2xl transition-all select-none"
             />
 
             <button
@@ -1442,6 +1482,7 @@ export default function TourDetailPage() {
       <HeritageCommentaryModal
         isOpen={isCommentaryModalOpen}
         station={selectedStationModal}
+        stations={stations}
         onClose={() => setIsCommentaryModalOpen(false)}
         onSelectStation={(st) => setSelectedStationModal(st)}
       />

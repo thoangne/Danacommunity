@@ -1,19 +1,18 @@
 import { useState, useEffect } from "react";
 import type { FormEvent } from "react";
 import { BookOpen, CheckCircle, Download, Star } from "lucide-react";
-import { TESTIMONIALS } from "../data/champaData";
 import { getTestimonials } from "../services/heritageService";
 import type { Testimonial } from "../types/heritage";
 import { toast } from "./ui/sonner";
 
 export default function TestimonialsSection() {
   const [email, setEmail] = useState("");
-  const [testimonials, setTestimonials] = useState<Testimonial[]>(TESTIMONIALS);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
 
   useEffect(() => {
     let isMounted = true;
     getTestimonials().then((data) => {
-      if (isMounted && data && data.length > 0) {
+      if (isMounted) {
         setTestimonials(data);
       }
     });
@@ -55,6 +54,7 @@ export default function TestimonialsSection() {
         </div>
 
         {/* 3 Testimonials Desktop Grid */}
+        {testimonials.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-space-xl">
           {testimonials.map((t) => (
             <div
@@ -90,6 +90,7 @@ export default function TestimonialsSection() {
             </div>
           ))}
         </div>
+        )}
 
         {/* FREE DOWNLOAD CULTURAL GUIDE BANNER */}
         <div

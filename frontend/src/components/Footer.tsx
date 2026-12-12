@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { Mail, MapPin, Phone, Loader2, Compass, ShieldCheck } from "lucide-react";
-import { LOGO_URL } from "../data/champaData";
+import { LOGO_URL } from "../config/navigation";
 import { toast } from "./ui/sonner";
 
 const API_BASE = import.meta.env.VITE_API_URL || "/api";

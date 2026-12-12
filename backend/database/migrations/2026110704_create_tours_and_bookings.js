@@ -19,7 +19,7 @@ exports.up = async function (knex) {
     table.decimal("adult_price", 12, 2).defaultTo(0);
     table.decimal("child_price", 12, 2).defaultTo(0);
     table.text("description").notNullable();
-    table.text("image").notNullable();
+    table.text("image").nullable();
     table.string("category", 50).defaultTo("craft").index();
     table.decimal("rating", 2, 1).defaultTo(5.0);
     table.integer("reviews_count").defaultTo(0);

@@ -7,7 +7,7 @@ interface BlogPreviewModalProps {
     title: string;
     excerpt: string;
     content: string;
-    coverImage: string;
+    coverImage?: string | null;
     mainCategory: string;
     category: string;
     badge: string;

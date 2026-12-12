@@ -30,6 +30,8 @@ const AdminNewsEditPage = lazy(() => import("./pages/admin/AdminNewsEditPage"));
 const AdminCategoriesPage = lazy(() => import("./pages/admin/AdminCategoriesPage"));
 const AdminProductsPage = lazy(() => import("./pages/admin/AdminProductsPage"));
 const AdminArtisansPage = lazy(() => import("./pages/admin/AdminArtisansPage"));
+const AdminGalleryPage = lazy(() => import("./pages/admin/AdminGalleryPage"));
+const AdminDigitalHeritagePage = lazy(() => import("./pages/admin/AdminDigitalHeritagePage"));
 const AdminMediaPage = lazy(() => import("./pages/admin/AdminMediaPage"));
 const AdminUsersPage = lazy(() => import("./pages/admin/AdminUsersPage"));
 const AdminActivityLogsPage = lazy(() => import("./pages/admin/AdminActivityLogsPage"));
@@ -95,6 +97,8 @@ export default function App() {
               <Route path="/admin/categories" element={<AdminCategoriesPage />} />
               <Route path="/admin/products" element={<AdminProductsPage />} />
               <Route path="/admin/artisans" element={<AdminArtisansPage />} />
+              <Route path="/admin/gallery" element={<AdminGalleryPage />} />
+              <Route path="/admin/digital-heritage" element={<AdminDigitalHeritagePage />} />
               <Route path="/admin/media" element={<AdminMediaPage />} />
               <Route path="/admin/users" element={<AdminUsersPage />} />
               <Route path="/admin/activity-logs" element={<AdminActivityLogsPage />} />

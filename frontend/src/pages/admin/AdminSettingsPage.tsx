@@ -23,6 +23,7 @@ import { toast } from "sonner";
 import { useAuth } from "../../context/AuthContext";
 import AdminLayout from "../../components/admin/AdminLayout";
 import MediaPickerModal from "../../components/admin/MediaPickerModal";
+import SafeImage from "../../components/ui/SafeImage";
 
 const API_BASE = import.meta.env.VITE_API_URL || "/api";
 
@@ -467,14 +468,11 @@ export default function AdminSettingsPage() {
                         </span>
 
                         <div className="w-24 h-16 rounded-lg overflow-hidden bg-stone-200 shrink-0 border border-stone-300">
-                          <img
+                          <SafeImage
                             src={slide.image}
                             alt={slide.title}
+                            fallbackVariant="compact"
                             className="w-full h-full object-cover"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src =
-                                "https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?auto=format&fit=crop&w=300&q=80";
-                            }}
                           />
                         </div>
 
@@ -683,7 +681,7 @@ export default function AdminSettingsPage() {
                       type="url"
                       value={ogImage}
                       onChange={(e) => setOgImage(e.target.value)}
-                      placeholder="https://images.unsplash.com/..."
+                      placeholder="/images/..."
                       className="w-full px-4 py-2.5 text-xs rounded-xl border border-stone-200 focus:outline-none focus:border-[#8F4E00]"
                     />
                   </div>
@@ -832,14 +830,10 @@ export default function AdminSettingsPage() {
 
                   {slideImage && (
                     <div className="mt-2 w-full h-32 rounded-xl overflow-hidden bg-stone-100 border border-stone-200">
-                      <img
+                      <SafeImage
                         src={slideImage}
                         alt="Preview"
                         className="w-full h-full object-cover"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src =
-                            "https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?auto=format&fit=crop&w=600&q=80";
-                        }}
                       />
                     </div>
                   )}

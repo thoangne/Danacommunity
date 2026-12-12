@@ -1,72 +1,8 @@
 const supabase = require("../config/supabaseClient");
 const { db } = require("../config/db");
 
-// Danh sách bài viết ban đầu (seed data chuẩn hóa văn hóa & di sản Champa)
-const INITIAL_POSTS = [
-  {
-    id: "post-seed-001",
-    title: "Kỹ thuật nung gốm lộ thiên Bàu Trúc: Ngọn lửa 800 năm không tắt",
-    slug: "ky-thuat-nung-gom-lo-thien-bau-truc",
-    excerpt: "Khám phá bí quyết tạo nên lớp vỏ ngấn khói đen bóng đặc trưng của gốm Chăm cổ truyền không dùng bàn xoay.",
-    content: `## 1. Di sản phi vật thể nhân loại được UNESCO vinh danh\n\nLàng gốm Bàu Trúc (Paley Hamu Craok) tọa lạc tại thị trấn Phước Dân, huyện Ninh Phước, tỉnh Ninh Thuận, được xem là một trong những làng gốm cổ xưa nhất Đông Nam Á còn bảo lưu phương thức chế tác nguyên bản từ thời kỳ vương quốc Panduranga.\n\nĐiểm độc nhất vô nhị của gốm Bàu Trúc là nghệ nhân hoàn toàn **không dùng bàn xoay**. Người phụ nữ Chăm "tay làm nguội, chân quay lùi", đi vòng quanh khối đất sét sông Quao để tạo dáng hình cho từng chiếc bình, lu, ấm.\n\n> "Gốm Bàu Trúc là sự giao hòa tuyệt mỹ giữa Đất - Nước - Lửa và bàn tay kiên định của người mẹ Chăm. Không có chiếc bình nào giống hệt chiếc bình nào."\n\n## 2. Kỹ nghệ nung lộ thiên bí truyền\n\nKhông dùng lò nung khép kín như gốm Bát Tràng hay gốm Chu Đậu, gốm Bàu Trúc được nung lộ thiên giữa bãi đất trống. Từng lớp sản phẩm được xếp xen kẽ với củi khô, rơm vàng và vỏ trấu. Ngọn lửa thiêng bùng cháy trong 4-6 giờ ở nhiệt độ 700 - 800°C.\n\nKhi gốm vừa chín đỏ rực, nghệ nhân dùng nước rưới chiết xuất từ vỏ cây thị (chưng cất thảo dược) để tạo nên màu ngấn khói vĩnh cửu.`,
-    coverImage: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1200&q=80",
-    mainCategory: "van-hoa",
-    category: "craft",
-    badge: "UNESCO Vinh Danh",
-    badgeClass: "bg-primary/10 text-primary border-primary/20",
-    fieldLocation: "Làng gốm Bàu Trúc, Ninh Phước, Ninh Thuận",
-    readTime: "6 phút đọc",
-    authorId: "usr-admin-001",
-    authorName: "Ban Nghiên Cứu Di Sản Panduranga",
-    status: "published",
-    viewsCount: 1420,
-    createdAt: new Date("2026-01-15T08:00:00Z").toISOString(),
-    updatedAt: new Date("2026-01-15T08:00:00Z").toISOString(),
-    publishedAt: new Date("2026-01-15T08:00:00Z").toISOString(),
-  },
-  {
-    id: "post-seed-002",
-    title: "Bí ẩn gạch nung không vữa tại Kalan Po Klong Garai",
-    slug: "bi-an-gach-nung-khong-vua-po-klong-garai",
-    excerpt: "Giải mã chất kết dính thảo mộc tự nhiên và kỹ thuật mài chập tạo nên cụm tháp hùng vĩ trên đồi Trầu qua hơn 8 thế kỷ.",
-    content: `## 1. Đỉnh cao kiến trúc đền tháp Panduranga\n\nTháp Po Klong Garai được xây dựng vào cuối thế kỷ XIII đầu thế kỷ XIV dưới triều vua Chế Mân (Jaya Simhavarman III) để tôn vinh vị vua huyền thoại Po Klong Garai.\n\nCụm di tích gồm 3 ngôi tháp gạch đồ sộ: Tháp Chính (Kalan), Tháp Cổng (Gopura) và Tháp Lửa (Yom), ngự trị kiêu hãnh trên đỉnh đồi Trầu (Đô Vinh, Phan Rang).\n\n## 2. Kỹ thuật mài chập và nhựa dầu rái\n\nCác viên gạch Chăm có trọng lượng nhẹ, xốp nhưng chịu lực và chống thấm cực tốt. Người thợ xây dựng mài khít từng viên gạch với nhau đến mức không thể lách mũi dao mỏng vào khe tiếp giáp.\n\nCác nghiên cứu khảo cổ học hiện đại cho thấy chất liên kết được chế tạo từ nhựa thực vật (dầu rái chưng cất) trộn với bột gạch mịn, tạo nên sự liên kết vĩnh cửu bền vững qua hàng trăm năm bão gió.`,
-    coverImage: "https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?auto=format&fit=crop&w=1200&q=80",
-    mainCategory: "lich-su",
-    category: "kalan",
-    badge: "Di tích Quốc gia Đặc biệt",
-    badgeClass: "bg-secondary/10 text-secondary border-secondary/20",
-    fieldLocation: "Đồi Trầu, Đô Vinh, Phan Rang - Tháp Chàm",
-    readTime: "8 phút đọc",
-    authorId: "usr-admin-001",
-    authorName: "TS. Sử học Trương Văn Chăm",
-    status: "published",
-    viewsCount: 2350,
-    createdAt: new Date("2026-02-10T09:30:00Z").toISOString(),
-    updatedAt: new Date("2026-02-10T09:30:00Z").toISOString(),
-    publishedAt: new Date("2026-02-10T09:30:00Z").toISOString(),
-  },
-  {
-    id: "post-seed-003",
-    title: "Tiếng kèn Saranai & Nhịp trống Baranưng trong Lễ hội Rija Nưgar",
-    slug: "tieng-ken-saranai-va-nhip-trong-baranung",
-    excerpt: "Hành trình giải mã tầng ý nghĩa tâm linh và âm hưởng huyền thoại của bộ ba nhạc cụ thiêng trong nghi lễ đầu năm.",
-    content: `## 1. Tam tấu nhạc cụ linh thiêng\n\nTrong kho tàng nhạc khí cổ truyền Champa, bộ ba gồm: Trống Ginăng (đại diện cho sấm sét và người cha), trống Paranưng (đại diện cho trời đất và người mẹ) cùng kèn Saranai (đại diện cho linh hồn và con người) tạo nên cấu trúc âm vang huyền nhiệm.\n\nTiếng kèn Saranai réo rắt dẫn dắt các điệu múa thiêng của Maduen (thầy vỗ) và Ka-ing (thầy múa), kết nối thế giới thực tại với tổ tiên nguồn cội.`,
-    coverImage: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80",
-    mainCategory: "tin-tuc",
-    category: "music",
-    badge: "Mùa Lễ Hội 2026",
-    badgeClass: "bg-primary-container text-on-primary-container",
-    fieldLocation: "Khu vực Panduranga Ninh Thuận & Bình Thuận",
-    readTime: "5 phút đọc",
-    authorId: "usr-admin-001",
-    authorName: "Ban Văn Hóa Lễ Hội",
-    status: "published",
-    viewsCount: 980,
-    createdAt: new Date("2026-03-01T14:00:00Z").toISOString(),
-    updatedAt: new Date("2026-03-01T14:00:00Z").toISOString(),
-    publishedAt: new Date("2026-03-01T14:00:00Z").toISOString(),
-  },
-];
+// Đã gỡ 3 bài viết mẫu do AI tạo (sao lưu trên Google Drive: ChampaWeb_AI_Backup).
+const INITIAL_POSTS = [];
 
 class PostService {
   constructor() {
@@ -192,6 +128,29 @@ class PostService {
     };
   }
 
+  // 1.5 Lấy danh mục bài viết kèm số lượng bài đã xuất bản từ DB
+  async getPublishedCategories() {
+    if (!db) return [];
+    const rows = await db("blog_categories as c")
+      .leftJoin("blog_articles as a", function () {
+        this.on("a.category_id", "=", "c.id").andOn(function () {
+          this.onVal("a.is_published", "=", true).orOnVal("a.status", "=", "published");
+        });
+      })
+      .select("c.id", "c.label", "c.description", "c.main_category", "c.display_order")
+      .count("a.id as count")
+      .groupBy("c.id")
+      .orderBy("c.display_order", "asc");
+
+    return rows.map((r) => ({
+      id: r.id,
+      label: r.label,
+      description: r.description || "",
+      mainCategory: r.main_category,
+      count: parseInt(r.count || "0", 10),
+    }));
+  }
+
   // 2. Lấy chi tiết bài viết theo Slug (công khai)
   async getPostBySlug(slug) {
     if (!slug) return null;
@@ -291,9 +250,7 @@ class PostService {
       slug: finalSlug,
       excerpt: postData.excerpt?.trim() || postData.content?.slice(0, 160) || "",
       content: postData.content || "",
-      coverImage:
-        postData.coverImage ||
-        "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1200&q=80",
+      coverImage: postData.coverImage || null,
       mainCategory: postData.mainCategory || "van-hoa",
       category: postData.category || "craft",
       badge: postData.badge || "Khảo Cứu Di Sản",

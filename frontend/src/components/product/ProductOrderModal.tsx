@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { X, Check } from "lucide-react";
 import { toast } from "../ui/sonner";
-import type { CraftProduct } from "../../data/productData";
+import type { CraftProduct } from "../../types/content";
 import type { ProductOrderFormData } from "./types";
 
 interface ProductOrderModalProps {

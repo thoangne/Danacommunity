@@ -363,7 +363,7 @@ export default function MediaPickerModal({
                 </label>
                 <input
                   type="url"
-                  placeholder="https://images.unsplash.com/photo-..."
+                  placeholder="/images/..."
                   value={customUrl}
                   onChange={(e) => setCustomUrl(e.target.value)}
                   className="w-full px-4 py-2.5 text-xs rounded-xl border border-stone-200 focus:outline-none focus:border-[#8F4E00] transition-colors"

@@ -8,7 +8,8 @@ import {
   BookOpen,
 } from "lucide-react";
 import type { Artisan } from "../../types/heritage";
-import { CRAFT_PRODUCTS, type CraftProduct } from "../../data/productData";
+import type { CraftProduct } from "../../types/content";
+import SafeImage from "../ui/SafeImage";
 
 interface ArtisanCardProps {
   artisan: Artisan;
@@ -25,9 +26,7 @@ export default function ArtisanCard({
 }: ArtisanCardProps) {
   const isEven = index % 2 === 1;
 
-  // Lấy các sản phẩm gắn liền với nghệ nhân này nếu không truyền vào
-  const artisanProducts =
-    products || CRAFT_PRODUCTS.filter((p) => p.artisanId === artisan.id);
+  const artisanProducts = products ?? [];
 
   return (
     <article
@@ -47,9 +46,10 @@ export default function ArtisanCard({
         >
           {/* Ảnh chân dung lớn */}
           <div className="relative aspect-[16/10] sm:aspect-[4/5] max-h-56 sm:max-h-none rounded-2xl sm:rounded-3xl overflow-hidden bg-surface-container-high shadow-md">
-            <img
+            <SafeImage
               src={artisan.image}
               alt={artisan.name}
+              fallbackIcon="user"
               className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
               loading="lazy"
             />
@@ -183,9 +183,10 @@ export default function ArtisanCard({
                       to={`/san-pham?category=${prod.category}`}
                       className="p-2 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 flex items-center gap-2.5 transition-all group/prod"
                     >
-                      <img
-                        src={prod.images[0]}
+                      <SafeImage
+                        src={prod.images?.[0] ?? null}
                         alt={prod.name}
+                        fallbackVariant="compact"
                         className="w-12 h-12 rounded-lg object-cover border border-outline-variant/40 shrink-0"
                       />
                       <div className="min-w-0">

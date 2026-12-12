@@ -1,9 +1,11 @@
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { CRAFT_CATEGORIES } from "../../data/productData";
-import { ARTISANS } from "../../data/champaData";
+import type { CraftCategory } from "../../types/content";
+import type { Artisan } from "../../types/heritage";
 import type { ProductSortOption } from "./types";
 
 interface ProductFilterToolbarProps {
+  categories: CraftCategory[];
+  artisans: Artisan[];
   selectedCategory: string;
   onCategoryChange: (catId: string) => void;
   searchQuery: string;
@@ -17,6 +19,8 @@ interface ProductFilterToolbarProps {
 }
 
 export default function ProductFilterToolbar({
+  categories,
+  artisans,
   selectedCategory,
   onCategoryChange,
   searchQuery,
@@ -29,7 +33,7 @@ export default function ProductFilterToolbar({
   onSortChange,
 }: ProductFilterToolbarProps) {
   const selectedArtisan = selectedArtisanId
-    ? ARTISANS.find((a) => a.id === selectedArtisanId)
+    ? artisans.find((a) => a.id === selectedArtisanId)
     : null;
 
   return (
@@ -37,7 +41,7 @@ export default function ProductFilterToolbar({
       <div className="max-w-7xl mx-auto px-margin-mobile xl:px-margin">
         {/* Lọc danh mục chính (Category Pills) */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-          {CRAFT_CATEGORIES.map((cat) => {
+          {categories.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
               <button

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { X, Phone } from "lucide-react";
-import type { CraftProduct } from "../../data/productData";
+import type { CraftProduct } from "../../types/content";
+import SafeImage from "../ui/SafeImage";
 
 interface ProductQuickViewModalProps {
   product: CraftProduct;
@@ -37,8 +38,8 @@ export default function ProductQuickViewModal({
           {/* Cột trái: Ảnh chi tiết & Thumbnails */}
           <div className="md:col-span-6 flex flex-col gap-3">
             <div className="relative aspect-square rounded-2xl overflow-hidden bg-surface-container-high border border-outline-variant/30">
-              <img
-                src={product.images[activeImageIndex] || product.images[0]}
+              <SafeImage
+                src={product.images?.[activeImageIndex] || product.images?.[0] || null}
                 alt={product.name}
                 className="w-full h-full object-cover"
               />
@@ -61,9 +62,10 @@ export default function ProductQuickViewModal({
                     }`}
                     type="button"
                   >
-                    <img
+                    <SafeImage
                       src={img}
                       alt="Góc chụp tác phẩm"
+                      fallbackVariant="compact"
                       className="w-full h-full object-cover"
                     />
                   </button>
@@ -74,9 +76,11 @@ export default function ProductQuickViewModal({
             {/* Khối nghệ nhân tác giả */}
             <div className="p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant/30 flex items-center justify-between mt-1">
               <div className="flex items-center gap-3">
-                <img
+                <SafeImage
                   src={product.artisanAvatar}
                   alt={product.artisanName}
+                  fallbackVariant="avatar"
+                  fallbackIcon="user"
                   className="w-12 h-12 rounded-xl object-cover border-2 border-primary shrink-0"
                 />
                 <div>

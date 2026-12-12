@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   Landmark,
@@ -16,95 +16,32 @@ import {
   Users,
   ChevronRight,
 } from "lucide-react";
-import { BAOH_DANA_TOUR_STATIONS } from "../data/baohDanaTourGuideData";
+import { getPublicSettings, getTourStations } from "../services/heritageService";
+import type { TourGuideStation } from "../types/content";
+import SafeImage from "./ui/SafeImage";
 
 interface HousePhoto {
   id: string;
   title: string;
   viewLabel: string;
-  image: string;
+  image: string | null;
   caption: string;
   detail: string;
 }
 
-const HOUSE_PHOTOS: HousePhoto[] = [
-  {
-    id: "front",
-    viewLabel: "Phía trước",
-    title: "Mặt tiền & Mái ngói rêu phong hơn trăm năm",
-    image: "/images/dana-life/nha_co_dana.png",
-    caption:
-      "Ngôi nhà cổ kết hợp hài hòa giữa kiến trúc mộc truyền thống Chăm và nét Pháp cổ kính hơn trăm năm tuổi.",
-    detail:
-      "Mái ngói âm dương rêu phong nhuốm màu thời gian, hiên rộng thoáng đãng đón luồng gió mát lành từ cánh đồng phì nhiêu vùng Gah Praong.",
-  },
-  {
-    id: "left",
-    viewLabel: "Bên trái",
-    title: "Cấu trúc mộc kê đá & hàng hiên làng cổ",
-    image: "/images/dana-life/nha_co_dana2.png",
-    caption:
-      "Hệ thống cột mộc vững chãi kê trên đá tảng tự nhiên, kỹ thuật mộng mộc truyền thống không dùng đinh kim loại.",
-    detail:
-      "Các vì kèo, đòn tay bằng gỗ quý bản địa thích ứng hoàn hảo với khí hậu nắng gió Ninh Phước, tạo nên một nếp nhà vững chãi qua nhiều thế hệ.",
-  },
-  {
-    id: "inside",
-    viewLabel: "Bên trong",
-    title: "Gian nội thất ấm cúng & nếp sống mẫu hệ",
-    image: "/images/dana-life/nha_co_dana3.png",
-    caption:
-      "Không gian sinh hoạt tôn nghiêm, nơi phụ nữ mẫu hệ giữ ngọn lửa ấm gia đình và lưu giữ các kỷ vật tiền nhân.",
-    detail:
-      "Cột cái kê đá trang trọng, ánh sáng tự nhiên len lỏi qua từng ô cửa gỗ mộc, mở ra không gian sum vầy bên những câu chuyện sử thi cổ truyền.",
-  },
-];
+interface AncientCitation {
+  source: string;
+  chamText: string;
+  translation: string;
+  meaning: string;
+  badge: string;
+}
 
-const ANCIENT_CITATIONS = [
-  {
-    source: "Truyền thuyết 'Nai Mah Ghang'",
-    chamText: "palei Baoh Dana hu danaok Po Sah",
-    translation: "Làng Chất Thường có đền Po Sah",
-    meaning:
-      "Ghi nhận đền thờ nữ thần Po Sah linh thiêng, khẳng định vị thế tâm linh và sự hình thành từ thuở xa xưa của ngôi làng.",
-    badge: "Truyền Thuyết Cổ Bản",
-  },
-  {
-    source: "Thánh ca Po Girai Bhaok (Nghi lễ Kadhar)",
-    chamText: "padei tak ni tel Baoh Dana",
-    translation: "Dừng chân nơi đây, làng Chất Thường",
-    meaning:
-      "Lời xướng ca của thầy Kadhar trong nghi lễ tôn giáo thiêng liêng, xem Baoh Dana là điểm dừng chân quan trọng của chư thần tiền hiền.",
-    badge: "Thánh Ca Nghi Lễ",
-  },
-  {
-    source: "Tác phẩm Ariya Po Pareng (Cuối TK XIX)",
-    chamText: "Ja Theng Ong baoh Dana ruak kaok luic jalan",
-    translation: "Ja Theng Ong, làng Chất Thường bệnh đau suốt dọc đường",
-    meaning:
-      "Étienne Aymonier cùng trí thức Chăm ghi chép chuyến khảo sát đền tháp từ Panduranga ra Hải Phòng, minh chứng sự tham gia của nhân sĩ Palei Dana.",
-    badge: "Du Khảo Lịch Sử 1885",
-  },
-];
-
-const PROMINENT_FIGURES = [
-  {
-    group: "Thời Triều Nguyễn & Dân Biểu Thời Pháp",
-    names: "Ông Trượng Chỉ, ông Huyện Quảng Đại Minh (sinh tại Phước Đồng, lấy vợ palei Dana)",
-    desc: "Đại diện cho các dòng tộc lớn, giữ trọng trách quan trường và uy tín xã hội.",
-  },
-  {
-    group: "Trí Thức & Học Giả Kính Mến",
-    names:
-      "Ông Dương Tấn Thời, Quận trưởng Dương Tấn Sở, Thầy Thành Phú Bá (Hiệu trưởng Po Klong)",
-    desc: "Những bậc trí thức tiên phong trong giáo dục và quản trị cộng đồng Chăm.",
-  },
-  {
-    group: "Nghiên Cứu & Bảo Tồn Văn Hóa",
-    names: "Ông Quảng Văn Đại (Nhà nghiên cứu văn hóa), PGS. TS Po Dharma (Học giả quốc tế)",
-    desc: "Những người con ưu tú cống hiến trọn đời để số hóa, giải mã và đưa di sản Champa ra thế giới.",
-  },
-];
+interface ProminentFigure {
+  group: string;
+  names: string;
+  desc: string;
+}
 
 const TOUR_PACKAGES = [
   {
@@ -159,11 +96,37 @@ const TOUR_PACKAGES = [
 ];
 
 export default function DanaTourSection() {
+  const [housePhotos, setHousePhotos] = useState<HousePhoto[]>([]);
+  const [ancientCitations, setAncientCitations] = useState<AncientCitation[]>([]);
+  const [prominentFigures, setProminentFigures] = useState<ProminentFigure[]>([]);
+  const [stations, setStations] = useState<TourGuideStation[]>([]);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [activeSubTab, setActiveSubTab] = useState<"heritage" | "itinerary" | "packages">("heritage");
 
-  const activePhoto = HOUSE_PHOTOS[selectedPhotoIndex];
+  useEffect(() => {
+    let isMounted = true;
+    Promise.all([getPublicSettings(), getTourStations()]).then(([settings, sts]) => {
+      if (!isMounted) return;
+      if (settings) {
+        if (Array.isArray(settings.about_dana_photos)) {
+          setHousePhotos(settings.about_dana_photos as HousePhoto[]);
+        }
+        if (Array.isArray(settings.about_dana_ancient_citations)) {
+          setAncientCitations(settings.about_dana_ancient_citations as AncientCitation[]);
+        }
+        if (Array.isArray(settings.about_dana_prominent_figures)) {
+          setProminentFigures(settings.about_dana_prominent_figures as ProminentFigure[]);
+        }
+      }
+      setStations(sts);
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const activePhoto = housePhotos[selectedPhotoIndex] ?? housePhotos[0] ?? null;
 
   const scrollToSubSection = (id: string, tab: "heritage" | "itinerary" | "packages") => {
     setActiveSubTab(tab);
@@ -275,8 +238,9 @@ export default function DanaTourSection() {
             </div>
 
             {/* 3 Thẻ Cổ thư: Responsive 1 cột trên SP, 3 cột trên PC */}
+            {ancientCitations.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-space-md">
-              {ANCIENT_CITATIONS.map((item, idx) => (
+              {ancientCitations.map((item, idx) => (
                 <div
                   key={idx}
                   className="p-3.5 sm:p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40 flex flex-col justify-between hover:shadow-sm transition-all"
@@ -311,6 +275,7 @@ export default function DanaTourSection() {
                 </div>
               ))}
             </div>
+            )}
 
             {/* 1.2 Đất Gah Praong & Cái nôi trí thức Chăm */}
             <div className="pt-space-md border-t border-outline-variant/30 grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
@@ -325,7 +290,7 @@ export default function DanaTourSection() {
               </div>
 
               <div className="lg:col-span-5 flex flex-wrap gap-1.5">
-                {PROMINENT_FIGURES.map((fig, i) => (
+                {prominentFigures.map((fig, i) => (
                   <div
                     key={i}
                     className="p-2 sm:p-2.5 rounded-xl bg-surface-container-high border border-outline-variant/30 text-left w-full"
@@ -342,6 +307,7 @@ export default function DanaTourSection() {
           </div>
 
           {/* 1.3 KHÔNG GIAN NHÀ CỔ CHĂM - BAOH DANA (3 GÓC ẢNH THỰC TẾ) */}
+          {activePhoto && (
           <div className="p-space-md sm:p-space-lg xl:p-space-xl rounded-3xl bg-surface-container-low border border-outline-variant/40 shadow-sm">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-sm mb-space-md">
               <div>
@@ -358,7 +324,7 @@ export default function DanaTourSection() {
 
               {/* Bộ chọn góc nhìn nhanh trên SP & PC */}
               <div className="flex items-center gap-1.5 bg-surface-container-highest p-1 rounded-xl self-start md:self-auto border border-outline-variant/40">
-                {HOUSE_PHOTOS.map((photo, index) => (
+                {housePhotos.map((photo, index) => (
                   <button
                     key={photo.id}
                     type="button"
@@ -369,7 +335,7 @@ export default function DanaTourSection() {
                         : "text-on-surface-variant hover:text-on-surface"
                     }`}
                   >
-                    {photo.viewLabel}
+                    {photo.viewLabel.replace("Nhà cổ • ", "")}
                   </button>
                 ))}
               </div>
@@ -379,9 +345,10 @@ export default function DanaTourSection() {
             <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden bg-surface-container-lowest border border-outline-variant/40 shadow-xs">
               {/* Cột trái: Ảnh chính sắc nét (7 cols trên PC, full width trên SP) */}
               <div className="lg:col-span-7 relative group min-h-[280px] sm:min-h-[380px] xl:min-h-[440px] overflow-hidden bg-black/10">
-                <img
+                <SafeImage
                   src={activePhoto.image}
                   alt={activePhoto.title}
+                  fallbackIcon="landmark"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -389,7 +356,7 @@ export default function DanaTourSection() {
                 {/* Badge góc ảnh */}
                 <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
                   <span className="px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-primary text-white shadow-md">
-                    Nhà Cổ Baoh Dana • {activePhoto.viewLabel}
+                    Nhà Cổ Baoh Dana • {activePhoto.viewLabel.replace("Nhà cổ • ", "")}
                   </span>
                 </div>
 
@@ -433,7 +400,7 @@ export default function DanaTourSection() {
 
                   {/* 3 Thumbs Grid */}
                   <div className="grid grid-cols-3 gap-2">
-                    {HOUSE_PHOTOS.map((photo, idx) => (
+                    {housePhotos.map((photo, idx) => (
                       <button
                         key={photo.id}
                         type="button"
@@ -444,14 +411,15 @@ export default function DanaTourSection() {
                             : "border-transparent opacity-70 hover:opacity-100 hover:border-outline-variant"
                         }`}
                       >
-                        <img
+                        <SafeImage
                           src={photo.image}
                           alt={photo.title}
+                          fallbackVariant="compact"
                           className="w-full h-full object-cover"
                         />
                         <div className="absolute inset-0 bg-black/25" />
                         <span className="absolute bottom-1 left-1 right-1 text-[9px] font-bold text-white text-center truncate px-0.5">
-                          {photo.viewLabel}
+                          {photo.viewLabel.replace("Nhà cổ • ", "")}
                         </span>
                       </button>
                     ))}
@@ -476,6 +444,7 @@ export default function DanaTourSection() {
               </div>
             </div>
           </div>
+          )}
         </div>
 
         {/* ========================================================
@@ -506,7 +475,7 @@ export default function DanaTourSection() {
 
           {/* Grid 8 trạm: 2 cột trên SP, 4 cột trên PC */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-            {BAOH_DANA_TOUR_STATIONS.map((station) => (
+            {stations.map((station) => (
               <div
                 key={station.id}
                 className={`p-3 sm:p-4 rounded-2xl border transition-all flex flex-col justify-between group ${
@@ -517,14 +486,11 @@ export default function DanaTourSection() {
               >
                 <div>
                   <div className="relative aspect-[16/10] sm:aspect-[4/3] rounded-xl overflow-hidden bg-stone-200 mb-2.5">
-                    <img
+                    <SafeImage
                       src={station.image}
                       alt={station.title}
+                      fallbackIcon="landmark"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src =
-                          "/images/dana-life/nha_co_dana.png";
-                      }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                     <span
@@ -701,7 +667,7 @@ export default function DanaTourSection() {
       {/* ========================================================
           5. LIGHTBOX MODAL XEM ẢNH NHÀ CỔ FULL-SCREEN (PC & SP)
       ======================================================== */}
-      {isLightboxOpen && (
+      {isLightboxOpen && activePhoto && (
         <div
           className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6"
           onClick={() => setIsLightboxOpen(false)}
@@ -719,9 +685,10 @@ export default function DanaTourSection() {
             className="max-w-5xl max-h-[85vh] flex flex-col items-center"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
+            <SafeImage
               src={activePhoto.image}
               alt={activePhoto.title}
+              fallbackVariant="dark"
               className="max-h-[65vh] sm:max-h-[75vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
             />
             <div className="mt-3 sm:mt-4 text-center text-white px-2">

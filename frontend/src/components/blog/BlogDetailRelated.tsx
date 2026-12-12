@@ -1,81 +1,39 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock } from "lucide-react";
-import { BLOG_ARTICLES, BLOG_PILLARS, FEATURED_POST } from "../../data/blogData";
-import type { BlogDetailArticle } from "../../data/blogDetailData";
+import type { BlogArticle, BlogDetailArticle } from "../../types/content";
+import { getPublishedPosts } from "../../services/heritageService";
+import SafeImage from "../ui/SafeImage";
 
 interface BlogDetailRelatedProps {
   article: BlogDetailArticle;
 }
 
 export default function BlogDetailRelated({ article }: BlogDetailRelatedProps) {
-  // Lọc 3 bài viết liên quan: ưu tiên theo relatedSlugs, nếu không đủ thì lấy bài cùng mainCategory
-  const candidates: {
-    slug: string;
-    title: string;
-    badge: string;
-    readTime: string;
-    desc: string;
-    image: string;
-  }[] = [];
+  const [related, setRelated] = useState<BlogArticle[]>([]);
 
-  // 1. Thêm từ relatedSlugs
-  article.relatedSlugs.forEach((slug) => {
-    if (slug === article.slug) return;
-    if (slug === "po-klong-garai-brick" && article.slug !== "po-klong-garai-brick") {
-      candidates.push({
-        slug: "po-klong-garai-brick",
-        title: FEATURED_POST.title,
-        badge: FEATURED_POST.badge,
-        readTime: FEATURED_POST.readTime,
-        desc: FEATURED_POST.subtitle,
-        image: FEATURED_POST.image,
-      });
-      return;
-    }
-    const foundArt = BLOG_ARTICLES.find((a) => a.slug === slug);
-    if (foundArt) {
-      candidates.push({
-        slug: foundArt.slug,
-        title: foundArt.title,
-        badge: foundArt.badge,
-        readTime: foundArt.readTime,
-        desc: foundArt.desc,
-        image: foundArt.image,
-      });
-      return;
-    }
-    const foundPillar = BLOG_PILLARS.find((p) => p.slug === slug);
-    if (foundPillar) {
-      candidates.push({
-        slug: foundPillar.slug,
-        title: foundPillar.title,
-        badge: foundPillar.badge,
-        readTime: foundPillar.readTime,
-        desc: foundPillar.desc,
-        image: foundPillar.image,
-      });
-    }
-  });
+  useEffect(() => {
+    let isMounted = true;
+    getPublishedPosts(12).then((posts) => {
+      if (!isMounted) return;
+      const filtered = posts
+        .filter((p) => p.slug !== article.slug)
+        .sort((a, b) => {
+          const aSame = a.mainCategory === article.mainCategory ? 1 : 0;
+          const bSame = b.mainCategory === article.mainCategory ? 1 : 0;
+          return bSame - aSame;
+        })
+        .slice(0, 3);
+      setRelated(filtered);
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, [article.slug, article.mainCategory]);
 
-  // 2. Nếu chưa đủ 3 bài, bổ sung bài cùng mainCategory hoặc bài khác
-  if (candidates.length < 3) {
-    const moreArticles = BLOG_ARTICLES.filter(
-      (a) => a.slug !== article.slug && !candidates.some((c) => c.slug === a.slug)
-    );
-    for (const more of moreArticles) {
-      if (candidates.length >= 3) break;
-      candidates.push({
-        slug: more.slug,
-        title: more.title,
-        badge: more.badge,
-        readTime: more.readTime,
-        desc: more.desc,
-        image: more.image,
-      });
-    }
+  if (related.length === 0) {
+    return null;
   }
-
-  const displayList = candidates.slice(0, 3);
 
   return (
     <div className="flex flex-col gap-space-md">
@@ -98,14 +56,14 @@ export default function BlogDetailRelated({ article }: BlogDetailRelatedProps) {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-gutter">
-        {displayList.map((post) => (
+        {related.map((post) => (
           <Link
             key={post.slug}
             to={`/bai-viet/${post.slug}`}
             className="bg-surface rounded-xl sm:rounded-2xl overflow-hidden shadow-xs sm:shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group border border-outline-variant/30 hover:-translate-y-1 cursor-pointer"
           >
             <div className="h-36 sm:h-48 overflow-hidden relative bg-surface-container">
-              <img
+              <SafeImage
                 className="w-full h-full object-cover transition-transform group-hover:scale-105 duration-500"
                 alt={post.title}
                 src={post.image}

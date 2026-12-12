@@ -315,9 +315,7 @@ export default function RichArticleEditor({
     slug: slug || "preview-post",
     excerpt: excerpt || "Đoạn tóm tắt giới thiệu bài viết...",
     content: content || "Nội dung bài viết sẽ hiển thị tại đây...",
-    coverImage:
-      featuredImage ||
-      "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1200&q=80",
+    coverImage: featuredImage || null,
     mainCategory,
     category: categoryId || "craft",
     badge,

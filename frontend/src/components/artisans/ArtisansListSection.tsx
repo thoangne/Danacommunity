@@ -1,13 +1,16 @@
 import type { Artisan } from "../../types/heritage";
+import type { CraftProduct } from "../../types/content";
 import ArtisanCard from "./ArtisanCard";
 
 interface ArtisansListSectionProps {
   artisans: Artisan[];
+  products?: CraftProduct[];
   onBook: (artisan: Artisan) => void;
 }
 
 export default function ArtisansListSection({
   artisans,
+  products = [],
   onBook,
 }: ArtisansListSectionProps) {
   if (artisans.length === 0) {
@@ -30,6 +33,7 @@ export default function ArtisansListSection({
             key={artisan.id}
             artisan={artisan}
             index={index}
+            products={products.filter((p) => p.artisanId === artisan.id)}
             onBook={onBook}
           />
         ))}
