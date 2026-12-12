@@ -15,9 +15,13 @@ import {
   Calendar,
   Users,
   ChevronRight,
+  Mail,
+  MessageCircle,
+  Sparkles,
 } from "lucide-react";
-import { getPublicSettings, getTourStations } from "../services/heritageService";
+import { getPublicSettings, getTours, getTourStations } from "../services/heritageService";
 import type { TourGuideStation } from "../types/content";
+import type { Tour } from "../types/heritage";
 import SafeImage from "./ui/SafeImage";
 
 interface HousePhoto {
@@ -43,90 +47,43 @@ interface ProminentFigure {
   desc: string;
 }
 
-const TOUR_PACKAGES = [
-  {
-    id: "tea-house",
-    badge: "Khám Phá Nhà Cổ",
-    title: "Thưởng Trà & Khảo Cứu Nhà Cổ Chăm",
-    duration: "2 - 3 giờ (Lịch hẹn tự do)",
-    suitability: "Khách lẻ, gia đình, người yêu thích kiến trúc mộc",
-    priceText: "Đóng góp tự nguyện quỹ bảo tồn",
-    highlights: [
-      "Chiêm ngưỡng kiến trúc nhà mộc kê đá Chăm - Pháp hơn trăm năm tuổi",
-      "Thưởng thức trà thảo mộc đồi cát và bánh truyền thống Chăm",
-      "Lắng nghe các cụ cao niên kể chuyện tích làng Chất Thường & sử thi",
-      "Trải nghiệm mặc thử trang phục truyền thống Chăm chụp ảnh lưu niệm",
-    ],
-    ctaText: "Đặt Lịch Ghé Thăm",
-    featured: false,
-  },
-  {
-    id: "full-day-tour",
-    badge: "Trải Nghiệm Cốt Lõi • Khuyên Dùng",
-    title: "Dana Tour: Hành Trình 8 Điểm Chạm",
-    duration: "1 Ngày trọn vẹn (07:30 - 17:30)",
-    suitability: "Gia đình, đoàn du khách trải nghiệm văn hóa sâu sắc",
-    priceText: "Liên hệ báo giá trọn gói",
-    highlights: [
-      "Đón tiếp tại Nhà cổ Baoh Dana & khởi hành bằng xe riêng có máy lạnh",
-      "Đón bình minh tại Tháp Po Klaong Garay & giải mã văn bia sa thạch",
-      "Tham quan đập thủy lợi Nha Trinh, đền Po Ramê, Núi Đá Trắng Cek Yang Patao",
-      "Tự tay vuốt gốm không bàn xoay tại Bàu Trúc & luồn thoi dệt thổ cẩm Mỹ Nghiệp",
-      "Bữa trưa đặc sản bản địa canh bồi Um Bơk và bánh Sakaya do phụ nữ Chăm nấu",
-    ],
-    ctaText: "Xem Chi Tiết Tour",
-    featured: true,
-  },
-  {
-    id: "workshop-culture",
-    badge: "Chuyên Sâu Bản Địa",
-    title: "Workshop Văn Hóa & Cơm Làng Mẫu Hệ",
-    duration: "Nửa ngày hoặc 1 ngày (Đoàn từ 4 khách)",
-    suitability: "Nhóm nghiên cứu, học tập di sản, đoàn thiện nguyện",
-    priceText: "Thiết kế riêng theo yêu cầu",
-    highlights: [
-      "Thực hành nặn gốm nung lộ thiên hoặc dệt dải băng Katê cùng nghệ nhân",
-      "Vào bếp cùng các mẹ Chăm nấu bữa cơm gia đình mẫu hệ tại Nhà cổ Dana",
-      "Giao lưu nghệ thuật diễn xướng dân gian: tiếng kèn Saranai, trống Paranưng",
-      "Tìm hiểu ký tự cổ Chăm Akhar Thrah và triết lý sống hòa hợp thiên nhiên",
-    ],
-    ctaText: "Tư Vấn Thiết Kế Riêng",
-    featured: false,
-  },
-];
-
 export default function DanaTourSection() {
   const [housePhotos, setHousePhotos] = useState<HousePhoto[]>([]);
   const [ancientCitations, setAncientCitations] = useState<AncientCitation[]>([]);
   const [prominentFigures, setProminentFigures] = useState<ProminentFigure[]>([]);
   const [stations, setStations] = useState<TourGuideStation[]>([]);
+  const [tours, setTours] = useState<Tour[]>([]);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [activeSubTab, setActiveSubTab] = useState<"heritage" | "itinerary" | "packages">("heritage");
 
   useEffect(() => {
     let isMounted = true;
-    Promise.all([getPublicSettings(), getTourStations()]).then(([settings, sts]) => {
-      if (!isMounted) return;
-      if (settings) {
-        if (Array.isArray(settings.about_dana_photos)) {
-          setHousePhotos(settings.about_dana_photos as HousePhoto[]);
+    Promise.all([getPublicSettings(), getTourStations(), getTours()]).then(
+      ([settings, sts, toursData]) => {
+        if (!isMounted) return;
+        if (settings) {
+          if (Array.isArray(settings.about_dana_photos)) {
+            setHousePhotos(settings.about_dana_photos as HousePhoto[]);
+          }
+          if (Array.isArray(settings.about_dana_ancient_citations)) {
+            setAncientCitations(settings.about_dana_ancient_citations as AncientCitation[]);
+          }
+          if (Array.isArray(settings.about_dana_prominent_figures)) {
+            setProminentFigures(settings.about_dana_prominent_figures as ProminentFigure[]);
+          }
         }
-        if (Array.isArray(settings.about_dana_ancient_citations)) {
-          setAncientCitations(settings.about_dana_ancient_citations as AncientCitation[]);
-        }
-        if (Array.isArray(settings.about_dana_prominent_figures)) {
-          setProminentFigures(settings.about_dana_prominent_figures as ProminentFigure[]);
-        }
+        setStations(sts);
+        setTours(toursData);
       }
-      setStations(sts);
-    });
+    );
     return () => {
       isMounted = false;
     };
   }, []);
 
   const activePhoto = housePhotos[selectedPhotoIndex] ?? housePhotos[0] ?? null;
+  const featuredTour = tours[0] ?? null;
 
   const scrollToSubSection = (id: string, tab: "heritage" | "itinerary" | "packages") => {
     setActiveSubTab(tab);
@@ -527,104 +484,169 @@ export default function DanaTourSection() {
         </div>
 
         {/* ========================================================
-            CHƯƠNG III: CÁC GÓI TRẢI NGHIỆM & ĐẶT TOUR
+            CHƯƠNG III: GÓI TRẢI NGHIỆM & ĐẶT TOUR (100% TỪ DATABASE)
         ======================================================== */}
         <div id="goi-trai-nghiem" className="scroll-mt-28 xl:scroll-mt-36 mb-space-xl">
           <div className="max-w-3xl mb-space-md">
             <span className="font-label-md text-xs uppercase tracking-widest text-primary font-bold block mb-1">
-              Lựa Chọn Trải Nghiệm Linh Hoạt
+              Trải Nghiệm Văn Hoá Chăm Trong Ngày
             </span>
             <h3 className="font-serif text-2xl sm:text-3xl text-on-surface font-semibold">
-              Các Gói Trải Nghiệm Di Sản Tại Baoh Dana
+              {featuredTour?.title || "Gói Trải Nghiệm Di Sản Tại Baoh Dana"}
             </h3>
             <p className="font-body-md text-xs sm:text-sm text-on-surface-variant mt-1 leading-relaxed">
-              Mỗi chuyến đi là một sự gắn kết chân thành giữa du khách và cộng đồng người Chăm bản địa.
+              {featuredTour?.description ||
+                "Mỗi chuyến đi là một sự gắn kết chân thành giữa du khách và cộng đồng người Chăm bản địa."}
             </p>
           </div>
 
-          {/* 3 Package Cards: 1 cột trên SP, 3 cột trên PC */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-            {TOUR_PACKAGES.map((pkg) => (
-              <div
-                key={pkg.id}
-                className={`p-space-md sm:p-space-lg rounded-3xl border flex flex-col justify-between transition-all ${
-                  pkg.featured
-                    ? "bg-gradient-to-b from-primary/10 via-surface-container-lowest to-surface-container-lowest border-primary shadow-md lg:-translate-y-1"
-                    : "bg-surface-container-lowest border-outline-variant/40 shadow-xs hover:shadow-md"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span
-                      className={`text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                        pkg.featured
-                          ? "bg-primary text-white shadow-xs"
-                          : "bg-surface-container-high text-secondary border border-outline-variant/30"
-                      }`}
-                    >
-                      {pkg.badge}
-                    </span>
-                    <span className="text-xs text-on-surface-variant flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5" />
-                      <span>{pkg.duration.split("(")[0]}</span>
+          {!featuredTour ? (
+            <div className="p-8 rounded-3xl bg-surface-container-lowest border border-outline-variant/40 text-center">
+              <p className="font-serif text-base font-semibold text-on-surface">
+                Gói trải nghiệm đang được cập nhật từ cơ sở dữ liệu.
+              </p>
+            </div>
+          ) : (
+            <div className="rounded-3xl bg-surface-container-lowest border border-primary/40 shadow-lg overflow-hidden">
+              {/* Top Hero Banner + Meta */}
+              <div className="grid grid-cols-1 lg:grid-cols-12">
+                <div className="lg:col-span-5 relative min-h-[280px] lg:min-h-full bg-surface-container-high overflow-hidden group">
+                  <SafeImage
+                    src={featuredTour.image}
+                    alt={featuredTour.title}
+                    fallbackIcon="landmark"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                  <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                    <span className="px-3 py-1 rounded-full bg-primary text-white text-[11px] font-bold uppercase tracking-wider shadow-md">
+                      {featuredTour.badge}
                     </span>
                   </div>
-
-                  <h4 className="font-serif text-lg sm:text-xl font-bold text-on-surface mb-1">
-                    {pkg.title}
-                  </h4>
-
-                  <p className="text-xs text-on-surface-variant mb-space-sm flex items-center gap-1.5">
-                    <Users className="w-3.5 h-3.5 text-secondary shrink-0" />
-                    <span>{pkg.suitability}</span>
-                  </p>
-
-                  <div className="p-3 rounded-2xl bg-surface-container-low border border-outline-variant/30 mb-space-sm">
-                    <span className="text-[10px] text-on-surface-variant block uppercase font-bold tracking-wider">
-                      Chi phí trải nghiệm:
-                    </span>
-                    <span className="font-serif text-base sm:text-lg font-bold text-primary">
-                      {pkg.priceText}
-                    </span>
-                  </div>
-
-                  <div className="space-y-2 mb-space-md">
-                    <span className="text-xs font-bold text-on-surface block uppercase tracking-wider">
-                      Điểm nhấn hành trình:
-                    </span>
-                    {pkg.highlights.map((h, i) => (
-                      <div key={i} className="flex items-start gap-2 text-xs text-on-surface-variant">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                        <span className="leading-snug">{h}</span>
-                      </div>
-                    ))}
+                  <div className="absolute bottom-4 left-4 right-4 text-white space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-3 text-xs">
+                      <span className="inline-flex items-center gap-1 font-semibold text-amber-300">
+                        <Calendar className="w-3.5 h-3.5" />
+                        <span>{featuredTour.duration}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-white/90">
+                        <Users className="w-3.5 h-3.5" />
+                        <span>Đoàn 8–15 người • Gia đình (4 người)</span>
+                      </span>
+                    </div>
+                    <p className="text-xs text-white/90 leading-relaxed">
+                      {featuredTour.location}
+                    </p>
                   </div>
                 </div>
 
-                <div className="pt-space-sm border-t border-outline-variant/30 flex flex-col gap-2">
-                  <Link
-                    to="/tour"
-                    className={`w-full py-2.5 px-4 rounded-xl text-center text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                      pkg.featured
-                        ? "bg-primary text-white hover:bg-primary/90 shadow-md"
-                        : "bg-surface-container-high text-on-surface hover:bg-primary hover:text-white border border-outline-variant/40"
-                    }`}
-                  >
-                    <span>{pkg.ctaText}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                {/* 5 Trải nghiệm trong ngày */}
+                <div className="lg:col-span-7 p-space-md sm:p-space-lg xl:p-space-xl flex flex-col justify-between gap-5">
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {featuredTour.chips.map((chip) => (
+                        <span
+                          key={chip.label}
+                          className={`px-2.5 py-1 rounded-full text-[11px] ${chip.className || "bg-surface-container text-on-surface-variant font-medium"}`}
+                        >
+                          {chip.label}
+                        </span>
+                      ))}
+                    </div>
 
-                  <a
-                    href="tel:0976029004"
-                    className="w-full py-2 px-3 rounded-lg text-center text-[11px] font-semibold text-secondary hover:text-primary transition-colors flex items-center justify-center gap-1"
-                  >
-                    <Phone className="w-3 h-3" />
-                    <span>Hotline: 0976 029 004</span>
-                  </a>
+                    {featuredTour.timeline && featuredTour.timeline.length > 0 && (
+                      <div>
+                        <span className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5 mb-3">
+                          <Clock className="w-3.5 h-3.5" />
+                          <span>5 Trải Nghiệm Văn Hoá Chăm Trong Ngày</span>
+                        </span>
+                        <div className="space-y-2.5">
+                          {featuredTour.timeline.map((step, idx) => (
+                            <div
+                              key={idx}
+                              className="p-3 rounded-2xl bg-surface-container-low border border-outline-variant/30 flex items-start gap-3"
+                            >
+                              <span className="w-6 h-6 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                                {idx + 1}
+                              </span>
+                              <div>
+                                <h4 className="font-serif text-sm font-bold text-on-surface">
+                                  {step.title}
+                                </h4>
+                                <p className="text-xs text-on-surface-variant mt-0.5 leading-relaxed">
+                                  {step.desc}
+                                </p>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Chủ đề đối thoại chuyên sâu về Giới, Nữ thần & Nữ quyền */}
+                  {featuredTour.uniqueTouches && featuredTour.uniqueTouches.length > 0 && (
+                    <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-primary/10 via-surface-container-low to-secondary/10 border border-primary/25 space-y-3">
+                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
+                        <Sparkles className="w-4 h-4 shrink-0" />
+                        <span>Đối Thoại Chuyên Sâu Cùng Dana: Giới, Nữ Thần &amp; Nữ Quyền</span>
+                      </div>
+                      <div className="space-y-2.5">
+                        {featuredTour.uniqueTouches.slice(0, 3).map((item, idx) => (
+                          <div key={idx} className="text-xs text-on-surface-variant leading-relaxed">
+                            <span className="font-serif font-bold text-on-surface block mb-0.5">
+                              {item.title}
+                            </span>
+                            <p>{item.desc}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* CTA & Thông tin liên hệ trực tiếp */}
+                  <div className="pt-4 border-t border-outline-variant/30 flex flex-col gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                      <a
+                        href="https://www.facebook.com/profile.php?id=100063464976505"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 font-semibold text-on-surface flex items-center justify-center gap-1.5 transition-colors"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5 text-primary shrink-0" />
+                        <span>Fanpage: Dana</span>
+                      </a>
+                      <a
+                        href="https://zalo.me/0976029004"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 font-semibold text-on-surface flex items-center justify-center gap-1.5 transition-colors"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
+                        <span>Zalo: 097 602 90 04</span>
+                      </a>
+                      <a
+                        href="mailto:danatourism.vn@gmail.com"
+                        className="px-3 py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 font-semibold text-on-surface flex items-center justify-center gap-1.5 transition-colors truncate"
+                      >
+                        <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
+                        <span className="truncate">danatourism.vn@gmail.com</span>
+                      </a>
+                    </div>
+
+                    <Link
+                      to={`/tour/${featuredTour.slug}`}
+                      className="w-full py-3 px-5 rounded-xl bg-primary text-white hover:bg-primary/90 text-xs sm:text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <CheckCircle2 className="w-4 h-4" />
+                      <span>Xem Chi Tiết &amp; Đăng Ký Tour Ngày 23/12/2026</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          )}
         </div>
 
         {/* ========================================================
@@ -650,7 +672,7 @@ export default function DanaTourSection() {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-bold text-xs sm:text-sm shadow-md hover:bg-primary/90 transition-all cursor-pointer"
             >
               <Calendar className="w-4 h-4" />
-              <span>Xem Lịch Đặt Chỗ Tour 2025</span>
+              <span>Xem Lịch Đặt Chỗ Tour 23/12/2026</span>
             </Link>
 
             <a

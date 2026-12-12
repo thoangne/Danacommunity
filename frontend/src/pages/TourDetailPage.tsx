@@ -74,7 +74,7 @@ export default function TourDetailPage() {
   }, [tourSlug]);
 
   // State đặt tour
-  const [selectedDate, setSelectedDate] = useState("2026-12-01");
+  const [selectedDate, setSelectedDate] = useState("2026-12-23");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const [customerName, setCustomerName] = useState(user?.fullName || "");
@@ -192,8 +192,9 @@ export default function TourDetailPage() {
   };
 
   const handleContactZalo = () => {
-    toast.info("Kết nối Zalo tư vấn", {
-      description: "Đang mở cửa sổ hỗ trợ viên bản địa Trượng Văn Hải (Hotline: 0918.388.998).",
+    window.open("https://zalo.me/0976029004", "_blank", "noopener,noreferrer");
+    toast.info("Kết nối Zalo tư vấn Dana", {
+      description: "Fanpage: Dana • Zalo: 097 602 90 04 • Email: danatourism.vn@gmail.com",
     });
   };
 
@@ -269,13 +270,13 @@ export default function TourDetailPage() {
             {/* Badges */}
             <div className="flex flex-wrap items-center gap-space-xs mt-space-sm">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-[11px] tracking-wider uppercase font-semibold">
-                <ShieldCheck className="h-3.5 w-3.5" /> UNESCO Di sản phi vật thể khẩn cấp
+                <ShieldCheck className="h-3.5 w-3.5" /> {tour.badge}
               </span>
               <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container-highest text-secondary font-label-sm text-[11px] font-semibold tracking-wider uppercase">
                 <Clock className="h-3.5 w-3.5" /> {tour.duration}
               </span>
               <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[11px] font-semibold tracking-wider uppercase">
-                <Users className="h-3.5 w-3.5" /> Tối đa 8 khách
+                <Users className="h-3.5 w-3.5" /> Đoàn 8–15 người • Gia đình (4 người)
               </span>
             </div>
 
@@ -345,10 +346,10 @@ export default function TourDetailPage() {
                 </div>
                 <div>
                   <span className="font-title-md text-sm text-on-surface font-semibold block leading-tight">
-                    Khởi Hành Hàng Ngày
+                    Ngày 23/12/2026
                   </span>
                   <span className="font-body-sm text-xs text-on-surface-variant">
-                    08:00 Sáng • Tối đa 8 khách
+                    Đoàn 8–15 người • Gia đình (4 người)
                   </span>
                 </div>
               </div>
@@ -373,13 +374,13 @@ export default function TourDetailPage() {
               <div className="absolute inset-0 bg-gradient-to-t from-on-surface/85 via-transparent to-transparent"></div>
               <div className="absolute bottom-6 left-6 right-6 text-on-primary">
                 <span className="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-[11px] uppercase tracking-wider font-semibold">
-                  Tác Tục Cổ Truyền
+                  {photos[0]?.tag || tour.badge}
                 </span>
                 <h3 className="font-serif text-xl sm:text-2xl mt-1 text-white font-semibold">
-                  Bàn tay nhào nặn đất sét ngàn năm của Muk Đàng Thị Phan
+                  {photos[0]?.caption || tour.title}
                 </h3>
                 <p className="font-body-sm text-xs sm:text-sm text-white/90 mt-1 line-clamp-1">
-                  Kỹ thuật "tay quay, chân chạy" hoàn toàn không có sự can thiệp của bàn xoay máy móc vô tri.
+                  {photos[0]?.subcaption || tour.description}
                 </p>
               </div>
             </div>
@@ -392,12 +393,12 @@ export default function TourDetailPage() {
               >
                 <SafeImage
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  alt={photos[1]?.caption || "Nung lộ thiên Bàu Trúc"}
+                  alt={photos[1]?.caption || tour.title}
                   src={photos[1]?.url || tour.image}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-transparent to-transparent"></div>
                 <span className="absolute bottom-3 left-3 text-white font-label-md text-xs font-semibold drop-shadow">
-                  Nung lộ thiên trong rơm củi
+                  {photos[1]?.tag || "Tín ngưỡng Nữ thần"}
                 </span>
               </div>
 
@@ -407,12 +408,12 @@ export default function TourDetailPage() {
               >
                 <SafeImage
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  alt={photos[2]?.caption || "Hoa văn vỏ sò"}
+                  alt={photos[2]?.caption || tour.title}
                   src={photos[2]?.url || tour.image}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-transparent to-transparent"></div>
                 <span className="absolute bottom-3 left-3 text-white font-label-md text-xs font-semibold drop-shadow">
-                  Văn hoa răng cưa & vỏ sò
+                  {photos[2]?.tag || "Kiến trúc Nhà cổ"}
                 </span>
               </div>
 
@@ -422,12 +423,12 @@ export default function TourDetailPage() {
               >
                 <SafeImage
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  alt={photos[3]?.caption || "Ẩm thực cơm nhà Paley"}
+                  alt={photos[3]?.caption || tour.title}
                   src={photos[3]?.url || tour.image}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-transparent to-transparent"></div>
                 <span className="absolute bottom-3 left-3 text-white font-label-md text-xs font-semibold drop-shadow">
-                  Ẩm thực cơm nhà Paley
+                  {photos[3]?.tag || "Nghề truyền thống"}
                 </span>
               </div>
 
@@ -437,15 +438,15 @@ export default function TourDetailPage() {
               >
                 <SafeImage
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  alt={photos[4]?.caption || "Nhà rường Chăm"}
+                  alt={photos[4]?.caption || tour.title}
                   src={photos[4]?.url || tour.image}
                 />
                 <div className="absolute inset-0 bg-on-surface/60 group-hover:bg-on-surface/70 transition-colors flex flex-col items-center justify-center p-space-sm text-center">
                   <Camera className="h-7 w-7 text-white mb-1" />
                   <span className="text-white font-label-lg text-xs sm:text-sm font-semibold uppercase tracking-wider">
-                    Xem Toàn Bộ 24 Ảnh
+                    Xem Toàn Bộ {photos.length} Ảnh
                   </span>
-                  <span className="text-white/80 font-body-sm text-xs">& Bản ký lục di sản</span>
+                  <span className="text-white/80 font-body-sm text-xs">&amp; Tư liệu hành trình</span>
                 </div>
               </div>
             </div>
@@ -497,22 +498,22 @@ export default function TourDetailPage() {
                 <div className="flex items-center gap-2">
                   <span className="w-6 h-0.5 bg-primary"></span>
                   <span className="font-label-sm text-xs uppercase tracking-widest text-primary font-bold">
-                    Triết Lý Văn Hóa Trầm Tích
+                    Chủ Đề Chuyên Sâu • Lễ Tục Ca-mbur
                   </span>
                 </div>
                 <h2 className="font-serif text-2xl sm:text-3xl text-on-surface leading-snug font-semibold">
-                  "Người Chăm gọi gốm là đứa con linh thiêng được ấp ủ từ bụng Mẹ Đất và hơi thở của Thần Lửa..."
+                  {tour.title}
                 </h2>
                 <div className="p-space-lg rounded-2xl bg-surface-container-low relative overflow-hidden shadow-sm border border-outline-variant/30">
                   <div className="absolute -right-6 -bottom-6 opacity-10 text-primary pointer-events-none">
                     <Flame className="h-44 w-44" />
                   </div>
                   <p className="font-body-lg text-base xl:text-lg text-on-surface leading-relaxed italic mb-space-md">
-                    "Tại Bàu Trúc (Paley Hamu Trok), không có chiếc bàn xoay cơ khí vô tri nào can thiệp. Đôi chân trần của người phụ nữ Chăm bước lùi uyển chuyển theo nhịp xoay tròn của vũ trụ, đôi bàn tay mềm dịu vuốt ve từng thớ đất sét dẻo quánh lấy từ triền sông Quao. Gốm không tráng men Tây, mà được tôi luyện trong làn khói rơm khô và tưới đẫm nước vỏ cây thị hoang dã để kết tinh những vệt khói lam hỏa biến độc bản không trùng lặp."
+                    {tour.description}
                   </p>
-                  <div className="flex items-center gap-space-sm pt-space-xs text-on-surface-variant font-label-md text-xs sm:text-sm">
+                  <div className="flex flex-wrap items-center gap-space-sm pt-space-xs text-on-surface-variant font-label-md text-xs sm:text-sm">
                     <FileText className="h-4 w-4 text-secondary" />
-                    <span>Ghi chép từ Thuyết minh Văn hóa Dân gian Panduranga • Viện Nghiên cứu Văn hóa Chăm</span>
+                    <span>Thời gian: ngày 23/12/2026 • Khách đoàn: 8–15 người • Khách gia đình: 4 người</span>
                   </div>
                 </div>
 
@@ -557,208 +558,105 @@ export default function TourDetailPage() {
                 </div>
               </div>
 
-              {/* 4 Distinct Highlight Touches */}
-              <div className="flex flex-col gap-space-md pt-space-md" id="diem-doc-ban">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-6 h-0.5 bg-primary"></span>
-                    <span className="font-label-sm text-xs uppercase tracking-widest text-primary font-bold">
-                      Trải Nghiệm Độc Bản
-                    </span>
-                  </div>
-                  <h2 className="font-serif text-2xl sm:text-3xl text-on-surface mt-1 font-semibold">
-                    4 Điểm chạm tinh hoa không thể bỏ lỡ
-                  </h2>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-                  {/* Touch 1 */}
-                  <div className="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm hover:shadow-md transition-shadow border border-outline-variant/30">
-                    <div className="flex items-center justify-between">
-                      <span className="font-serif text-primary font-bold text-3xl opacity-40">01</span>
-                      <span className="p-2 rounded-xl bg-surface-container text-primary">
-                        <HandMetal className="h-6 w-6" />
+              {/* 4 Distinct Highlight Touches — Driven from DB tour.uniqueTouches */}
+              {tour.uniqueTouches && tour.uniqueTouches.length > 0 && (
+                <div className="flex flex-col gap-space-md pt-space-md" id="diem-doc-ban">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="w-6 h-0.5 bg-primary"></span>
+                      <span className="font-label-sm text-xs uppercase tracking-widest text-primary font-bold">
+                        Đối Thoại Giới &amp; Văn Hoá Chăm
                       </span>
                     </div>
-                    <h3 className="font-serif text-lg text-on-surface font-semibold">
-                      Workshop "Tay quay, Chân chạy" Đích Thực
-                    </h3>
-                    <p className="font-body-md text-sm text-on-surface-variant leading-relaxed">
-                      Được một nghệ nhân lớn tuổi cầm tay chỉ bước: đi giật lùi quanh cối trụ, dùng mảnh vải cuộn ướt vuốt mộc miệng bình và dập hoa văn răng cưa bằng mảnh sò biển cổ truyền.
-                    </p>
-                    <div className="mt-auto pt-space-xs font-label-md text-xs text-secondary font-semibold flex items-center gap-1 border-t border-surface-container/60">
-                      <CheckCircle className="h-3.5 w-3.5" /> Mang về 01 tác phẩm gốm mộc của riêng bạn
-                    </div>
+                    <h2 className="font-serif text-2xl sm:text-3xl text-on-surface mt-1 font-semibold">
+                      Dấu ấn &ldquo;NỮ THẦN&rdquo; &amp; &ldquo;NỮ QUYỀN&rdquo; trong văn hoá Chăm
+                    </h2>
                   </div>
 
-                  {/* Touch 2 */}
-                  <div className="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm hover:shadow-md transition-shadow border border-outline-variant/30">
-                    <div className="flex items-center justify-between">
-                      <span className="font-serif text-secondary font-bold text-3xl opacity-40">02</span>
-                      <span className="p-2 rounded-xl bg-surface-container text-secondary">
-                        <Flame className="h-6 w-6" />
-                      </span>
-                    </div>
-                    <h3 className="font-serif text-lg text-on-surface font-semibold">
-                      Nghi Thức Tôi Gốm Hoàng Hôn Lộ Thiên
-                    </h3>
-                    <p className="font-body-md text-sm text-on-surface-variant leading-relaxed">
-                      Chứng kiến bãi nung rơm củi lộ thiên bốc lửa đỏ rực rỡ lúc 16h chiều. Tận mắt xem nghệ nhân dùng chổi tre vẩy nước ép vỏ cây thị (Kha buh) tạo nên sắc vệt loang khói lam huyền diệu.
-                    </p>
-                    <div className="mt-auto pt-space-xs font-label-md text-xs text-secondary font-semibold flex items-center gap-1 border-t border-surface-container/60">
-                      <CheckCircle className="h-3.5 w-3.5" /> Độc quyền quan sát quy trình nung truyền thống
-                    </div>
-                  </div>
-
-                  {/* Touch 3 */}
-                  <div className="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm hover:shadow-md transition-shadow border border-outline-variant/30">
-                    <div className="flex items-center justify-between">
-                      <span className="font-serif text-tertiary font-bold text-3xl opacity-40">03</span>
-                      <span className="p-2 rounded-xl bg-surface-container text-tertiary">
-                        <UtensilsCrossed className="h-6 w-6" />
-                      </span>
-                    </div>
-                    <h3 className="font-serif text-lg text-on-surface font-semibold">
-                      Ẩm Thực Gia Đình Chăm Paley Nguyên Bản
-                    </h3>
-                    <p className="font-body-md text-sm text-on-surface-variant leading-relaxed">
-                      Ngồi ăn trưa quây quần cùng gia đình người bản địa: canh bồi Um Bơk lá rừng cay nồng, bánh gừng ngọt ngào, bánh cúng Sakaya béo ngậy và trà lá dối thảo mộc mát lành.
-                    </p>
-                    <div className="mt-auto pt-space-xs font-label-md text-xs text-secondary font-semibold flex items-center gap-1 border-t border-surface-container/60">
-                      <CheckCircle className="h-3.5 w-3.5" /> Thực đơn hữu cơ bản địa do chính tay Muk nấu
-                    </div>
-                  </div>
-
-                  {/* Touch 4 */}
-                  <div className="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm hover:shadow-md transition-shadow border border-outline-variant/30">
-                    <div className="flex items-center justify-between">
-                      <span className="font-serif text-primary-container font-bold text-3xl opacity-40">04</span>
-                      <span className="p-2 rounded-xl bg-surface-container text-primary-container">
-                        <MessageSquare className="h-6 w-6" />
-                      </span>
-                    </div>
-                    <h3 className="font-serif text-lg text-on-surface font-semibold">
-                      Độc Thoại Chuyện Làng Cùng Nghệ Nhân Ưu Tú
-                    </h3>
-                    <p className="font-body-md text-sm text-on-surface-variant leading-relaxed">
-                      Không gian trò chuyện thân tình dưới hiên nhà gỗ cổ tích: nghe những câu chuyện thăng trầm 55 năm giữ hồn gốm cổ, phong tục mẫu hệ và cách người Chăm tôn kính Mẹ Đất.
-                    </p>
-                    <div className="mt-auto pt-space-xs font-label-md text-xs text-secondary font-semibold flex items-center gap-1 border-t border-surface-container/60">
-                      <CheckCircle className="h-3.5 w-3.5" /> Phiên dịch viên di sản đồng hành trọn vẹn
-                    </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                    {tour.uniqueTouches.map((touch, idx) => {
+                      const IconComp =
+                        idx === 0
+                          ? Flame
+                          : idx === 1
+                            ? MessageSquare
+                            : idx === 2
+                              ? HandMetal
+                              : UtensilsCrossed;
+                      return (
+                        <div
+                          key={idx}
+                          className="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm hover:shadow-md transition-shadow border border-outline-variant/30"
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="font-serif text-primary font-bold text-3xl opacity-40">
+                              {touch.step || `0${idx + 1}`}
+                            </span>
+                            <span className="p-2 rounded-xl bg-surface-container text-primary">
+                              <IconComp className="h-6 w-6" />
+                            </span>
+                          </div>
+                          <h3 className="font-serif text-lg text-on-surface font-semibold">
+                            {touch.title}
+                          </h3>
+                          <p className="font-body-md text-sm text-on-surface-variant leading-relaxed">
+                            {touch.desc}
+                          </p>
+                          <div className="mt-auto pt-space-xs font-label-md text-xs text-secondary font-semibold flex items-center gap-1 border-t border-surface-container/60">
+                            <CheckCircle className="h-3.5 w-3.5 shrink-0" /> {touch.highlight}
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
-              </div>
+              )}
 
-              {/* 5-Stage Detailed Itinerary Timeline */}
-              <div className="flex flex-col gap-space-md pt-space-md" id="lich-trinh">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-6 h-0.5 bg-primary"></span>
-                    <span className="font-label-sm text-xs uppercase tracking-widest text-primary font-bold">
-                      Hành Trình Chi Tiết
-                    </span>
-                  </div>
-                  <h2 className="font-serif text-2xl sm:text-3xl text-on-surface mt-1 font-semibold">
-                    Lịch trình 5 chặng thong dong một ngày
-                  </h2>
-                  <p className="font-body-md text-sm text-on-surface-variant">
-                    Thiết kế nhịp nhàng, tôn trọng thời gian biểu và giấc nghỉ trưa an lành của bà con làng gốm.
-                  </p>
-                </div>
-
-                <div className="flex flex-col gap-space-md">
-                  {/* Stage 1 */}
-                  <div className="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col md:flex-row gap-space-md items-start border border-outline-variant/30">
-                    <div className="flex flex-row md:flex-col items-center md:items-start justify-between w-full md:w-36 shrink-0">
-                      <span className="px-2.5 py-1 rounded-full bg-primary-container text-on-primary font-label-sm text-[11px] font-bold uppercase">
-                        Chặng 01
+              {/* 5-Stage Detailed Itinerary Timeline — Driven from DB tour.timeline */}
+              {tour.timeline && tour.timeline.length > 0 && (
+                <div className="flex flex-col gap-space-md pt-space-md" id="lich-trinh">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="w-6 h-0.5 bg-primary"></span>
+                      <span className="font-label-sm text-xs uppercase tracking-widest text-primary font-bold">
+                        Hành Trình Trong Ngày • 23/12/2026
                       </span>
-                      <span className="font-title-md text-base text-primary font-bold mt-1">08:00 - 09:00</span>
                     </div>
-                    <div className="flex-1">
-                      <h4 className="font-serif text-lg text-on-surface font-semibold">
-                        Đón Khách Tại TP. Phan Rang & Tạ Ơn Thần Xứ Sở Dưới Hiên Cổ
-                      </h4>
-                      <p className="font-body-md text-sm text-on-surface-variant mt-1 leading-relaxed">
-                        Xe đưa đón đón quý khách tại khách sạn trung tâm. Di chuyển 10km đến làng Hamu Trok. Nhận khăn rằn Chăm dệt tay, thưởng thức chén trà lá rừng thơm thoảng hương sả cùng trầu cau chào khách theo đúng lễ nghi mẫu hệ.
-                      </p>
-                    </div>
+                    <h2 className="font-serif text-2xl sm:text-3xl text-on-surface mt-1 font-semibold">
+                      Trải nghiệm văn hoá Chăm trong ngày ({tour.timeline.length} chặng)
+                    </h2>
+                    <p className="font-body-md text-sm text-on-surface-variant">
+                      Kết hợp trải nghiệm lễ tục Ca-mbur, không gian lịch sử – kiến trúc – ẩm thực – nghề thủ công và đối thoại về Giới.
+                    </p>
                   </div>
 
-                  {/* Stage 2 */}
-                  <div className="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col md:flex-row gap-space-md items-start border border-outline-variant/30">
-                    <div className="flex flex-row md:flex-col items-center md:items-start justify-between w-full md:w-36 shrink-0">
-                      <span className="px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label-sm text-[11px] font-bold uppercase">
-                        Chặng 02
-                      </span>
-                      <span className="font-title-md text-base text-secondary font-bold mt-1">09:00 - 11:30</span>
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-serif text-lg text-on-surface font-semibold">
-                        Workshop Nghệ Thuật: Bí Thuật "Tay Quay, Chân Chạy"
-                      </h4>
-                      <p className="font-body-md text-sm text-on-surface-variant mt-1 leading-relaxed">
-                        Tìm hiểu mỏ đất sét bí mật tại bờ sông Quao chỉ người Bàu Trúc được phép khai thác. Quan sát nghệ nhân nhồi đất cát mịn, học tư thế đứng - bước lùi 3 vòng tạo dáng lu đựng nước, dùng vòng tre "chải" nhẵn và vỏ sò cào hoa văn răng cưa sóng nước.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Stage 3 */}
-                  <div className="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col md:flex-row gap-space-md items-start border border-outline-variant/30">
-                    <div className="flex flex-row md:flex-col items-center md:items-start justify-between w-full md:w-36 shrink-0">
-                      <span className="px-2.5 py-1 rounded-full bg-tertiary text-on-tertiary font-label-sm text-[11px] font-bold uppercase">
-                        Chặng 03
-                      </span>
-                      <span className="font-title-md text-base text-tertiary font-bold mt-1">11:30 - 13:30</span>
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-serif text-lg text-on-surface font-semibold">
-                        Bữa Cơm Paley Dưới Giàn Nho & Thanh Âm Kèn Saranai
-                      </h4>
-                      <p className="font-body-md text-sm text-on-surface-variant mt-1 leading-relaxed">
-                        Nghỉ ngơi, thưởng thức bữa cơm truyền thống thịnh soạn với canh bồi rau tập tàng, cá lăng nướng muối ớt sả, thịt kho củ nén. Nghỉ trưa tự do trên võng gai mát rượi dưới rặng tre làng hoặc nghe nghệ sĩ già thử tiếng kèn Saranai réo rắt.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Stage 4 */}
-                  <div className="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col md:flex-row gap-space-md items-start border border-outline-variant/30">
-                    <div className="flex flex-row md:flex-col items-center md:items-start justify-between w-full md:w-36 shrink-0">
-                      <span className="px-2.5 py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-[11px] font-bold uppercase">
-                        Chặng 04
-                      </span>
-                      <span className="font-title-md text-base text-on-surface-variant font-bold mt-1">13:30 - 15:00</span>
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-serif text-lg text-on-surface font-semibold">
-                        Giải Mã Biểu Tượng Linga - Yoni & Thăm Kho Cổ Vật Gốm Đền Tháp
-                      </h4>
-                      <p className="font-body-md text-sm text-on-surface-variant mt-1 leading-relaxed">
-                        Bước vào gian nhà trưng bày di sản cộng đồng: khám phá các chum vò cổ thế kỷ 17, phù điêu thần linh đất nung từng dùng trong lễ cúng đền Kalan Po Klong Garai. Học cách phân biệt gốm thờ tự linh thiêng và gốm gia dụng thường nhật.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Stage 5 */}
-                  <div className="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col md:flex-row gap-space-md items-start border border-outline-variant/30">
-                    <div className="flex flex-row md:flex-col items-center md:items-start justify-between w-full md:w-36 shrink-0">
-                      <span className="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label-sm text-[11px] font-bold uppercase">
-                        Chặng 05
-                      </span>
-                      <span className="font-title-md text-base text-primary font-bold mt-1">15:00 - 17:30</span>
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-serif text-lg text-on-surface font-semibold">
-                        Đại Lễ Lửa Nung Lộ Thiên, Tôi Khói Thị & Đóng Gói Tác Phẩm
-                      </h4>
-                      <p className="font-body-md text-sm text-on-surface-variant mt-1 leading-relaxed">
-                        Khoảnh khắc hoàng hôn kỳ ảo nhất trong ngày: cả bãi gốm giữa đồng rơm bắt lửa bùng cháy. Ngắm nhìn những nghệ nhân dùng kẹp sắt lấy gốm đỏ rực và vẩy vỏ cây thị tạo màu loang khói huyền bí. Đóng gói cẩn thận tác phẩm lưu niệm vào hộp giấy kraft mộc trao tay quý khách trước khi xe đưa về Phan Rang.
-                      </p>
-                    </div>
+                  <div className="flex flex-col gap-space-md">
+                    {tour.timeline.map((step, idx) => (
+                      <div
+                        key={idx}
+                        className="p-space-md rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col md:flex-row gap-space-md items-start border border-outline-variant/30"
+                      >
+                        <div className="flex flex-row md:flex-col items-center md:items-start justify-between w-full md:w-36 shrink-0">
+                          <span className="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-[11px] font-bold uppercase">
+                            Chặng 0{idx + 1}
+                          </span>
+                          <span className="font-title-md text-sm text-primary font-bold mt-1">
+                            {step.time}
+                          </span>
+                        </div>
+                        <div className="flex-1">
+                          <h4 className="font-serif text-lg text-on-surface font-semibold">
+                            {step.title}
+                          </h4>
+                          <p className="font-body-md text-sm text-on-surface-variant mt-1 leading-relaxed">
+                            {step.desc}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              </div>
+              )}
 
               {/* 8 Heritage Waypoints Commentary Section */}
               <div className="flex flex-col gap-space-md pt-space-md" id="thuyet-minh-di-san">
@@ -1265,26 +1163,49 @@ export default function TourDetailPage() {
               </div>
 
               {/* Local Concierge Support Card */}
-              <div className="p-space-md rounded-2xl bg-surface-container shadow-sm flex items-center gap-space-sm border border-outline-variant/30">
-                <div className="w-12 h-12 rounded-full overflow-hidden shrink-0 shadow">
-                  <SafeImage
-                    className="w-full h-full object-cover"
-                    alt="Trượng Văn Hải"
-                    src={null}
-                    fallbackVariant="avatar"
-                    fallbackIcon="user"
-                  />
+              <div className="p-space-md rounded-2xl bg-surface-container shadow-sm flex flex-col gap-2.5 border border-outline-variant/30">
+                <div className="flex items-center gap-space-sm">
+                  <div className="w-12 h-12 rounded-full overflow-hidden shrink-0 shadow">
+                    <SafeImage
+                      className="w-full h-full object-cover"
+                      alt="Dana Tourism"
+                      src="/Logo.png"
+                      fallbackVariant="avatar"
+                      fallbackIcon="user"
+                    />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h5 className="font-serif text-sm font-semibold text-on-surface leading-tight">
+                      Liên Hệ Tư Vấn • Dana
+                    </h5>
+                    <p className="font-body-sm text-xs text-on-surface-variant">
+                      Đoàn 8–15 người • Gia đình (4 người)
+                    </p>
+                    <a
+                      href="https://zalo.me/0976029004"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-label-sm text-xs text-primary font-bold uppercase tracking-wider block mt-0.5 hover:underline"
+                    >
+                      Zalo: 097 602 90 04
+                    </a>
+                  </div>
                 </div>
-                <div className="flex-1">
-                  <h5 className="font-serif text-sm font-semibold text-on-surface leading-tight">
-                    Điều Phối Viên Bản Địa Dana
-                  </h5>
-                  <p className="font-body-sm text-xs text-on-surface-variant">
-                    Trượng Văn Hải (Người con làng Hamu Trok)
-                  </p>
-                  <span className="font-label-sm text-xs text-primary font-bold uppercase tracking-wider block mt-0.5">
-                    Hotline: 0918.388.998 (24/7)
-                  </span>
+                <div className="pt-2 border-t border-outline-variant/30 flex flex-col gap-1 text-xs">
+                  <a
+                    href="https://www.facebook.com/profile.php?id=100063464976505"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-on-surface-variant hover:text-primary font-medium"
+                  >
+                    • Fanpage: <span className="font-semibold text-on-surface">Dana</span>
+                  </a>
+                  <a
+                    href="mailto:danatourism.vn@gmail.com"
+                    className="text-on-surface-variant hover:text-primary font-medium truncate"
+                  >
+                    • Email: <span className="font-semibold text-on-surface">danatourism.vn@gmail.com</span>
+                  </a>
                 </div>
               </div>
 

@@ -34,11 +34,11 @@ export default function ToursSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-space-md">
           <div className="max-w-3xl">
             <h2 className="font-serif text-3xl xl:text-4xl text-on-surface font-semibold">
-              Dana Tour: Hành Trình 8 Điểm Chạm Palei Baoh Dana
+              {danaTour?.title || "Tour Dana: Dấu ấn nữ thần - nữ quyền trong văn hoá Chăm"}
             </h2>
             <p className="font-body-md text-sm sm:text-base text-on-surface-variant mt-space-xs leading-relaxed">
-              Mô hình du lịch cộng đồng độc bản: kết nối trọn vẹn 8 điểm di tích đền tháp Po Klaong Garay, Po Ramê,
-              kỳ tích đập Nha Trinh, thắng cảnh Núi Đá Trắng, làng gốm Bàu Trúc UNESCO, dệt Mỹ Nghiệp và nếp sống làng Palei Baoh Dana.
+              {danaTour?.description ||
+                'Nhân lễ tục Ca-mbur của đồng bào Chăm, Dana ra mắt tour: "Dấu Ấn Nữ Thần - Nữ Quyền trong văn hoá Chăm".'}
             </p>
           </div>
 
@@ -80,7 +80,7 @@ export default function ToursSection() {
                   {danaTour.badge}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/60 backdrop-blur-md text-white border border-white/20">
-                  Khởi hành hàng ngày tại Phan Rang
+                  Đoàn 8–15 người • Gia đình (4 người)
                 </span>
               </div>
 
@@ -111,7 +111,7 @@ export default function ToursSection() {
                     {danaTour.location}
                   </span>
                   <span className="text-[11px] px-2 py-0.5 rounded bg-surface-container font-semibold">
-                    Giới hạn tối đa 12 khách/đoàn
+                    Đoàn 8–15 người • Gia đình 4 người
                   </span>
                 </div>
 
@@ -125,53 +125,30 @@ export default function ToursSection() {
                   {danaTour.description}
                 </p>
 
-                {/* 4 Mốc lộ trình chính trong ngày */}
-                <div className="mt-4 pt-3 border-t border-outline-variant/30">
-                  <span className="font-label-md text-xs font-bold text-on-surface uppercase tracking-wider block mb-2">
-                    Lộ trình 1 ngày tinh hoa:
-                  </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                    <div className="p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 flex items-start gap-2">
-                      <span className="w-5 h-5 rounded-full bg-primary/10 text-primary font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
-                        1
-                      </span>
-                      <div>
-                        <span className="font-bold text-on-surface block">Tháp Po Klong Garai</span>
-                        <span className="text-[11px] text-on-surface-variant">Đón bình minh & giải mã văn bia</span>
-                      </div>
-                    </div>
-
-                    <div className="p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 flex items-start gap-2">
-                      <span className="w-5 h-5 rounded-full bg-primary/10 text-primary font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
-                        2
-                      </span>
-                      <div>
-                        <span className="font-bold text-on-surface block">Làng Gốm Bàu Trúc</span>
-                        <span className="text-[11px] text-on-surface-variant">Vuốt gốm không bàn xoay cùng Muk Phan</span>
-                      </div>
-                    </div>
-
-                    <div className="p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 flex items-start gap-2">
-                      <span className="w-5 h-5 rounded-full bg-primary/10 text-primary font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
-                        3
-                      </span>
-                      <div>
-                        <span className="font-bold text-on-surface block">Ẩm Thực Chăm Bản Địa</span>
-                        <span className="text-[11px] text-on-surface-variant">Bữa trưa canh Um Bơk truyền thống</span>
-                      </div>
-                    </div>
-
-                    <div className="p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 flex items-start gap-2">
-                      <span className="w-5 h-5 rounded-full bg-primary/10 text-primary font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
-                        4
-                      </span>
-                      <div>
-                        <span className="font-bold text-on-surface block">Làng Dệt Mỹ Nghiệp</span>
-                        <span className="text-[11px] text-on-surface-variant">Học luồn thoi dệt hoa văn Katê</span>
-                      </div>
+                {/* Các chặng trải nghiệm chính trong ngày (từ DB) */}
+                {danaTour.timeline && danaTour.timeline.length > 0 && (
+                  <div className="mt-4 pt-3 border-t border-outline-variant/30">
+                    <span className="font-label-md text-xs font-bold text-on-surface uppercase tracking-wider block mb-2">
+                      Trải nghiệm văn hoá Chăm trong ngày:
+                    </span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                      {danaTour.timeline.map((step, idx) => (
+                        <div
+                          key={idx}
+                          className="p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 flex items-start gap-2"
+                        >
+                          <span className="w-5 h-5 rounded-full bg-primary/10 text-primary font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                            {idx + 1}
+                          </span>
+                          <div>
+                            <span className="font-bold text-on-surface block">{step.title}</span>
+                            <span className="text-[11px] text-on-surface-variant">{step.desc}</span>
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
-                </div>
+                )}
 
                 {/* Highlights chips */}
                 <div className="mt-4 flex flex-wrap gap-1.5">
