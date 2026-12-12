@@ -75,11 +75,7 @@ const EMPTY_FORM: GalleryFormState = {
 
 export default function AdminGalleryPage() {
   const { token, user } = useAuth();
-  const canDelete =
-    user?.role === "admin" ||
-    user?.role === "super_admin" ||
-    user?.email === "admin@champaweb.vn" ||
-    user?.email === "admin@danacommunity.vn";
+  const canDelete = user?.role === "admin" || user?.role === "super_admin";
 
   const [items, setItems] = useState<GalleryPhoto[]>([]);
   const [isLoading, setIsLoading] = useState(true);

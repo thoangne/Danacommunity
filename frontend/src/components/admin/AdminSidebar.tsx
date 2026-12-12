@@ -47,7 +47,7 @@ export default function AdminSidebar({
   const { user } = useAuth();
 
   const userRole = user?.role || "customer";
-  const isAdminOrSuper = userRole === "admin" || userRole === "super_admin" || user?.email === "admin@champaweb.vn" || user?.email === "admin@danacommunity.vn";
+  const isAdminOrSuper = userRole === "admin" || userRole === "super_admin";
 
   const navGroups: NavGroup[] = [
     {

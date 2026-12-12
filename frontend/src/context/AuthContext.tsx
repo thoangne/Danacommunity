@@ -1,4 +1,4 @@
-﻿import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { supabase, isSupabaseConfigured } from "../lib/supabase";
 import { toast } from "sonner";
 
@@ -80,7 +80,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
             const mappedRole =
               session.user.app_metadata?.role ||
-              session.user.user_metadata?.role ||
               roleFromStorage;
 
             const mappedUser: UserProfile = {
@@ -110,7 +109,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               if (session?.user) {
                 const mappedRole =
                   session.user.app_metadata?.role ||
-                  session.user.user_metadata?.role ||
                   "customer";
 
                 const mappedUser: UserProfile = {
@@ -423,8 +421,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const isSuperAdmin = Boolean(user && user.role === "super_admin");
   const isEditor = Boolean(user && (user.role === "editor" || user.role === "admin" || user.role === "super_admin"));
-  const isAdmin = Boolean(user && (user.role === "admin" || user.role === "super_admin" || user.email === "admin@champaweb.vn" || user.email === "admin@danacommunity.vn"));
-  const isAuthorizedCMS = Boolean(user && (["super_admin", "admin", "editor"].includes(user.role || "") || user.email === "admin@champaweb.vn" || user.email === "admin@danacommunity.vn"));
+  const isAdmin = Boolean(user && (user.role === "admin" || user.role === "super_admin"));
+  const isAuthorizedCMS = Boolean(user && ["super_admin", "admin", "editor"].includes(user.role || ""));
 
   return (
     <AuthContext.Provider

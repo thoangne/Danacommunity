@@ -30,11 +30,7 @@ type ActiveTab = "sites" | "models" | "inscriptions";
 
 export default function AdminDigitalHeritagePage() {
   const { token, user } = useAuth();
-  const canDelete =
-    user?.role === "admin" ||
-    user?.role === "super_admin" ||
-    user?.email === "admin@champaweb.vn" ||
-    user?.email === "admin@danacommunity.vn";
+  const canDelete = user?.role === "admin" || user?.role === "super_admin";
 
   const [activeTab, setActiveTab] = useState<ActiveTab>("sites");
   const [search, setSearch] = useState("");
