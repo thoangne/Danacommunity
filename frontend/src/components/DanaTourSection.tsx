@@ -510,31 +510,43 @@ export default function DanaTourSection() {
             <div className="rounded-3xl bg-surface-container-lowest border border-primary/40 shadow-lg overflow-hidden">
               {/* Top Hero Banner + Meta */}
               <div className="grid grid-cols-1 lg:grid-cols-12">
-                <div className="lg:col-span-5 relative min-h-[280px] lg:min-h-full bg-surface-container-high overflow-hidden group">
-                  <SafeImage
-                    src={featuredTour.image}
-                    alt={featuredTour.title}
-                    fallbackIcon="landmark"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                  <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                    <span className="px-3 py-1 rounded-full bg-primary text-white text-[11px] font-bold uppercase tracking-wider shadow-md">
-                      {featuredTour.badge}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-4 left-4 right-4 text-white space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-3 text-xs">
-                      <span className="inline-flex items-center gap-1 font-semibold text-amber-300">
+                <div className="lg:col-span-5 p-4 sm:p-5 bg-surface-container-low/80 border-b lg:border-b-0 lg:border-r border-outline-variant/30 flex flex-col justify-between gap-4">
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="px-3 py-1 rounded-full bg-primary text-white text-[11px] font-bold uppercase tracking-wider shadow-xs">
+                        {featuredTour.badge}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-secondary">
                         <Calendar className="w-3.5 h-3.5" />
                         <span>{featuredTour.duration}</span>
                       </span>
-                      <span className="inline-flex items-center gap-1 text-white/90">
-                        <Users className="w-3.5 h-3.5" />
-                        <span>Đoàn 8–15 người • Gia đình (4 người)</span>
-                      </span>
                     </div>
-                    <p className="text-xs text-white/90 leading-relaxed">
+
+                    {/* Hiển thị trọn vẹn các ảnh poster tour từ DB không bị cắt chữ */}
+                    {(featuredTour.gallery && featuredTour.gallery.length >= 2
+                      ? featuredTour.gallery.slice(0, 2)
+                      : [{ url: featuredTour.image, caption: featuredTour.title }]
+                    ).map((media, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-2xl overflow-hidden border border-outline-variant/40 bg-surface-container-lowest shadow-sm group"
+                      >
+                        <SafeImage
+                          src={media.url}
+                          alt={media.caption || featuredTour.title}
+                          fallbackIcon="landmark"
+                          className="w-full aspect-[4/3] object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                        />
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="p-3.5 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 space-y-1.5 text-xs">
+                    <div className="flex items-center gap-1.5 font-semibold text-on-surface">
+                      <Users className="w-3.5 h-3.5 text-primary shrink-0" />
+                      <span>Nhận khách đoàn: 8 – 15 người • Gia đình: 4 người</span>
+                    </div>
+                    <p className="text-on-surface-variant leading-relaxed">
                       {featuredTour.location}
                     </p>
                   </div>

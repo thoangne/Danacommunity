@@ -18,7 +18,7 @@ exports.up = async function (knex) {
     price: "Liên hệ tư vấn",
     description:
       'Nhân lễ tục Ca-mbur của đồng bào Chăm — một trong bốn lễ tục định kỳ được tổ chức trên các đền tháp nhằm tưởng nhớ công đức nữ thần — Dana ra mắt tour: "Dấu Ấn Nữ Thần - Nữ Quyền trong văn hoá Chăm". Nhận khách đoàn từ 8 đến 15 người và khách gia đình (4 người).',
-    image: "/images/blog/le-tuc-cham-ca-su-cung-thap.jpg",
+    image: "/images/tours/tour-dau-an-nu-than-cover.jpg",
     chips: JSON.stringify([
       { label: "Thời gian: 23/12/2026", className: "bg-primary/10 text-primary font-bold" },
       { label: "Khách đoàn: 8 – 15 người", className: "bg-surface-container text-on-surface-variant font-medium" },
@@ -60,9 +60,9 @@ exports.up = async function (knex) {
       },
     ]),
     gallery: JSON.stringify([
-      { url: "/images/blog/le-tuc-cham-ca-su-cung-thap.jpg", tag: "Lễ tục Ca-mbur", caption: "Tín ngưỡng – Ca-mbur trên đền tháp Chăm", subcaption: "Một trong bốn lễ tục định kỳ được tổ chức trên các đền tháp nhằm tưởng nhớ công đức nữ thần." },
-      { url: "/images/blog/le-tuc-cham-nghi-le-trong-thap.jpg", tag: "Tín ngưỡng Nữ thần", caption: "Không gian nghi lễ thiêng bên trong đền tháp", subcaption: "Khám phá thế giới tâm linh và tín ngưỡng thờ nữ thần của đồng bào Chăm." },
-      { url: "/images/dana-life/nha_co_dana.png", tag: "Kiến trúc Nhà cổ", caption: "Kiến trúc – Nhà cổ Dana (Palei Baoh Dana)", subcaption: "Tìm hiểu không gian gia đình mẫu hệ và ký ức làng Chăm trăm năm." },
+      { url: "/images/tours/tour-dau-an-nu-than-cover.jpg", tag: "Lễ tục Ca-mbur • 23/12/2026", caption: "Tour Dana: Dấu ấn Nữ thần – Nữ quyền trong văn hoá Chăm", subcaption: "Lễ Ca-mbur diễn ra vào tháng 9 lịch Chăm (23/12/2026), cúng bái tưởng nhớ công đức nữ thần Yang Po Inâ Nagar." },
+      { url: "/images/tours/tour-dau-an-nu-than-lich-trinh.jpg", tag: "Lịch trình 5 trải nghiệm", caption: "5 Trải nghiệm văn hoá Chăm trong ngày & Liên hệ Dana", subcaption: "Tín ngưỡng Ca-mbur • Đập Nha Trinh • Nhà cổ Dana • Bữa cơm Chăm • Gốm và dệt truyền thống." },
+      { url: "/images/dana-life/nha_co_dana.png", tag: "Kiến trúc Nhà cổ", caption: "Kiến trúc – Nhà cổ Dana (Palei Baoh Dana)", subcaption: "Tìm hiểu không gian gia đình mẫu hệ nhìn từ góc độ quyền trong văn hoá và ký ức làng Chăm." },
       { url: "/images/dana-life/IMG_9911.JPG", tag: "Nghề truyền thống", caption: "Nghề thủ công – Gốm Bàu Trúc và dệt Mỹ Nghiệp", subcaption: "Gặp gỡ nghệ nhân, thực hành và tìm hiểu tri thức nghề truyền thống." },
       { url: "/images/blog/chu-the-van-hoa-don-doan-nha-co.jpg", tag: "Giao lưu cộng đồng", caption: "Đối thoại văn hoá cùng cộng đồng Dana", subcaption: "Gặp gỡ, trò chuyện về dấu ấn nữ thần, mẫu hệ và nữ quyền trong văn hoá Chăm." },
     ]),
