@@ -32,31 +32,6 @@ Sinh năm 1981, lớn lên trong không gian làng gốm Chăm Bàu Trúc, Tự 
     product_count: 0,
   },
   {
-    id: 1,
-    name: "Muk Đàng Thị Phan",
-    slug: "muk-dang-thi-phan",
-    title: "Nghệ nhân Ưu tú Bàu Trúc",
-    experience: "58 năm giữ lửa • Đệ nhất bàn tay vàng gốm mẹ",
-    years_of_dedication: 58,
-    village: "Làng gốm Bàu Trúc",
-    specialty: "Gốm đất nung lộ thiên không bàn xoay",
-    achievements: [
-      "Nghệ nhân Ưu tú được Chủ tịch nước phong tặng",
-      "Đại diện Việt Nam trình diễn di sản tại UNESCO Paris",
-    ],
-    workshop_location: "Khu phố Bàu Trúc, Thị trấn Phước Dân, Ninh Phước",
-    quote: "“Người Chăm làm gốm bằng đôi chân đi giật lùi, xoay quanh chiếc trụ đất.”",
-    bio: "Muk Phan là một trong những nghệ nhân tiêu biểu đại diện Việt Nam tham gia trình diễn tại trụ sở UNESCO Paris.",
-    story_title: null,
-    story_content: null,
-    schedule: "Lớp truyền dạy & Đón khách: Thứ Bảy & Chủ Nhật hàng tuần",
-    avatar_image: null,
-    hands_image: "/images/dana-life/IMG_9911.JPG",
-    badge_class: "bg-primary text-on-primary",
-    is_active: true,
-    product_count: 1,
-  },
-  {
     id: 3,
     name: "Nghệ nhân Đàng Xem",
     slug: "nghe-nhan-dang-xem",
@@ -185,9 +160,10 @@ test.describe("Trang Chân dung Nghệ nhân (/nghe-nhan)", () => {
       page.getByRole("heading", { name: "Ký Ức Sống Trong Đôi Bàn Tay" })
     ).toBeVisible();
 
-    // 2. Danh sách 5 nghệ nhân + Đàng Năng Tự hiển thị đầu tiên
+    // 2. Danh sách 4 nghệ nhân (không còn hồ sơ chung về bà Đàng Thị Phan) + Đàng Năng Tự hiển thị đầu tiên
     const cards = page.locator("article[id^='artisan-']");
-    await expect(cards).toHaveCount(5);
+    await expect(cards).toHaveCount(4);
+    await expect(page.locator("#artisan-1")).toHaveCount(0);
 
     const tuCard = page.locator("#artisan-5");
     await expect(tuCard).toBeVisible();
@@ -207,7 +183,7 @@ test.describe("Trang Chân dung Nghệ nhân (/nghe-nhan)", () => {
 
     // 4. Bộ lọc theo danh mục nghề hoạt động chính xác
     await page.getByRole("button", { name: /Nghệ Nhân Gốm/ }).click();
-    await expect(cards).toHaveCount(3);
+    await expect(cards).toHaveCount(2);
     await expect(tuCard).toBeVisible();
 
     await page.getByRole("button", { name: /Nghệ Nhân Dệt/ }).click();
@@ -219,7 +195,7 @@ test.describe("Trang Chân dung Nghệ nhân (/nghe-nhan)", () => {
     await expect(page.locator("#artisan-3")).toBeVisible();
 
     await page.getByRole("button", { name: /Tất cả nghệ nhân/ }).click();
-    await expect(cards).toHaveCount(5);
+    await expect(cards).toHaveCount(4);
 
     expect(pageErrors).toEqual([]);
   });

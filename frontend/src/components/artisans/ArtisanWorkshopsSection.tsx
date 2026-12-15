@@ -4,7 +4,7 @@ import type { WorkshopItem } from "./types";
 const WORKSHOP_ITEMS: WorkshopItem[] = [
   {
     id: "bau-truc-pottery",
-    artisanId: 1,
+    artisanId: 5,
     villageBadge: "Làng Bàu Trúc",
     badgeClass: "bg-primary/10 text-primary",
     title: "Trải nghiệm Vuốt Gốm Không Bàn Xoay",

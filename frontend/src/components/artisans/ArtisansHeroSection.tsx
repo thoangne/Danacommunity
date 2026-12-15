@@ -8,8 +8,8 @@ const HERITAGE_METRICS = [
     colorClass: "text-primary",
   },
   {
-    value: "58 Năm",
-    label: "Giữ lửa gốm của Muk Phan",
+    value: "Làng Cổ",
+    label: "Gốm Bàu Trúc & Dệt Mỹ Nghiệp",
     colorClass: "text-secondary",
   },
   {
