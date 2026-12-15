@@ -1061,6 +1061,8 @@ class AdminService {
             "a.workshop_location",
             "a.quote",
             "a.bio",
+            "a.story_title",
+            "a.story_content",
             "a.schedule",
             "a.avatar_image",
             "a.hands_image",
@@ -1085,7 +1087,8 @@ class AdminService {
           query = query.where(function () {
             this.where("a.name", "ilike", q)
               .orWhere("a.title", "ilike", q)
-              .orWhere("a.specialty", "ilike", q);
+              .orWhere("a.specialty", "ilike", q)
+              .orWhere("a.story_title", "ilike", q);
           });
         }
 
@@ -1095,14 +1098,19 @@ class AdminService {
         if (search && search.trim()) {
           const q = `%${search.trim()}%`;
           countQuery.where(function () {
-            this.where("a.name", "ilike", q).orWhere("a.title", "ilike", q).orWhere("a.specialty", "ilike", q);
+            this.where("a.name", "ilike", q)
+              .orWhere("a.title", "ilike", q)
+              .orWhere("a.specialty", "ilike", q)
+              .orWhere("a.story_title", "ilike", q);
           });
         }
         const countRes = await countQuery.count("a.id as count").first();
         const total = parseInt(countRes?.count || "0", 10);
 
         const artisans = await query
+          .orderByRaw("(a.story_content IS NOT NULL AND length(trim(a.story_content)) > 0) DESC")
           .orderBy("a.years_of_dedication", "desc")
+          .orderBy("a.id", "asc")
           .limit(limit)
           .offset((page - 1) * limit);
 
@@ -1194,6 +1202,8 @@ class AdminService {
       workshop_location: data.workshop_location?.trim() || "",
       quote: data.quote?.trim() || "",
       bio: data.bio?.trim() || "Nghệ nhân gìn giữ di sản văn hóa Champa.",
+      story_title: data.story_title?.trim() || null,
+      story_content: data.story_content?.trim() || null,
       schedule: data.schedule?.trim() || "Đón khách các ngày trong tuần",
       avatar_image: data.avatar_image || data.avatarUrl || null,
       hands_image: data.hands_image || null,
@@ -1260,6 +1270,12 @@ class AdminService {
     if (data.workshop_location !== undefined) payload.workshop_location = data.workshop_location.trim();
     if (data.quote !== undefined) payload.quote = data.quote.trim();
     if (data.bio !== undefined) payload.bio = data.bio.trim();
+    if (data.story_title !== undefined) {
+      payload.story_title = data.story_title ? data.story_title.trim() : null;
+    }
+    if (data.story_content !== undefined) {
+      payload.story_content = data.story_content ? data.story_content.trim() : null;
+    }
     if (data.schedule !== undefined) payload.schedule = data.schedule.trim();
     if (data.avatar_image !== undefined) payload.avatar_image = data.avatar_image;
     if (data.hands_image !== undefined) payload.hands_image = data.hands_image;

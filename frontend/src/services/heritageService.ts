@@ -221,6 +221,8 @@ export async function getArtisans(): Promise<Artisan[]> {
         workshopLocation: (a.workshop_location as string) || (a.workshopLocation as string) || "",
         quote: (a.quote as string) || "",
         bio: (a.bio as string) || "",
+        storyTitle: (a.story_title as string | null) ?? (a.storyTitle as string | null) ?? null,
+        storyContent: (a.story_content as string | null) ?? (a.storyContent as string | null) ?? null,
         schedule: (a.schedule as string) || "",
         image: (a.avatar_image as string | null) ?? (a.image as string | null) ?? null,
         handsImage: (a.hands_image as string | null) ?? (a.handsImage as string | null) ?? null,

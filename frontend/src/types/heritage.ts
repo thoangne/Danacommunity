@@ -89,6 +89,8 @@ export interface Artisan {
   featuredProductIds?: string[];
   quote: string;
   bio: string;
+  storyTitle?: string | null;
+  storyContent?: string | null;
   schedule: string;
   image: string | null;
   productImage?: string | null;

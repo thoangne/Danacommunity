@@ -103,10 +103,14 @@ export default function ArtisansSection() {
                   {artisan.schedule}
                 </span>
                 <Link
-                  to={`/nghe-nhan#artisan-${artisan.id}`}
+                  to={
+                    artisan.storyContent
+                      ? `/nghe-nhan?story=${encodeURIComponent(artisan.slug || String(artisan.id))}`
+                      : `/nghe-nhan#artisan-${artisan.id}`
+                  }
                   className="font-label-md text-[11px] sm:text-xs text-primary font-bold hover:underline flex items-center gap-1 shrink-0"
                 >
-                  <span>Xem chi tiết</span>
+                  <span>{artisan.storyContent ? "Đọc chân dung" : "Xem chi tiết"}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>

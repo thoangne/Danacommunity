@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Check,
   BookOpen,
+  FileText,
 } from "lucide-react";
 import type { Artisan } from "../../types/heritage";
 import type { CraftProduct } from "../../types/content";
@@ -16,6 +17,7 @@ interface ArtisanCardProps {
   index: number;
   products?: CraftProduct[];
   onBook: (artisan: Artisan) => void;
+  onReadStory?: (artisan: Artisan) => void;
 }
 
 export default function ArtisanCard({
@@ -23,6 +25,7 @@ export default function ArtisanCard({
   index,
   products,
   onBook,
+  onReadStory,
 }: ArtisanCardProps) {
   const isEven = index % 2 === 1;
 
@@ -112,6 +115,11 @@ export default function ArtisanCard({
             <p className="text-[11px] sm:text-sm text-secondary font-semibold mt-0.5 sm:mt-1">
               {artisan.title} • {artisan.village}
             </p>
+            {artisan.storyTitle && (
+              <p className="font-serif text-sm sm:text-base font-bold text-primary mt-1.5">
+                {artisan.storyTitle}
+              </p>
+            )}
 
             {/* Khối Trích dẫn Thiền định (Quote Box) */}
             <div className="my-2 sm:my-space-md p-2.5 sm:p-space-md rounded-xl sm:rounded-2xl bg-surface-container-low border border-outline-variant/30 relative">
@@ -206,9 +214,20 @@ export default function ArtisanCard({
 
           {/* Các nút hành động */}
           <div className="mt-space-lg pt-space-sm flex flex-wrap items-center gap-3">
+            {artisan.storyContent && onReadStory && (
+              <button
+                onClick={() => onReadStory(artisan)}
+                className="px-4 py-2.5 rounded-xl bg-secondary text-white text-xs font-bold hover:bg-secondary/90 transition-all flex items-center gap-2 shadow-xs cursor-pointer"
+                type="button"
+              >
+                <FileText className="w-4 h-4" />
+                <span>Đọc bài viết chân dung</span>
+              </button>
+            )}
+
             <button
               onClick={() => onBook(artisan)}
-              className="px-4 py-2.5 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary/90 transition-all flex items-center gap-2 shadow-xs"
+              className="px-4 py-2.5 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary/90 transition-all flex items-center gap-2 shadow-xs cursor-pointer"
               type="button"
             >
               <Calendar className="w-4 h-4" />

@@ -177,3 +177,23 @@
 .hover-pause-marquee:hover .animate-marquee-row-3 {
   animation-play-state: paused;
 }
+
+/* Native Modal Dialog Scroll Containment & Editorial Backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.artisan-story-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.artisan-story-dialog::backdrop {
+  background-color: rgba(24, 17, 14, 0.72);
+  backdrop-filter: blur(4px);
+}

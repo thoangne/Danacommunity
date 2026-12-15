@@ -32,6 +32,8 @@ export interface AdminArtisanItem {
   workshop_location?: string;
   quote?: string;
   bio: string;
+  story_title?: string | null;
+  story_content?: string | null;
   schedule?: string;
   avatar_image: string;
   hands_image?: string;
@@ -79,6 +81,8 @@ export default function AdminArtisansPage() {
     workshop_location: "",
     quote: "",
     bio: "",
+    story_title: "",
+    story_content: "",
     schedule: "Đón khách các ngày trong tuần",
     avatar_image: "",
     hands_image: "",
@@ -142,6 +146,8 @@ export default function AdminArtisansPage() {
       workshop_location: "Khu phố Bàu Trúc, Thị trấn Phước Dân, Ninh Phước",
       quote: "Đất có linh hồn, người thợ gốm chỉ là người đánh thức vẻ đẹp tiềm ẩn của đất Mẹ.",
       bio: "Nghệ nhân gắn bó trọn đời với di sản văn hóa Champa, truyền dạy kỹ nghệ cho thế hệ trẻ.",
+      story_title: "",
+      story_content: "",
       schedule: "8:00 - 17:00 các ngày trong tuần",
       avatar_image: "",
       hands_image: "/images/dana-life/IMG_9911.JPG",
@@ -165,6 +171,8 @@ export default function AdminArtisansPage() {
       workshop_location: a.workshop_location || "",
       quote: a.quote || "",
       bio: a.bio || "",
+      story_title: a.story_title || "",
+      story_content: a.story_content || "",
       schedule: a.schedule || "",
       avatar_image: a.avatar_image || "",
       hands_image: a.hands_image || "",
@@ -745,14 +753,42 @@ export default function AdminArtisansPage() {
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-stone-700 mb-1">Tiểu sử & Đóng góp di sản</label>
+                  <label className="block font-semibold text-stone-700 mb-1">Tiểu sử tóm tắt</label>
                   <textarea
                     rows={3}
                     value={formData.bio}
                     onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                    placeholder="Giới thiệu cuộc đời, cống hiến và các thế hệ truyền dạy của nghệ nhân..."
+                    placeholder="Giới thiệu ngắn gọn cuộc đời, cống hiến của nghệ nhân..."
                     className="w-full px-3.5 py-2 text-xs rounded-xl border border-stone-200 focus:outline-none focus:border-[#8F4E00] resize-none"
                   />
+                </div>
+
+                {/* Bài viết chân dung đầy đủ */}
+                <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200 space-y-3">
+                  <div>
+                    <label className="block font-semibold text-stone-700 mb-1">
+                      Tiêu đề bài viết chân dung (tùy chọn)
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.story_title}
+                      onChange={(e) => setFormData({ ...formData, story_title: e.target.value })}
+                      placeholder="Ví dụ: Đàng Năng Tự – Nối nghiệp mẹ, giữ hồn đất"
+                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-[#8F4E00]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-stone-700 mb-1">
+                      Nội dung bài viết chân dung đầy đủ (phân đoạn bằng dòng trống)
+                    </label>
+                    <textarea
+                      rows={6}
+                      value={formData.story_content}
+                      onChange={(e) => setFormData({ ...formData, story_content: e.target.value })}
+                      placeholder="Nhập toàn văn bài viết chân dung nghệ nhân..."
+                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-[#8F4E00] resize-y"
+                    />
+                  </div>
                 </div>
 
                 {/* Checkbox Trạng thái */}

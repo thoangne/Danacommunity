@@ -5,4 +5,5 @@ export { default as ArtisansListSection } from "./ArtisansListSection";
 export { default as ArtisanWorkshopsSection } from "./ArtisanWorkshopsSection";
 export { default as ArtisansCTASection } from "./ArtisansCTASection";
 export { default as ArtisanBookingModal } from "./ArtisanBookingModal";
+export { default as ArtisanStoryModal } from "./ArtisanStoryModal";
 export * from "./types";

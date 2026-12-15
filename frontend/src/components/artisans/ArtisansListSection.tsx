@@ -6,12 +6,14 @@ interface ArtisansListSectionProps {
   artisans: Artisan[];
   products?: CraftProduct[];
   onBook: (artisan: Artisan) => void;
+  onReadStory?: (artisan: Artisan) => void;
 }
 
 export default function ArtisansListSection({
   artisans,
   products = [],
   onBook,
+  onReadStory,
 }: ArtisansListSectionProps) {
   if (artisans.length === 0) {
     return (
@@ -35,6 +37,7 @@ export default function ArtisansListSection({
             index={index}
             products={products.filter((p) => p.artisanId === artisan.id)}
             onBook={onBook}
+            onReadStory={onReadStory}
           />
         ))}
       </div>

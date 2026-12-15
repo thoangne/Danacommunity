@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import BottomNav from "../components/BottomNav";
@@ -14,6 +14,7 @@ import {
   ArtisanWorkshopsSection,
   ArtisansCTASection,
   ArtisanBookingModal,
+  ArtisanStoryModal,
 } from "../components/artisans";
 
 const CRAFT_CONFIG = [
@@ -25,6 +26,7 @@ const CRAFT_CONFIG = [
 
 export default function ArtisansPage() {
   const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [artisansList, setArtisansList] = useState<Artisan[]>([]);
@@ -44,9 +46,40 @@ export default function ArtisansPage() {
 
   // State Modal đặt hẹn ghé thăm xưởng / lớp học trải nghiệm
   const [bookingArtisan, setBookingArtisan] = useState<Artisan | null>(null);
+  const [storyArtisan, setStoryArtisan] = useState<Artisan | null>(null);
   const [experienceType, setExperienceType] = useState<string>(
     "Tham quan & Trải nghiệm thực tế"
   );
+
+  // Mở thẳng bài viết chân dung nếu URL có ?story=<slug-hoac-id>
+  useEffect(() => {
+    const storyParam = searchParams.get("story");
+    if (!storyParam || artisansList.length === 0) return;
+    const matched = artisansList.find(
+      (a) =>
+        (a.slug && a.slug === storyParam) ||
+        String(a.id) === storyParam
+    );
+    if (matched && matched.storyContent) {
+      setStoryArtisan(matched);
+    }
+  }, [searchParams, artisansList]);
+
+  const handleOpenStory = (artisan: Artisan) => {
+    setStoryArtisan(artisan);
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set("story", artisan.slug || String(artisan.id));
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const handleCloseStory = () => {
+    setStoryArtisan(null);
+    if (searchParams.has("story")) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.delete("story");
+      setSearchParams(nextParams, { replace: true });
+    }
+  };
 
   // Cuộn mượt tới đúng vị trí nghệ nhân khi URL có hash (#artisan-1)
   useEffect(() => {
@@ -132,6 +165,7 @@ export default function ArtisansPage() {
           artisans={filteredArtisans}
           products={productsList}
           onBook={(artisan) => handleOpenBooking(artisan)}
+          onReadStory={(artisan) => handleOpenStory(artisan)}
         />
 
         {/* 4. Lớp học nghề & Trải nghiệm thực tế tại làng */}
@@ -143,6 +177,15 @@ export default function ArtisansPage() {
         {/* 5. CTA: Tour làng nghề trọn gói & Sản phẩm */}
         <ArtisansCTASection />
       </main>
+
+      {/* Modal đọc bài viết chân dung nghệ nhân */}
+      {storyArtisan && (
+        <ArtisanStoryModal
+          artisan={storyArtisan}
+          onClose={handleCloseStory}
+          onBook={(artisan) => handleOpenBooking(artisan)}
+        />
+      )}
 
       {/* Modal đặt hẹn ghé thăm xưởng / Trải nghiệm thực tế */}
       {bookingArtisan && (
