@@ -188,12 +188,14 @@ dialog::backdrop {
   overscroll-behavior: contain;
 }
 
-dialog.artisan-story-dialog[open] {
+dialog.artisan-story-dialog[open],
+dialog.artisan-booking-dialog[open] {
   display: flex;
   flex-direction: column;
 }
 
-dialog.artisan-story-dialog::backdrop {
+dialog.artisan-story-dialog::backdrop,
+dialog.artisan-booking-dialog::backdrop {
   background-color: rgba(24, 17, 14, 0.72);
   backdrop-filter: blur(4px);
 }

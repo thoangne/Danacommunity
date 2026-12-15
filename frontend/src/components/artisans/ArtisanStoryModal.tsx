@@ -54,7 +54,12 @@ export default function ArtisanStoryModal({
   onBook,
 }: ArtisanStoryModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const onCloseRef = useRef(onClose);
   const titleId = useId();
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -65,8 +70,10 @@ export default function ArtisanStoryModal({
     }
 
     const handleClose = () => {
+      // Ignore stale async `close` events queued during React StrictMode cleanup before remount reopened the dialog
+      if (dialog.open) return;
       dialog.returnValue = "";
-      onClose();
+      onCloseRef.current();
     };
     dialog.addEventListener("close", handleClose);
 
@@ -107,14 +114,14 @@ export default function ArtisanStoryModal({
         dialog.close();
       }
     };
-  }, [onClose]);
+  }, []);
 
   const handleRequestClose = () => {
     const dialog = dialogRef.current;
     if (dialog && dialog.open) {
       dialog.close();
     } else {
-      onClose();
+      onCloseRef.current();
     }
   };
 
@@ -129,6 +136,7 @@ export default function ArtisanStoryModal({
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
+      data-testid="artisan-story-dialog"
       {...({ closedby: "any" } as Record<string, string>)}
       className="artisan-story-dialog w-[calc(100%-1.5rem)] sm:w-full max-w-3xl max-h-[90dvh] m-auto p-0 rounded-3xl bg-surface text-on-surface border border-outline-variant/50 shadow-2xl overflow-hidden"
     >

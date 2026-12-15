@@ -12,7 +12,7 @@ export default function ArtisansVillageFilter({
   tabs,
 }: ArtisansVillageFilterProps) {
   return (
-    <section className="sticky top-16 xl:top-20 z-30 bg-surface/95 backdrop-blur-md border-b border-surface-container-high py-3 shadow-xs">
+    <section className="sticky top-24 lg:top-16 xl:top-20 z-30 bg-surface/95 backdrop-blur-md border-b border-surface-container-high py-3 shadow-xs">
       <div className="max-w-7xl mx-auto px-margin-mobile xl:px-margin">
         <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
           {tabs.map((tab) => {

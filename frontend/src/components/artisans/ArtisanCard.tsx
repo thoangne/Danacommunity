@@ -53,7 +53,7 @@ export default function ArtisanCard({
               src={artisan.image}
               alt={artisan.name}
               fallbackIcon="user"
-              className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+              className="w-full h-full object-cover object-[35%_center] transition-transform duration-700 hover:scale-105"
               loading="lazy"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
