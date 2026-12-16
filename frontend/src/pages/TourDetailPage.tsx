@@ -15,7 +15,6 @@ import {
   Minus,
   Navigation,
   Phone,
-  Play,
   Plus,
   Radio,
   Share2,
@@ -82,9 +81,6 @@ export default function TourDetailPage() {
   const [pickupNote, setPickupNote] = useState("");
   const [isBookingSubmitting, setIsBookingSubmitting] = useState(false);
   const [confirmedBookingCode, setConfirmedBookingCode] = useState<string | null>(null);
-
-  // State Audio trích đoạn văn hóa cục bộ của tour
-  const [isPlayingLocalAudio, setIsPlayingLocalAudio] = useState(false);
 
   // State mở Modal Thuyết minh di sản
   const [selectedStationModal, setSelectedStationModal] =
@@ -469,9 +465,6 @@ export default function TourDetailPage() {
               <a className="text-on-surface-variant hover:text-primary transition-colors pb-1" href="#thuyet-minh-di-san">
                 Thuyết minh 8 điểm di sản
               </a>
-              <a className="text-on-surface-variant hover:text-primary transition-colors pb-1" href="#nguoi-giu-lua">
-                Người giữ lửa (Muk Nghệ nhân)
-              </a>
               <a className="text-on-surface-variant hover:text-primary transition-colors pb-1" href="#quy-tac-ung-xu">
                 Cẩm nang ứng xử Chăm
               </a>
@@ -493,7 +486,7 @@ export default function TourDetailPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
             {/* LEFT COLUMN: Content (lg:col-span-8) */}
             <div className="lg:col-span-8 flex flex-col gap-space-xl">
-              {/* Philosophy & Living Audio Guide */}
+              {/* Philosophy */}
               <div className="flex flex-col gap-space-md" id="tong-quan">
                 <div className="flex items-center gap-2">
                   <span className="w-6 h-0.5 bg-primary"></span>
@@ -514,46 +507,6 @@ export default function TourDetailPage() {
                   <div className="flex flex-wrap items-center gap-space-sm pt-space-xs text-on-surface-variant font-label-md text-xs sm:text-sm">
                     <FileText className="h-4 w-4 text-secondary" />
                     <span>Thời gian: ngày 23/12/2026 • Khách đoàn: 8–15 người • Khách gia đình: 4 người</span>
-                  </div>
-                </div>
-
-                {/* Living Mini Audio Guide Player */}
-                <div className="p-space-md rounded-2xl bg-inverse-surface text-inverse-on-surface shadow-md flex flex-col sm:flex-row items-center justify-between gap-space-md border border-white/10">
-                  <div className="flex items-center gap-space-md">
-                    <button
-                      onClick={() => setIsPlayingLocalAudio(!isPlayingLocalAudio)}
-                      className="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:scale-105 transition-transform flex-shrink-0 shadow"
-                      type="button"
-                    >
-                      <Play className={`h-6 w-6 fill-current ${isPlayingLocalAudio ? "animate-pulse" : ""}`} />
-                    </button>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-[10px] uppercase font-semibold">
-                          Audio Tour Trực Tiếp
-                        </span>
-                        <span className="font-label-sm text-xs text-surface-variant">03:42 Phút</span>
-                      </div>
-                      <h4 className="font-serif text-base sm:text-lg text-white font-semibold mt-1">
-                        Sự tích Mẹ Xứ Sở Po Ino Nagar truyền dạy nghề gốm
-                      </h4>
-                      <p className="font-body-sm text-xs text-inverse-on-surface/80">
-                        Giọng kể trầm ấm của Muk Phan hòa cùng tiếng đàn Kanhi độc tấu
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Waveform visual animation */}
-                  <div className="w-full sm:w-44 flex items-center gap-1 h-8 px-2 py-1 bg-white/10 rounded-lg">
-                    {[12, 24, 28, 16, 32, 20, 10, 24, 18, 28, 8, 20].map((h, i) => (
-                      <span
-                        key={i}
-                        style={{ height: isPlayingLocalAudio ? `${h}px` : "8px" }}
-                        className={`w-1 rounded-full transition-all duration-300 ${
-                          i % 3 === 0 ? "bg-primary" : "bg-secondary-container"
-                        }`}
-                      ></span>
-                    ))}
                   </div>
                 </div>
               </div>
@@ -736,45 +689,6 @@ export default function TourDetailPage() {
                 </div>
               </div>
 
-              {/* Meet The Artisan (Người giữ lửa) */}
-              <div
-                className="p-space-lg rounded-2xl bg-surface-container-low shadow-sm flex flex-col md:flex-row gap-space-lg items-center border border-outline-variant/30"
-                id="nguoi-giu-lua"
-              >
-                <div className="w-full md:w-52 h-64 rounded-xl overflow-hidden shrink-0 shadow">
-                  <SafeImage
-                    className="w-full h-full object-cover"
-                    alt="Muk Đàng Thị Phan"
-                    src={null}
-                    fallbackIcon="user"
-                  />
-                </div>
-                <div className="flex-1 flex flex-col gap-space-xs">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-[11px] uppercase font-semibold">
-                      Nghệ Nhân Ưu Tú Quốc Gia
-                    </span>
-                    <span className="text-secondary font-label-sm text-xs font-semibold">
-                      55 Năm Gắn Bó Với Lửa Nghề
-                    </span>
-                  </div>
-                  <h3 className="font-serif text-2xl text-on-surface font-semibold">
-                    Muk Đàng Thị Phan
-                  </h3>
-                  <p className="font-body-md text-sm text-on-surface-variant italic leading-relaxed">
-                    "Đất sét ở Bàu Trúc có linh hồn người Chăm mình gửi gắm ở trỏng. Phải thương đất, nhào đất bằng cả tấm lòng chân thật thì lửa nung mới nhường cho màu đỏ gạch tháp rạng ngời."
-                  </p>
-                  <p className="font-body-sm text-xs text-on-surface-variant mt-1 leading-relaxed">
-                    Muk Phan là một trong số ít những bậc thầy cao tuổi của làng Hamu Trok từng vinh dự biểu diễn kỹ thuật "tay quay, chân chạy" tại Bảo tàng Dân tộc học Quốc tế và là nhân chứng sống truyền thụ di sản cho nhiều thế hệ con cháu.
-                  </p>
-                  <div className="pt-space-xs flex items-center gap-space-sm">
-                    <span className="inline-flex items-center gap-1 text-primary font-label-md text-xs font-bold">
-                      <ShieldCheck className="h-4 w-4" /> Bảo tồn & Phát huy Di sản Làng nghề
-                    </span>
-                  </div>
-                </div>
-              </div>
-
               {/* Cham Cultural Etiquette */}
               <div
                 className="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md border border-outline-variant/30"
@@ -864,7 +778,7 @@ export default function TourDetailPage() {
                         <span className="text-secondary text-xs">★★★★★</span>
                       </div>
                       <p className="font-body-md text-sm text-on-surface-variant leading-relaxed mt-2">
-                        "Chuyến đi chạm sâu sắc vào tâm hồn tôi. Cảm giác đi giật lùi theo bước chân Muk Phan để nặn một chiếc bình gốm thật sự thiền định. Bữa trưa dưới giàn nho với món canh Um Bơk ngon bất ngờ!"
+                        "Chuyến đi chạm sâu sắc vào tâm hồn tôi. Cảm giác đi giật lùi theo bước chân nghệ nhân để nặn một chiếc bình gốm thật sự thiền định. Bữa trưa dưới giàn nho với món canh Um Bơk ngon bất ngờ!"
                       </p>
                     </div>
                     <div className="mt-space-sm pt-space-xs text-secondary font-label-sm text-[11px] uppercase tracking-wider font-semibold border-t border-surface-container/60">
@@ -1304,7 +1218,7 @@ export default function TourDetailPage() {
                       Gặp Gỡ Những Người Giữ Lửa Ngàn Năm
                     </h4>
                     <p className="font-body-sm text-xs text-on-surface-variant mt-1 line-clamp-2 leading-relaxed">
-                      Lắng nghe câu chuyện đời nghề của Muk Đàng Thị Phan, nghệ nhân Phú Thị Mỡ và nghệ nhân Đàng Xem.
+                      Lắng nghe câu chuyện đời nghề của các nghệ nhân tâm huyết tại các làng nghề truyền thống Panduranga.
                     </p>
                   </div>
                   <div className="mt-space-sm pt-space-xs flex items-center justify-between border-t border-surface-container/60">
