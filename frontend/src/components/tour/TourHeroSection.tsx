@@ -37,7 +37,7 @@ export default function TourHeroSection() {
           </h1>
           <p className="font-body-md xl:font-body-lg text-sm sm:text-base xl:text-lg text-on-surface-variant max-w-3xl leading-relaxed mt-1">
             Gom trọn vẹn tinh hoa đất thiêng Panduranga: Dừng chân tại Nhà cổ Chăm làng Chất Thường (xóm Cà-na),
-            đón bình minh Tháp Po Klaong Garay, khám phá kỳ tích đập Nha Trinh, nắn gốm Bàu Trúc, dệt Mỹ Nghiệp và dùng bữa trưa canh bồi Um Bơk bản địa.
+            đón bình minh Tháp Po Klaong Garay, khám phá kỳ tích đập Nha Trinh, nắn gốm Bàu Trúc, dệt Mỹ Nghiệp và thưởng thức ẩm thực truyền thống Chăm.
           </p>
         </div>
       </div>
