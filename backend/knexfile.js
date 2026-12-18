@@ -1,71 +1,38 @@
 const path = require("path");
-require("dotenv").config({ path: path.join(__dirname, ".env") });
 
-const { resolveSslConfig } = require("./src/config/db");
+const connectionString =
+  process.env.DATABASE_URL ||
+  "postgresql://champaweb:admin@localhost:5432/champa_test";
 
-const databaseUrl = process.env.DATABASE_URL;
+const isLocal =
+  connectionString.includes("localhost") ||
+  connectionString.includes("127.0.0.1") ||
+  connectionString.includes("@postgres:");
 
-function getConnection(env) {
-  if (env === "production") {
-    if (!databaseUrl || databaseUrl.includes("localhost") || databaseUrl.includes("127.0.0.1") || databaseUrl.includes("placeholder")) {
-      throw new Error("DATABASE_URL is missing or invalid for production environment. Cannot run migrations.");
-    }
-    return {
-      connectionString: databaseUrl,
-      ssl: { rejectUnauthorized: false },
-    };
-  }
+const dbConfig = {
+  client: "pg",
+  connection: {
+    connectionString,
+    ssl: isLocal ? false : { rejectUnauthorized: false },
+  },
+  pool: {
+    min: 1,
+    max: 5,
+  },
+  migrations: {
+    directory: path.join(__dirname, "database/migrations"),
+    tableName: "knex_migrations",
+  },
+  seeds: {
+    directory: path.join(__dirname, "database/seeds"),
+  },
+};
 
-  // Development environment
-  if (databaseUrl) {
-    const sslConfig = resolveSslConfig(databaseUrl, env);
-    return {
-      connectionString: databaseUrl,
-      ...(sslConfig ? { ssl: sslConfig } : { ssl: false }),
-    };
-  }
-
-  // Fallback dev params
-  return {
-    host: process.env.DB_HOST || "localhost",
-    port: Number(process.env.DB_PORT) || 5432,
-    user: process.env.DB_USER || "champa_user",
-    password: process.env.DB_PASSWORD || "champa_password",
-    database: process.env.DB_NAME || "champa_dev",
-    ssl: false,
-  };
-}
-
+// Đảm bảo dù Knex trích xuất trực tiếp hay qua key môi trường nào cũng có sẵn `client: "pg"`
 module.exports = {
-  development: {
-    client: "pg",
-    connection: getConnection("development"),
-    pool: {
-      min: Number(process.env.DB_POOL_MIN) || 2,
-      max: Number(process.env.DB_POOL_MAX) || 10,
-    },
-    migrations: {
-      directory: "./database/migrations",
-      tableName: "knex_migrations",
-    },
-    seeds: {
-      directory: "./database/seeds",
-    },
-  },
-
-  production: {
-    client: "pg",
-    connection: () => getConnection("production"),
-    pool: {
-      min: Number(process.env.DB_POOL_MIN) || 2,
-      max: Number(process.env.DB_POOL_MAX) || 10,
-    },
-    migrations: {
-      directory: "./database/migrations",
-      tableName: "knex_migrations",
-    },
-    seeds: {
-      directory: "./database/seeds",
-    },
-  },
+  client: "pg",
+  ...dbConfig,
+  development: dbConfig,
+  test: dbConfig,
+  production: dbConfig,
 };

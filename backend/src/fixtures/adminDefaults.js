@@ -37,7 +37,7 @@ const DEFAULT_CAROUSEL_SLIDES = [
     id: 4,
     title: "Vệ Tinh Khám Phá: Đền Tháp Po Klong Garai",
     subtitle: "Di tích quốc gia đặc biệt kết nối trong hành trình du lịch từ Nhà cổ Baoh Dana",
-    image: null,
+    image: "/images/dana-life/Poklong.jpg",
     link: "/tour",
     order: 4,
     isActive: true,
